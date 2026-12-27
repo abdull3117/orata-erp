@@ -7,4 +7,4 @@ Web-based ERP for Orata International Limited (Mines & Minerals), Kenya: product
 - The Firebase web config in the page is a public identifier, not a secret.
 
 ## Users
-The first administrator is created once with **First-time setup** on the sign-in page. After that, administrators add users under **Settings → Users**.
+The first administrator is created once with **First-time setup** on the sign-in page. After that, administrators add users under **Settings → Users**. Usernames and strong passwords are generated there (or all standard role logins at once with **Create standard logins**), shown once to copy or download.
