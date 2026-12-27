@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orata cement ERP</title>
+<meta name="claude:search" content="A web-based cement plant ERP for Orata International Limited in Kenya. Staff sign in and work across production planning, raw materials, kiln and clinker, grinding, quality lab, silo stock, ready-mix, weighbridge dispatch, sales with 16% VAT and eTIMS-ready invoices, dealers, procurement, finance, energy costs, payroll, a machinery register with power and specs, electrical and mechanical logs, and fleet logistics. It opens on a 3D isometric plant dashboard with silo levels and a currency selector defaulting to Kenyan shillings. Similar to SAP or Odoo manufacturing modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1821);--panel:light-dark(#ffffff,#15222d);--panel2:light-dark(#e6f1f8,#1c2c39);
+--ink:light-dark(#14212b,#e8eef2);--mute:light-dark(#5b6d7b,#93a6b5);--line:light-dark(#dbe3e9,#253747);
+--slate:#3f5f78;--side:light-dark(#3f5f78,#0a131a);--sideink:#e6eef4;--coral:#e8706b;--coralk:light-dark(#c9524d,#f08a85);--sky:#86c4e4;
+--ok:light-dark(#23845a,#4cc38a);--warn:light-dark(#a86a00,#f0b546);--bad:light-dark(#c63b36,#f07a74);
+--c1:light-dark(#e9edf0,#3b4c5a);--c2:light-dark(#c9d2d9,#2d3d4a);--c3:light-dark(#b0bcc6,#24323e);
+--s1:light-dark(#8aa3b6,#6f8ba1);--s2:light-dark(#6a87a0,#557189);--s3:light-dark(#57738c,#45607a);
+--l1:light-dark(#f2eadb,#6b6252);--l2:light-dark(#ddd0b6,#564e40);--l3:light-dark(#cbbb9b,#463f33);
+--a1:#f4a19c;--a2:#e8706b;--a3:#cf5752;--k1:#c4e4f4;--k2:#86c4e4;--k3:#66a9cf;
+--gnd:light-dark(#eef4f7,#13212c);--gnd2:light-dark(#e1eaf0,#192a37);--shadow:light-dark(rgba(30,55,75,.14),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1100px 700px at 0% 0%,light-dark(#bfe3f6,#123047),transparent 60%),radial-gradient(900px 650px at 100% 0%,light-dark(#fcd3cf,#3a2230),transparent 60%),radial-gradient(1000px 800px at 100% 100%,light-dark(#c9dbef,#16314a),transparent 60%),radial-gradient(900px 700px at 0% 100%,light-dark(#fde6d9,#2a2433),transparent 60%),light-dark(#eef6fb,#0e1821);background-attachment:fixed;color:var(--ink);font:13px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"Plus Jakarta Sans",sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(22px,3vw,30px);font-weight:800}
+h2{font-size:16px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.btn:hover{border-color:var(--slate)}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.pri:hover{background:var(--coralk)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn svg,.ic svg{width:18px;height:18px}
+.ib{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:9px;border:1px solid transparent;background:transparent}
+.ib:hover{background:var(--panel2)}
+input,select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;width:100%}
+label{display:grid;gap:4px;font-size:11px;font-weight:600;color:var(--mute)}
+
+/* login */
+#login{min-height:100%;display:grid;background:var(--bg);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#login .art{background:linear-gradient(160deg,#1d3a52 0%,#0d1922 55%,#2a1d2c 100%);color:#e8eef2;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:20px;
+--c1:#3b4c5a;--c2:#2d3d4a;--c3:#24323e;--s1:#6f8ba1;--s2:#557189;--s3:#45607a;--l1:#6b6252;--l2:#564e40;--l3:#463f33;--gnd:#13212c;--gnd2:#192a37;--mute:#93a6b5;--ink:#e8eef2;--panel:#15222d;--line:#2a3d4d}
+#login .art h1{font-size:clamp(26px,3.4vw,44px);max-width:16ch}
+#login .art p{color:#a9bccb;max-width:52ch;margin:0}
+#login .art svg{width:100%;height:auto;flex:1}
+#login .form{display:grid;place-items:center;padding:24px 16px;background:linear-gradient(150deg,#bfe3f6 0%,#e7f3fb 40%,#fde2df 75%,#f6b9b5 100%)}
+#login form{background:light-dark(rgba(255,255,255,.92),rgba(14,24,33,.92));padding:28px;border-radius:22px;box-shadow:0 30px 60px -25px rgba(40,60,90,.45)}
+#login form{width:min(400px,100%);display:grid;gap:16px}
+.logo{background:#fff;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.logo .logoimg{display:block;width:100%;height:100%}.logo svg{display:block;width:100%;height:auto}.logo img{display:block;width:100%;height:100%;object-fit:contain}
+a.btn{text-decoration:none;color:inherit}a.btn.pri{color:#fff}
+#login .logo{width:200px;padding:14px 16px;justify-self:center;box-shadow:0 10px 30px var(--shadow)}
+.demo{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.demo p{margin:0;font-size:11px;color:var(--mute)}
+.demo div{display:flex;flex-wrap:wrap;gap:8px}
+.demo button{min-height:44px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:11px}
+.err{color:var(--bad);font-size:12px;min-height:1.2em;margin:0}
+@media(max-width:860px){#login{grid-template-columns:1fr}#login .art{order:2}}
+
+/* shell */
+#app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100%}
+#side{background:linear-gradient(170deg,light-dark(#4a6f8c,#12212d) 0%,light-dark(#3f5f78,#0a131a) 55%,light-dark(#5a4e6e,#1d1624) 100%);color:var(--sideink);padding:16px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#side .brand{display:flex;gap:12px;align-items:center;padding:4px 6px 14px}
+#side .brand .logo{width:56px;height:56px;flex:none;padding:6px}#side .brand .logo .logoimg{display:grid;place-items:center}
+#side .brand b{font-family:Outfit;font-size:15px;display:block;line-height:1.1}
+#side .brand small{opacity:.75;font-size:10px}
+#side h4{margin:12px 10px 4px;font-size:10px;font-weight:600;opacity:.6}
+#side a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:9px;color:inherit;text-decoration:none;font-size:12px}
+#side a svg{width:18px;height:18px;opacity:.85;flex:none}
+#side a:hover{background:rgba(255,255,255,.08)}
+#side a.on{background:rgba(255,255,255,.16);font-weight:600;box-shadow:inset 3px 0 0 var(--coral)}
+#main{display:flex;flex-direction:column;min-height:100%}
+#top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.82),rgba(14,24,33,.85));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px clamp(16px,2.5vw,28px);flex-wrap:wrap}
+#top .ttl{flex:1;font-weight:600;color:var(--mute);font-size:12px}
+#top .ttl b{color:var(--ink);font-size:13px}
+#cur{width:auto;min-width:150px}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:700;font-family:Outfit;flex:none}
+.who div{line-height:1.2}.who b{display:block;font-size:12px}.who small{color:var(--mute);font-size:10px}
+#menu{display:none}
+@media(max-width:600px){#top .ttl{flex-basis:100%;order:-1}#cur{min-width:0;width:130px}.cl,#out span{display:none}}
+#view{padding:clamp(16px,2.5vw,28px);display:grid;gap:20px;max-width:1500px;width:100%}
+@media(max-width:900px){#app{grid-template-columns:1fr}#side{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .2s}#side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}#menu{display:inline-flex}.who div{display:none}}
+
+/* module */
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.mh p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;perspective:900px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .15s;box-shadow:0 1px 0 var(--line),0 8px 18px -10px var(--shadow);transform-style:preserve-3d}
+.kpi:hover{box-shadow:0 18px 30px -14px var(--shadow)}
+.kpi span{font-size:11px;color:var(--mute);font-weight:500}
+.kpi b{display:block;font-family:Outfit;font-size:clamp(18px,1.9vw,24px);font-weight:800;margin-top:4px;transform:translateZ(24px)}
+.kpi small{font-size:11px;color:var(--mute)}
+.kpi{color:#fff;border:0;background:linear-gradient(140deg,var(--k1c),var(--k2c));box-shadow:0 16px 30px -16px var(--k2c)}.kpi span,.kpi small{color:rgba(255,255,255,.9)}
+.kpi:nth-child(4n+1){--k1c:#4f7393;--k2c:#36536b}.kpi:nth-child(4n+2){--k1c:#4aa3d3;--k2c:#2f7fae}.kpi:nth-child(4n+3){--k1c:#7a8fd0;--k2c:#5468a8}.kpi:nth-child(4n+4){--k1c:#3fa7a0;--k2c:#2a7f7a}
+.kpi.hot{--k1c:#f08a85;--k2c:#d9534e}.kpi.hot span,.kpi.hot small{color:#fff;opacity:.9}
+.card{background:var(--panel);border:1px solid light-dark(rgba(255,255,255,.9),var(--line));box-shadow:0 14px 34px -18px var(--shadow);border-radius:16px;padding:16px 18px;display:grid;gap:12px;align-content:start}
+.card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card>header p{margin:2px 0 0;color:var(--mute);font-size:11px}
+.tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tb .srch{flex:1 1 220px;max-width:360px}
+.tb select{width:auto}
+.tb .cnt{color:var(--mute);font-size:11px;margin-left:auto}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}.mini div,.calc div{background:var(--panel2);border-radius:12px;padding:10px 12px}.mini span,.calc span{display:block;font-size:11px;color:var(--mute)}.mini b,.calc b{font-family:Outfit;font-size:16px}.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.calc div:last-child{background:var(--coral);color:#fff}.calc div:last-child span{color:#fff}
+table.pl td{padding:7px 10px}table.pl tr.sh td{background:var(--panel2);font-weight:700;font-size:11px;color:var(--mute)}table.pl tr.tl td{border-top:2px solid var(--line)}
+.tb label{min-width:150px}.tb.per{align-items:flex-end}
+.tb.io{gap:8px}.tb.io .btn{min-height:40px;padding:0 12px;font-size:12px}.tb .sep{flex:1}
+@media(max-width:600px){.tb .sep{display:none}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--panel2)}
+td.ra{white-space:nowrap;text-align:right}#tbl td:first-child{white-space:nowrap}
+.bd{display:inline-block;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:600;background:var(--panel2);white-space:nowrap}
+.bd.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.bd.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.bd.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.bd.info{color:var(--slate);background:color-mix(in srgb,var(--sky) 30%,transparent)}
+:root[data-theme=dark] .bd.info{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bd.info{color:var(--sky)}}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+
+/* dashboard */
+.dgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px}
+.hero{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,light-dark(#e3f2fb,#132838),light-dark(#f7fbfe,#101e29) 55%,light-dark(#fde9e7,#24202b));border:1px solid light-dark(#fff,var(--line));box-shadow:0 14px 34px -18px var(--shadow);border-radius:20px;padding:16px;position:relative;overflow:hidden}
+.hero svg{width:100%;height:auto;display:block}
+.hero .cap{padding:4px 4px 0}
+.hero .cap h2{font-size:20px}.hero .cap p{margin:2px 0 0;color:var(--mute);font-size:11px}
+.col{display:grid;gap:20px;align-content:start}
+.alerts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.alerts li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px}
+.alerts li i{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none;margin-top:6px}
+.alerts li.bad i{background:var(--bad)}
+.alerts a{color:inherit}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px}
+.bar .tr{height:14px;background:var(--panel2);border-radius:7px;overflow:hidden}
+.bar .tr span{display:block;height:100%;background:var(--slate);border-radius:7px}
+.bar .tr span.a{background:var(--coral)}
+.bar b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+svg text{font-family:"Plus Jakarta Sans",sans-serif}
+.flow{stroke-dasharray:6 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.glow{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(max-width:1100px){.dgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.flow,.glow{animation:none}.kpi{transition:none}}
+
+/* modal + toast */
+#ov{position:fixed;inset:0;background:rgba(8,16,22,.55);display:grid;place-items:center;z-index:100;padding:16px}
+#dlg{background:var(--bg);border-radius:18px;width:min(760px,100%);max-height:calc(100% - 20px);overflow:auto;padding:20px 22px;display:grid;gap:16px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#dlg>header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fg .ro input{background:var(--panel);color:var(--mute)}
+#dlg footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14212b;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+#toast button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;min-height:36px;padding:0 12px}
+.doc{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;background:var(--bg)}
+.doc .hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.doc .hd .logo{width:104px;padding:6px;border:1px solid var(--line);flex:none}
+.doc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:12px}
+.doc dt{color:var(--mute)}.doc dd{margin:0;font-weight:500}
+.tot{display:grid;justify-content:end;gap:4px;font-size:12px}
+.tot div{display:flex;justify-content:space-between;gap:30px}
+.tot div:last-child{font-weight:700;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.etims{border:1px dashed var(--sky);border-radius:12px;padding:12px;font-size:11px;display:grid;gap:6px;background:color-mix(in srgb,var(--sky) 10%,transparent)}
+.note{font-size:11px;color:var(--mute);margin:0}
+details.card summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){table{font-size:11px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+.lg3{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:10.5px;color:var(--mute);margin-top:6px}.lg3 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g2s{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}@media(max-width:820px){.g2s{grid-template-columns:1fr}}
+.d3{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .2s;box-shadow:0 2px 0 var(--line),0 18px 30px -18px var(--shadow)}
+.d3:hover{box-shadow:0 2px 0 var(--line),0 26px 40px -18px var(--shadow)}
+.iso3{width:100%;height:auto;max-height:360px;display:block;margin:0 auto}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #bgfx{opacity:.42}}
+#bgfx svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#app,#login{position:relative;z-index:1}
+#login{background:transparent}
+.bx-tk{animation:bxdrive 26s linear infinite}.bx-tk.l{animation-name:bxback}
+@keyframes bxdrive{from{transform:translateX(-320px)}to{transform:translateX(1920px)}}
+@keyframes bxback{from{transform:translateX(1920px)}to{transform:translateX(-320px)}}
+.bx-wh{transform-box:fill-box;transform-origin:center;animation:bxspin .9s linear infinite}
+.bx-gear{transform-box:fill-box;transform-origin:center;animation:bxspin 5s linear infinite}
+@keyframes bxspin{to{transform:rotate(360deg)}}
+.bx-puff{transform-box:fill-box;transform-origin:center;animation:bxrise 7s ease-out infinite;opacity:0}
+@keyframes bxrise{0%{transform:translate(0,0) scale(.35);opacity:0}12%{opacity:.85}100%{transform:translate(70px,-230px) scale(2.6);opacity:0}}
+.bx-spark{animation:bxtw 3.2s ease-in-out infinite;opacity:0}
+@keyframes bxtw{0%,100%{opacity:0}50%{opacity:1}}
+.bx-flame{transform-box:fill-box;transform-origin:left center;animation:bxflame .5s ease-in-out infinite alternate}
+@keyframes bxflame{from{transform:scaleX(.8);opacity:.75}to{transform:scaleX(1.15);opacity:1}}
+.bx-bucket{animation:bxbk 4s linear infinite}
+@keyframes bxbk{from{transform:translate(0,0)}to{transform:translate(150px,-165px)}}
+@media(prefers-reduced-motion:reduce){#bgfx *{animation:none!important}#bgfx animateTransform{display:none}}
+.sync{font-size:12px;font-weight:600;color:var(--ok,#2e8b57);white-space:nowrap}.sync[data-s=saving]{color:var(--mute)}.sync[data-s=err]{color:var(--bad,#c0392b)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="bgfx" aria-hidden="true"></div>
+
+<div id="login">
+  <section class="art">
+    <h1>Orata cement plant ERP</h1>
+    <p>Quarry to customer in one system: production, kiln, quality, silos, weighbridge, sales, finance and payroll for Orata International Limited.</p>
+    <svg id="loginScene" viewBox="150 20 800 610" role="img" aria-label="Isometric drawing of the cement plant"></svg>
+  </section>
+  <section class="form">
+    <form id="lf" autocomplete="on">
+      <div class="logo"><span class="logoimg"></span></div>
+      <div style="text-align:center"><h2 style="font-size:26px">Sign in</h2><p class="note" style="margin-top:6px">Use the email and password your administrator gave you.</p></div>
+      <label>Email<input id="lu" name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="le"></p>
+      <button class="btn pri" type="submit" id="lbtn" style="justify-content:center">Sign in</button>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px"><a href="#" id="forgot">Forgot password?</a><a href="#" id="firstSetup" hidden>First-time setup</a></div>
+    </form>
+  </section>
+</div>
+
+<div id="app" hidden>
+  <nav id="side" aria-label="Modules"></nav>
+  <div id="main">
+    <header id="top">
+      <button class="btn" id="menu" aria-label="Open menu"><i data-lucide="menu"></i>Menu</button>
+      <div class="ttl" id="ttl"></div>
+      <label style="flex-direction:row;display:flex;align-items:center;gap:8px" for="cur"><span class="cl" style="font-weight:600">Currency</span><select id="cur"></select></label>
+      <div class="who"><span class="av" id="av"></span><div><b id="un"></b><small id="ur"></small></div></div>
+      <span id="sync" class="sync" data-s="ok" title="Saved to the database">● Saved</span><button class="btn" id="out" aria-label="Log out"><i data-lucide="log-out"></i><span>Log out</span></button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="ov" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+{
+const LOGO_FULL="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"12 0 690 820\" role=\"img\" aria-label=\"Orata International Ltd, Mines and Minerals\"><g transform=\"translate(109,8) scale(.78)\"><g>\n<polygon fill=\"#3e5f88\" points=\"447,25 385,25 385,42 268,159 268,250 447,85\"/>\n<polygon fill=\"#c24b48\" points=\"372,192 372,262 168,405 85,405\"/>\n<polygon fill=\"#dc5550\" points=\"193,25 255,25 255,42 372,159 372,262 193,85\"/>\n<polygon fill=\"#2f93cf\" points=\"272,180 550,405 465,405 272,258\"/>\n<rect fill=\"#dc5550\" x=\"270\" y=\"352\" width=\"38\" height=\"38\"/><rect fill=\"#3e5f88\" x=\"318\" y=\"352\" width=\"38\" height=\"38\"/>\n<rect fill=\"#3e5f88\" x=\"270\" y=\"400\" width=\"38\" height=\"38\"/><rect fill=\"#dc5550\" x=\"318\" y=\"400\" width=\"38\" height=\"38\"/>\n</g></g><g transform=\"translate(0,410)\"><g fill=\"#2f4f75\">\n<path d=\"M35,60H124A87.5,87.5 0 1 1 36.5,147.5Z\"/><rect x=\"33\" y=\"126\" width=\"92\" height=\"10\" fill=\"#fff\"/><circle cx=\"124\" cy=\"150\" r=\"21\" fill=\"#fff\"/>\n<g transform=\"translate(-32,0)\"><path d=\"M258,235V142A42,42 0 0 1 300,100H340V142H302V235Z\"/>\n<path d=\"M425,100H495V235H425A67.5,67.5 0 0 1 425,100Z\"/><circle cx=\"427\" cy=\"168\" r=\"11\" fill=\"#fff\"/>\n<path d=\"M512,72H552V112H574V148H552V180H574V235H560A48,48 0 0 1 512,187Z\"/>\n<path d=\"M642,100H712V235H642A67.5,67.5 0 0 1 642,100Z\"/><circle cx=\"644\" cy=\"168\" r=\"11\" fill=\"#fff\"/>\n<circle cx=\"690\" cy=\"52\" r=\"15\" fill=\"none\" stroke=\"#2f4f75\" stroke-width=\"3.5\"/><text x=\"690\" y=\"59.5\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Quicksand,Arial,sans-serif\">R</text></g>\n</g>\n<g fill=\"#2a87c0\" font-family=\"Quicksand,'Arial Rounded MT Bold',Arial,sans-serif\" font-weight=\"700\" font-size=\"62\">\n<text x=\"35\" y=\"318\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">INTERNATIONAL LTD</text>\n<text x=\"35\" y=\"405\" textLength=\"645\" lengthAdjust=\"spacingAndGlyphs\">MINES &amp; MINERALS</text></g></g></svg>",LOGO_MARK="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"70 15 495 440\" role=\"img\" aria-label=\"Orata\"><g>\n<polygon fill=\"#3e5f88\" points=\"447,25 385,25 385,42 268,159 268,250 447,85\"/>\n<polygon fill=\"#c24b48\" points=\"372,192 372,262 168,405 85,405\"/>\n<polygon fill=\"#dc5550\" points=\"193,25 255,25 255,42 372,159 372,262 193,85\"/>\n<polygon fill=\"#2f93cf\" points=\"272,180 550,405 465,405 272,258\"/>\n<rect fill=\"#dc5550\" x=\"270\" y=\"352\" width=\"38\" height=\"38\"/><rect fill=\"#3e5f88\" x=\"318\" y=\"352\" width=\"38\" height=\"38\"/>\n<rect fill=\"#3e5f88\" x=\"270\" y=\"400\" width=\"38\" height=\"38\"/><rect fill=\"#dc5550\" x=\"318\" y=\"400\" width=\"38\" height=\"38\"/>\n</g></svg>";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ds(d)};
+const TODAY=ds(new Date()),MONTH=TODAY.slice(0,7);
+const fD=s=>{if(!s)return'';const d=new Date(s+'T00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+let sd=20261221;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,R=(a,b)=>a+rnd()*(b-a),RI=(a,b)=>Math.round(R(a,b)),pick=a=>a[Math.floor(rnd()*a.length)];
+
+/* ---------- settings ---------- */
+const CURS={KES:['Kenyan shilling',1],USD:['US dollar',130.1],EUR:['Euro',152.4],GBP:['British pound',174.6],UGX:['Ugandan shilling',.0362],TZS:['Tanzanian shilling',.0531],RWF:['Rwandan franc',.0898],BIF:['Burundian franc',.0438],ETB:['Ethiopian birr',.83],ZAR:['South African rand',7.42],AED:['UAE dirham',35.42],INR:['Indian rupee',1.47],CNY:['Chinese yuan',18.2]};
+const DEF_SET={company:'Orata International Limited',tag:'Mines & Minerals',pin:'P051948372K',vatno:'0148271X',addr:'Plot 17, Athi River EPZ Road, Machakos County, Kenya',phone:'+254 700 555 210',email:'accounts@orata.example',vat:16,rates:Object.fromEntries(Object.entries(CURS).map(([k,v])=>[k,v[1]])),logo:null,scu:'KRACU0300012345'};
+let SET=Object.assign({},DEF_SET,LS.get('orata-set',{}));SET.rates=Object.assign({},DEF_SET.rates,SET.rates||{});
+const saveSet=()=>{LS.set('orata-set',SET);if(FB.on)FB.db.doc('meta/settings').set(JSON.parse(JSON.stringify(SET))).catch(e=>toast('Could not save settings: '+e.code))};
+let CUR=LS.get('orata-cur','KES');if(!SET.rates[CUR])CUR='KES';
+const rate=()=>SET.rates[CUR]||1;
+const nf=(o)=>new Intl.NumberFormat('en-KE',o);
+const money=(k,c)=>{const v=(+k||0)/rate();try{return nf({style:'currency',currency:CUR,currencyDisplay:'code',notation:c?'compact':'standard',maximumFractionDigits:c?1:(Math.abs(v)<100?2:0)}).format(v)}catch(e){return CUR+' '+v.toFixed(0)}};
+const num=(v,d=0)=>nf({maximumFractionDigits:d,minimumFractionDigits:d}).format(+v||0);
+const pct=v=>num(v,1)+'%';
+
+/* ---------- users ---------- */
+let USERS=[];
+const ROLES={admin:'*',md:'*',director:'*',office:'dashboard attendance payroll expenses revenue procurement logistics reports',plant:'dashboard planning raw kiln grinding qc silos readymix weighbridge energy reports machinery electrical mechanical logistics expenses attendance',finance:'dashboard sales dealers procurement finance energy payroll attendance reports weighbridge machinery logistics expenses revenue pnl ledger',sales:'dashboard silos readymix weighbridge sales dealers reports logistics'};
+let ME=null;
+
+/* ---------- seed data ---------- */
+const PRODUCTS=['CEM I 42.5N','CEM II/B-P 42.5N','CEM IV/B 32.5N','Bulk CEM I 42.5N'];
+const PRICE={'CEM I 42.5N':705,'CEM II/B-P 42.5N':668,'CEM IV/B 32.5N':627,'Bulk CEM I 42.5N':13650};
+const UOM=p=>p.startsWith('Bulk')?'Tonne':'Bag 50kg';
+const TOWNS=['Nairobi','Thika','Machakos','Nakuru','Eldoret','Kisumu','Mombasa','Nyeri','Meru','Kitui','Embu','Kericho','Garissa','Kitengela'];
+function seed(){
+ sd=20261221;
+ const db={};
+ db.dealers=[['Kamau Hardware & Builders','Thika','Central','John Kamau','Platinum',9e6],['Lake Basin Building Supplies','Kisumu','Nyanza','Achieng Odhiambo','Gold',6e6],['Coastline Construction Stores','Mombasa','Coast','Salim Mwinyi','Platinum',12e6],['Rift Valley Stockists','Nakuru','Rift Valley','Wilson Kiprotich','Gold',7e6],['Eldoret Hardware Mart','Eldoret','Rift Valley','Faith Jepkosgei','Silver',4e6],['Machakos Cement Distributors','Machakos','Eastern','Daniel Musyoka','Gold',5e6],['Highlands Hardware Nyeri','Nyeri','Central','Lucy Wairimu','Silver',3e6],['Meru Mega Hardware','Meru','Eastern','Kevin Mutethia','Silver',3.5e6],['Kitengela Builders Depot','Kitengela','Nairobi','Mary Naserian','Gold',6e6],['North Eastern Traders','Garissa','North Eastern','Abdi Hussein','Silver',2.5e6],['Kericho Tea Belt Hardware','Kericho','Rift Valley','Ezekiel Langat','Silver',2e6],['Nairobi Metro Construction','Nairobi','Nairobi','Wanjiru Mugo','Platinum',15e6]]
+  .map((d,i)=>({id:'DL-'+pad(i+1,3),name:d[0],town:d[1],region:d[2],contact:d[3],phone:'+254 700 555 '+(101+i*41),pin:'P05'+RI(1000000,9999999)+pick('ABCKLMQ'.split('')),tier:d[4],limit:d[5]*15,status:i==9?'On hold':'Active'}));
+ const dn=db.dealers.map(d=>d.name);
+ db.sales=[];
+ for(let day=182;day>=0;day--){const n=RI(3,4);for(let k=0;k<n;k++){const p=pick([...PRODUCTS,PRODUCTS[0],PRODUCTS[2],PRODUCTS[2]]),bulk=p.startsWith('Bulk'),c=pick(dn),trucks_=RI(6,20),r=rnd(),st=day>60?'Paid':day>30?(r<.75?'Paid':'Overdue'):(r<.5?'Paid':'Unpaid');
+  db.sales.push({id:'',date:ago(day),cust:c,pin:'',prod:p,qty:bulk?trucks_*32:trucks_*600,price:PRICE[p]*(1-RI(0,4)/100),status:st,cu:'',pay:pick(['Bank transfer','M-Pesa Paybill','Cheque','RTGS'])})}}
+ db.sales.sort((a,b)=>a.date<b.date?-1:1).forEach((s,i)=>{s.id='INV-'+s.date.slice(2,4)+s.date.slice(5,7)+'-'+pad(i+101,4);s.cu='0041'+pad(RI(1e6,9e6),7)+pad(i+1,5);s.pin=db.dealers.find(d=>d.name==s.cust).pin});
+ db.sales.reverse();
+ const trucks=()=>'K'+pick(['CA','CB','CC','CD','CE','CF','DA','DB','DC'])+pick('ABCDEFGHJKLMNPRSTUVWXYZ'.split(''))+' '+RI(100,999)+pick('ABCDEFGHJKLMNPRSTUVWXYZ'.split(''));
+ const drivers=['Peter Mutua','Samuel Kiprono','James Omondi','Ali Hassan','David Njoroge','Joseph Wekesa','Hassan Abdi','Brian Cheruiyot','Moses Kariuki','Patrick Ouma','Stephen Mwangi','Ibrahim Noor'];
+ db.weighbridge=[];
+ for(let i=0;i<64;i++){const day=i<11?0:RI(1,8),p=pick(PRODUCTS),tare=R(14.2,16.4),net=p.startsWith('Bulk')?R(30,34):pick([28,29,30,30,25]);const c=pick(db.dealers);
+  db.weighbridge.push({id:'',date:ago(day),time:pad(RI(6,18))+':'+pad(RI(0,59)),truck:trucks(),driver:pick(drivers),cust:c.name,prod:p,tare:+tare.toFixed(2),gross:+(tare+net).toFixed(2),dest:c.town,status:day>0?(rnd()<.85?'Delivered':'In transit'):pick(['Weighed out','Weighed out','In transit','Loading','At gate'])})}
+ db.weighbridge.sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1).forEach((w,i)=>w.id='WB-'+pad(24310+i,6));db.weighbridge.reverse();
+ db.weighbridge.forEach(w=>{if(w.status=='Loading'||w.status=='At gate')w.gross=w.tare});
+ db.kiln=[];
+ for(let i=0;i<30;i++)['C','B','A'].forEach((sh,j)=>{const rh=i==9?[6.1,.6,7.8][j]:i==17&&j==0?3.2:+R(7.5,8).toFixed(1),feed=+R(196,212).toFixed(1);db.kiln.push({id:'',date:ago(i),shift:sh,kiln:'Kiln 1',feed,hrs:rh,clinker:Math.round(feed*rh/1.57),bzt:RI(1420,1468),heat:RI(732,786)+(i==9?40:0),fcao:+R(.8,1.6).toFixed(2),stop:Math.round((8-rh)*60),rem:i==9&&j==1?'Planned refractory inspection':i==17&&j==0?'ID fan trip':''})});
+ db.kiln.forEach((k,i)=>k.id='KL-'+pad(db.kiln.length-i,5));
+ db.grinding=[];
+ for(let i=0;i<30;i++)['C','B','A'].forEach(sh=>[['Cement Mill 1','CEM I 42.5N',R(86,95),R(3450,3800)],['Cement Mill 2',i%3?'CEM IV/B 32.5N':'CEM II/B-P 42.5N',R(108,121),R(4100,4550)]].forEach(([m,p,t,b],j)=>{const h=+R(6.4,7.9).toFixed(1);db.grinding.push({id:'',date:ago(i),shift:sh,mill:m,prod:p,hrs:h,out:Math.round(t*h),kwh:+R(j?30:33,j?35:38.5).toFixed(1),blaine:Math.round(b),res:+R(7.5,12).toFixed(1),gyp:+R(4.2,5.4).toFixed(1)})}));
+ db.grinding.forEach((g,i)=>g.id='GM-'+pad(db.grinding.length-i,5));
+ db.qc=[];
+ for(let i=0;i<26;i++){const m=pick(['Raw meal','Clinker','Cement','Cement','Cement']),p=m=='Cement'?pick(PRODUCTS.slice(0,3)):'',c425=p.includes('42.5'),s28=m=='Cement'?+(c425?R(48,56):R(35.5,41.5)).toFixed(1):'',fail=i==6;
+  db.qc.push({id:'QC-'+pad(5120+i,5),date:ago(Math.floor(i*1.1)),shift:pick(['A','B','C']),mat:m,prod:p||(m=='Clinker'?'Kiln 1 clinker':'Kiln feed'),lsf:m!='Cement'?+R(93.5,97.5).toFixed(1):'',so3:m=='Cement'?+R(2.2,3.1).toFixed(2):'',loi:+R(m=='Raw meal'?34:m=='Clinker'?.2:2,m=='Raw meal'?36:m=='Clinker'?.6:4.5).toFixed(2),s2:m=='Cement'?+(c425?R(21,27):R(12,16)).toFixed(1):'',s28:fail?41.2:s28,verdict:fail?'Fail':(i<2&&m=='Cement'?'Pending 28d':'Pass'),analyst:pick(['M. Chebet','K. Ndirangu','A. Wafula','R. Mohamed'])});
+  if(fail){db.qc[i].mat='Cement';db.qc[i].prod='CEM I 42.5N';db.qc[i].lsf='';db.qc[i].so3=3.4;db.qc[i].s2=19.8}}
+ db.silos=[['Clinker store CS-1','Clinker','Clinker store',60000,38450],['Raw meal silo RM-1','Raw meal','Silo',15000,11240],['Cement silo S-1','CEM I 42.5N','Silo',8000,6120],['Cement silo S-2','CEM I 42.5N','Silo',8000,3480],['Cement silo S-3','CEM IV/B 32.5N','Silo',10000,8710],['Cement silo S-4','CEM II/B-P 42.5N','Silo',6000,1240],['Bagged warehouse W-1','Mixed bagged','Bagged store',4000,2860],['Coal yard CY-1','Imported coal','Open yard',25000,9800]]
+  .map((s,i)=>({id:'ST-'+pad(i+1,2),name:s[0],prod:s[1],type:s[2],cap:s[3],lvl:s[4],upd:TODAY}));
+ db.planning=[];
+ const lines=[['Kiln 1','Clinker',3200],['Cement Mill 1','CEM I 42.5N',2050],['Cement Mill 2','CEM IV/B 32.5N',2600],['Packing plant','Bagged cement',3800]];
+ let pn=1;for(let d=-6;d<=7;d++){lines.forEach(([l,p,q],j)=>{if(d%2&&j==3)return;const dt=ago(-d),past=d<0,st=d<0?'Completed':d==0?'In progress':'Planned',dl=(d==-3&&j==2);
+  db.planning.push({id:'PP-'+pad(pn++,4),date:dt,line:l,prod:j==2&&d%3==0?'CEM II/B-P 42.5N':p,shift:'A+B+C',plan:q,act:past?Math.round(q*(dl?.72:R(.9,1.03))):d==0?Math.round(q*.46):0,status:dl?'Delayed':st,owner:pick(['G. Wanjiku','T. Kiplagat','S. Achieng'])})})}
+ db.planning.reverse();
+ db.raw=[['Limestone','Own quarry, Kitui','t',182000,41500,52300,60000,385],['Clay / shale','Athi River pit','t',21400,6800,7900,8000,420],['Iron ore','Kitui supplier','t',3600,900,1180,1500,3900],['Gypsum','Garissa gypsum works','t',4200,1600,1950,2500,7400],['Pozzolana','Kajiado pozzolana pit','t',16800,7600,8100,9000,1150],['Coal (imported)','Mombasa port, South Africa origin','t',9800,8000,8600,10000,24800],['Fly ash','Imported, Mombasa','t',2400,1200,1100,1500,6200],['Grinding aid','Nairobi chemicals supplier','kg',8200,4000,4600,5000,310],['Paper bags 50kg','Thika bag maker','pcs',612000,900000,1012000,500000,38],['Refractory bricks','Imported','pcs',1800,0,240,2000,4100],['Diesel','Fuel depot, Athi River','L',42000,80000,86500,30000,172]]
+  .map((r,i)=>({id:'RM-'+pad(i+1,3),item:r[0],src:r[1],unit:r[2],open:r[3],rec:r[4],use:r[5],reorder:r[6],cost:r[7]}));
+ db.readymix=[];
+ const sites=['Konza Technopolis block C','Ruiru bypass apartments','Mombasa Road logistics park','Syokimau estate phase 2','Thika Road mall extension','Kitengela affordable housing','Machakos county hospital wing','Athi River EPZ warehouse'];
+ const gp={'C20/25':11500,'C25/30':12800,'C30/37':14200,'C35/45':15900};
+ for(let i=0;i<22;i++){const g=pick(Object.keys(gp));db.readymix.push({id:'RMX-'+pad(880+i,5),date:ago(Math.floor(i*.9)),shift:pick(['A','A','B','B','C']),site:pick(sites),client:pick(['Nairobi Metro Construction','Savannah Homes Ltd','County Government of Machakos','Tausi Developers','Boma Logistics Ltd']),grade:g,vol:RI(6,64),cem:g=='C20/25'?300:g=='C25/30'?340:g=='C30/37'?380:420,truck:'Mixer '+pick(['TM-04','TM-07','TM-09','TM-12','TM-15']),price:gp[g],status:i<3?pick(['Batching','On route']):'Delivered'})}
+ db.procurement=[['Mombasa Coal Importers Ltd','Imported coal 6,000 kcal/kg','t',8000,23900],['Kenya Power (KPLC)','Electricity, November bill','kWh',6480000,16.2],['Garissa Gypsum Works','Natural gypsum','t',1600,7200],['Thika Bag Makers Ltd','Paper bags 50kg, 3-ply','pcs',900000,37.5],['Athi Fuel Depot','Diesel','L',80000,171],['Rift Refractories Ltd','Magnesia-spinel bricks','pcs',600,4050],['Kajiado Pozzolana Pit','Pozzolana','t',7600,1120],['Nairobi Industrial Chemicals','Grinding aid','kg',4000,305],['East Africa Bearings','Mill girth gear bearing set','set',2,1860000],['Savannah Lubricants','Kiln tyre lubricant','drum',24,38500],['Kitui Iron Ore Co.','Iron ore','t',900,3850],['Mombasa Ash Traders','Fly ash','t',1200,6150],['Pan-Africa Spares','Weighbridge load cells','set',1,940000],['Coast Shipping & Clearing','Coal port handling','lot',1,2150000]]
+  .map((p,i)=>({id:'PO-'+pad(2611+i,5),date:ago(RI(1,40)),supp:p[0],item:p[1],unit:p[2],qty:p[3],price:p[4],status:i<3?'Approved':i<6?'Received':i<10?'Paid':pick(['Draft','Approved']),due:ago(RI(-30,10))}));
+ db.procurement.sort((a,b)=>a.date<b.date?1:-1);
+ const acc=['Sales revenue','Cost of sales','Electricity (KPLC)','Fuel & coal','Salaries & wages','VAT payable','Bank: KCB','Bank: Equity','M-Pesa Paybill','Repairs & maintenance','Transport & logistics','Trade receivables','Trade payables'];
+ db.finance=[['Cement sales, week 50','Trade receivables','Sales revenue',48200000],['Dealer receipts','Bank: KCB','Trade receivables',31600000],['M-Pesa collections','M-Pesa Paybill','Trade receivables',4850000],['KPLC November bill','Electricity (KPLC)','Trade payables',104976000],['Coal shipment','Fuel & coal','Trade payables',191200000],['Payroll December','Salaries & wages','Bank: Equity',18400000],['VAT on sales, November','Trade receivables','VAT payable',27900000],['Kiln refractory repair','Repairs & maintenance','Bank: KCB',2430000],['Dispatch haulage','Transport & logistics','Bank: Equity',6720000],['Paid KPLC','Trade payables','Bank: KCB',98000000],['Cement sales, week 51','Trade receivables','Sales revenue',52650000],['Dealer receipts','Bank: Equity','Trade receivables',39800000]]
+  .map((f,i)=>({id:'JV-'+pad(1201+i,5),date:ago(28-i*2.2|0),desc:f[0],dr:f[1],cr:f[2],amt:f[3]}));
+ db.finance.reverse();
+ db.energy=[];
+ for(let m=5;m>=0;m--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-m);const ce=m==0?Math.round(41800):RI(58000,66500),cl=Math.round(ce*.78);
+  db.energy.push({id:'EN-'+ds(d).slice(0,7),month:ds(d).slice(0,7),cement:ce,disp:m==0?39900:Math.round(ce*R(.95,1.03)),clinker:cl,kwh:Math.round(ce*R(98,108)),kwhc:+R(15.6,16.8).toFixed(2),coal:Math.round(cl*R(.108,.116)),coalc:RI(23500,25200),diesel:Math.round(ce*R(1.2,1.45)),dieselc:RI(168,178)})}
+ db.energy.reverse();
+ db.payroll=[['Grace Wanjiku','Production','Plant Manager',480000,60000],['Tobias Kiplagat','Production','Kiln Supervisor',210000,25000],['Sharon Achieng','Production','Mill Shift Lead',145000,18000],['Mercy Chebet','Quality','Chief Chemist',265000,30000],['Kelvin Ndirangu','Quality','Lab Analyst',88000,10000],['Peter Otieno','Finance','Finance Manager',420000,50000],['Joy Atieno','Finance','Accountant',138000,12000],['Amina Kiptoo','Sales','Sales & Dispatch Lead',230000,35000],['Hassan Abdi','Logistics','Weighbridge Clerk',62000,8000],['Paul Mutiso','Maintenance','Mechanical Engineer',245000,25000],['Esther Nduta','HR','HR Officer',150000,15000],['Musa Lekishon','Security','Security Supervisor',48000,6000],['Daniel Kirui','Maintenance','Electrician',98000,10000],['Ruth Wambui','Quarry','Quarry Supervisor',132000,16000]]
+  .map((e,i)=>({id:'EMP-'+pad(i+1,3),name:e[0],dept:e[1],pos:e[2],basic:e[3],allow:e[4],ot:e[3]<150000?'Yes':'No',pin:'A0'+RI(10000000,99999999)+pick('ABCDEFGHJK'.split('')),bank:pick(['KCB','Equity','Co-op Bank','NCBA','Absa Kenya'])}));
+
+ db.machinery=[['CR-01','Limestone crusher','Quarry','Impact hammer crusher',630,'6.6 kV',740,'600 t/h, feed size 1,200 mm',2014,'A','Running'],
+ ['BC-01','Limestone overland belt conveyor','Quarry','1.2 km belt, 1,000 mm wide',315,'6.6 kV',1490,'800 t/h',2014,'B','Running'],
+ ['RM-01','Raw mill','Raw milling','Vertical roller mill',3150,'6.6 kV',990,'250 t/h raw meal, 12% residue 90 µm',2014,'A','Running'],
+ ['BE-01','Kiln feed bucket elevator','Kiln','Belt bucket elevator, 85 m',250,'415 V',1480,'300 t/h',2014,'A','Running'],
+ ['PH-01','Preheater & precalciner','Kiln','5-stage cyclone tower, inline calciner',0,'',0,'3,200 t/d clinker',2014,'A','Running'],
+ ['KL-01','Rotary kiln main drive','Kiln','Kiln Ø4.0 × 60 m, VFD drive',450,'690 V',1000,'3.5 rpm kiln, 3,200 t/d',2014,'A','Running'],
+ ['FN-01','Kiln ID fan','Kiln','Centrifugal fan, VFD',2500,'6.6 kV',990,'650,000 m³/h at -7,000 Pa',2014,'A','Running'],
+ ['CL-01','Clinker grate cooler drives','Kiln','Reciprocating grate, 4 hydraulic drives',220,'415 V',1480,'3,400 t/d',2014,'A','Running'],
+ ['FN-02','Cooler fans (8 units)','Kiln','Centrifugal fans',880,'415 V',1480,'Total 520,000 m³/h',2014,'B','Running'],
+ ['CM-01','Coal mill','Coal milling','Vertical roller mill',800,'6.6 kV',990,'30 t/h, 10% residue 90 µm',2015,'A','Running'],
+ ['BM-01','Cement mill 1','Cement milling','Ball mill Ø4.2 × 13 m, 2-chamber',3550,'6.6 kV',990,'90 t/h CEM I at 3,600 Blaine',2014,'A','Running'],
+ ['BM-02','Cement mill 2','Cement milling','Ball mill with roller press',4200,'6.6 kV',990,'120 t/h CEM IV/B',2019,'A','Under maintenance'],
+ ['SP-01','High-efficiency separator','Cement milling','Dynamic separator, VFD',250,'415 V',1480,'Up to 400 t/h feed',2019,'B','Running'],
+ ['PK-01','Rotary packer 1','Packing','8-spout rotary packer',110,'415 V',1450,'100 t/h, 2,000 bags/h',2014,'A','Running'],
+ ['PK-02','Rotary packer 2','Packing','8-spout rotary packer',110,'415 V',1450,'100 t/h, 2,000 bags/h',2020,'A','Running'],
+ ['TL-01','Truck loader','Packing','Automatic bag truck loader',30,'415 V',1450,'2,400 bags/h',2020,'B','Standby'],
+ ['CP-01','Air compressors (2 units)','Utilities','Screw compressors',320,'415 V',2970,'2 × 26 m³/min at 7 bar',2014,'B','Running'],
+ ['TR-01','Main transformer','Utilities','33 / 6.6 kV ONAN',0,'33 kV',0,'25 MVA',2014,'A','Running'],
+ ['DG-01','Standby diesel generator','Utilities','Diesel genset',1600,'415 V',1500,'2,000 kVA, kiln and emergency loads',2016,'B','Standby'],
+ ['WB-02','Weighbridge','Dispatch','Pit-less weighbridge, 4 load cells',3,'240 V',0,'80 t, 18 m deck',2018,'B','Running'],
+ ['EX-01','Quarry excavator','Mobile','Hydraulic excavator, 50 t class',300,'Diesel',0,'3.5 m³ bucket',2021,'A','Running'],
+ ['WL-01','Wheel loader','Mobile','Front loader',350,'Diesel',0,'6.5 m³ bucket',2020,'B','Breakdown'],
+ ['DT-01','Quarry dump trucks (4 units)','Mobile','Rigid dump trucks',4*450,'Diesel',0,'4 × 40 t payload',2021,'A','Running']]
+  .map(m=>({id:m[0],name:m[1],area:m[2],model:m[3],kw:m[4],volt:m[5],rpm:m[6],spec:m[7],year:m[8],crit:m[9],status:m[10]}));
+ db.electrical=[];
+ const ed=[['Raw mill',3150,6.6,.87],['Kiln ID fan',2500,6.6,.88],['Cement mill 1',3550,6.6,.86],['Coal mill',800,6.6,.85],['Limestone crusher',630,6.6,.84],['Rotary kiln main drive',450,.69,.9]];
+ for(let i=0;i<10;i++)['C','B','A'].forEach((sh,si)=>ed.forEach(([n,kw,kv,pf],j)=>{const lf=R(.72,.92),pfa=+(pf+R(-.03,.02)).toFixed(2),a=Math.round(kw*lf/(1.732*kv*pfa)),trip=i==3&&j==4&&si==1;db.electrical.push({id:'',date:ago(i),shift:sh,equip:n,kv:+(kv*R(.98,1.02)).toFixed(kv<1?3:2),amps:a,pf:pfa,hrs:trip?1.5:+R(7.2,8).toFixed(1),mdkva:Math.round(kw*lf/pfa*R(1.04,1.12)),wtemp:RI(68,96)+(i==1&&j==2&&si==0?24:0),status:trip?'Trip':(i==1&&j==2&&si==0?'Alarm':'Normal'),eng:pick(['D. Kirui','P. Mutiso','E. Kamau']),rem:trip?'Overcurrent trip, reset after belt jam cleared':(i==1&&j==2&&si==0?'Winding temp high, cooling fan checked':'')})}));
+ db.electrical.forEach((e,i)=>e.id='EL-'+pad(db.electrical.length-i,4));
+ db.mechanical=[];
+ const mq=['Raw mill','Kiln ID fan','Rotary kiln main drive','Clinker grate cooler drives','Cement mill 1','Cement mill 2','Coal mill','Limestone crusher','Kiln feed bucket elevator','Rotary packer 1','Air compressors (2 units)','Wheel loader'];
+ for(let i=0;i<22;i++){const e=mq[i%mq.length],v=+R(1.4,4.2).toFixed(1),crit=e=='Wheel loader'||(e=='Cement mill 2'&&i<12),watch=!crit&&rnd()<.18;db.mechanical.push({id:'ME-'+pad(400-i,4),date:ago(Math.floor(i*.7)),shift:pick(['A','A','B','C']),equip:e,vib:crit?+R(7.5,9.8).toFixed(1):watch?+R(4.6,6.8).toFixed(1):v,btemp:crit?RI(82,94):RI(48,72),oil:crit?'Change due':watch?'Top-up':'OK',hrs:RI(800,7800),cond:crit?'Critical':watch?'Watch':'Good',work:crit?(e=='Wheel loader'?'Transmission failure, awaiting parts':'Girth gear and pinion inspection, realignment'):watch?'Bearing greased, recheck in 7 days':'Routine inspection',next:ago(-RI(3,30)),tech:pick(['P. Mutiso','J. Ochieng','S. Barasa','M. Langat'])})}
+ db.logistics=[];
+ const vt=[['Bulker (cement tanker)',32],['Flatbed trailer (bagged)',30],['Tipper (quarry)',25],['Truck mixer (ready-mix)',8]];
+ for(let i=0;i<16;i++){const t=vt[i<5?0:i<11?1:i<14?2:3],own=i%3?'Own fleet':'Hired transporter';db.logistics.push({id:'FL-'+pad(i+1,3),reg:trucks(),type:t[0],cap:t[1],own,driver:pick(drivers),route:pick(['Athi River to Nairobi','Athi River to Mombasa','Athi River to Nakuru','Athi River to Kisumu','Quarry to crusher','Athi River to Machakos','Athi River to Eldoret']),trips:t[0].startsWith('Tipper')?RI(180,260):RI(8,26),km:t[0].startsWith('Tipper')?RI(2200,3200):RI(3800,11500),fuel:0,ins:ago(-RI(-20,300)),svc:ago(-RI(-5,45)),status:i==6?'In workshop':i==12?'Off road':pick(['On trip','On trip','Available'])});const l=db.logistics[i];l.fuel=Math.round(l.km/(t[0].startsWith('Truck')?2.6:t[0].startsWith('Tipper')?2.2:2.8))}
+
+ const xcat=[['Spares & maintenance',60e3,900e3,'16%'],['Transport & haulage',80e3,650e3,'16%'],['Casual wages',40e3,160e3,'Exempt'],['Packaging & consumables',30e3,380e3,'16%'],['Quarry royalties & county cess',90e3,320e3,'Exempt'],['Office & admin',5e3,60e3,'16%'],['Water & sanitation',15e3,60e3,'16%'],['Staff welfare & medical',20e3,140e3,'Exempt'],['Travel & accommodation',10e3,90e3,'16%'],['Bank charges',2e3,15e3,'Exempt'],['Professional fees',50e3,400e3,'16%'],['Marketing & promotions',30e3,250e3,'16%']];
+ const payees={'Spares & maintenance':['Pan-Africa Spares','East Africa Bearings','Athi Engineering Works'],'Transport & haulage':['Mlolongo Haulage Ltd','Rift Transporters','Coast Cargo Movers'],'Casual wages':['Casual labour, packing','Casual labour, quarry'],'Packaging & consumables':['Thika Bag Makers Ltd','Nairobi Industrial Chemicals'],'Quarry royalties & county cess':['County Government of Machakos','County Government of Kitui'],'Office & admin':['Office Mart Nairobi','Safaricom (airtime & data)'],'Water & sanitation':['Mavoko Water & Sewerage'],'Staff welfare & medical':['Athi River Medical Centre','Staff canteen supplier'],'Travel & accommodation':['Kenya Airways','Machakos Business Hotel'],'Bank charges':['KCB Bank','Equity Bank'],'Professional fees':['Audit & tax advisers','Legal counsel'],'Marketing & promotions':['Radio & print adverts','Dealer promotion event']};
+ db.expenses=[];
+ for(let dd=182;dd>=0;dd--){const n=RI(2,4);for(let j=0;j<n;j++){const c=pick(xcat),amt=Math.round(R(c[1],c[2])/100)*100;db.expenses.push({id:'',date:ago(dd),cat:c[0],desc:pick({'Spares & maintenance':['Bearings and seals','Conveyor belt splice','Kiln shell repair materials','Hydraulic hoses'],'Transport & haulage':['Haulage of bagged cement','Clinker transfer haulage','Gypsum delivery'],'Casual wages':['Daily casuals, packing house','Quarry casuals'],'Packaging & consumables':['Pallets and shrink wrap','Grinding aid top-up','Paper bags top-up'],'Quarry royalties & county cess':['Limestone royalty','County cess on dispatch'],'Office & admin':['Stationery','Internet and airtime','Printer toner'],'Water & sanitation':['Water bill','Exhauster services'],'Staff welfare & medical':['Staff medical claims','Canteen supplies'],'Travel & accommodation':['Sales team travel','Site visit, Mombasa'],'Bank charges':['Transfer charges','RTGS charges'],'Professional fees':['Quarterly audit fees','Legal review'],'Marketing & promotions':['Radio advert','Dealer promo branding']}[c[0]]),payee:pick(payees[c[0]]),method:pick(c[3]=='Exempt'&&c[0]!='Bank charges'?['Cash','M-Pesa','Bank transfer']:['Bank transfer','Cheque','M-Pesa']),amt,vat:c[3],ref:'RCT-'+RI(10000,99999),by:pick(['P. Otieno','J. Atieno','G. Wanjiku']),status:dd<2?pick(['Pending','Approved','Paid']):(rnd()<.9?'Paid':'Approved')})}}
+ for(let dd=182;dd>=0;dd--){const d=new Date();d.setDate(d.getDate()-dd);const date=ds(d),P=(cat,desc,payee,amt,vat,method)=>db.expenses.push({id:'',date,cat,desc,payee,method,amt:Math.round(amt/1000)*1000,vat,ref:'INV-'+RI(10000,99999),by:'P. Otieno',status:dd<3?'Approved':'Paid'});
+  if(d.getDate()==5){P('Casual wages','Contract labour, monthly (packing, loading, cleaning)','Athi Labour Contractors Ltd',R(30e6,34e6),'16%','Bank transfer');P('Insurance','Plant and fleet insurance, monthly premium','Insurance underwriter',4.2e6,'Exempt','Bank transfer');P('Security services','Guarding services, monthly','Security contractor',3.1e6,'16%','Bank transfer')}
+  if(d.getDay()==1){P('Transport & haulage','Weekly haulage to depots','Mlolongo Haulage Ltd',R(17e6,23e6),'16%','Bank transfer');P('Spares & maintenance','Weekly maintenance contract and spares','Athi Engineering Works',R(7e6,11e6),'16%','Bank transfer');P('Quarry royalties & county cess','Weekly limestone royalty','County Government of Kitui',R(1.6e6,2.4e6),'Exempt','Bank transfer')}}
+ db.expenses.sort((a,b)=>a.date<b.date?1:-1).forEach((e,i)=>e.id='EX-'+pad(db.expenses.length-i,5));
+ db.revenue=[];
+ const rsrc=[['Cash cement sales (counter)',40e3,450e3,'16%'],['Clinker sales',1.2e6,4.5e6,'16%'],['Transport recharge',60e3,380e3,'16%'],['Scrap sales',40e3,260e3,'16%'],['Rental income',150e3,150e3,'16%'],['Interest income',80e3,240e3,'Exempt']];
+ for(let i=0;i<70;i++){const c=pick(rsrc),dd=RI(0,182);db.revenue.push({id:'',date:ago(dd),src:c[0],cust:c[0]=='Interest income'?'KCB Bank (call deposit)':c[0]=='Rental income'?'Athi Logistics (yard rent)':pick(['Walk-in customers','Kitengela Builders Depot','Savannah Homes Ltd','Athi Scrap Dealers','Machakos Cement Distributors']),desc:c[0],method:pick(['M-Pesa','Bank transfer','Cash']),amt:Math.round(R(c[1],c[2])/100)*100,vat:c[3],ref:'RCP-'+RI(10000,99999),status:dd<10&&rnd()<.4?'Receivable':'Received'})}
+ db.revenue.sort((a,b)=>a.date<b.date?-1:1).forEach((r,i)=>r.id='RV-'+pad(i+1,5));db.revenue.reverse();
+ db.attendance=[];
+ {const st=new Date();st.setDate(1);st.setMonth(st.getMonth()-1);const end=new Date(),SHD=['Production','Quality','Security','Logistics','Maintenance','Quarry'],ST={A:360,B:840,C:1320,General:480},hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+  for(const d=new Date(st);d<=end;d.setDate(d.getDate()+1)){const w=d.getDay(),we=w==0||w==6,date=ds(d),wk=Math.floor((d-st)/6048e5);
+   db.payroll.forEach((e,ei)=>{const sw=SHD.includes(e.dept)&&!/Manager|Chief|Engineer/.test(e.pos),sh=sw?['A','B','C'][(ei+wk)%3]:'General',s0=ST[sh];
+    if(we&&(!sw||rnd()>(w==6?.35:.15)))return;
+    const r=rnd(),status=we?'Present':r<.9?'Present':r<.93?'Absent':r<.97?'Leave (paid)':r<.99?'Sick leave':'Half day',pr=status=='Present'||status=='Half day';
+    const tin=sh=='General'?s0+RI(-20,10):s0-RI(0,10),len=sh=='General'?540:480,tout=status=='Half day'?tin+240+RI(0,15):s0+len+(rnd()<(sw?.3:.2)?RI(45,170):RI(0,12));
+    db.attendance.push({id:'',date,emp:e.name,shift:sh,status,tin:pr?hm(tin):'',tout:pr?hm(tout):'',rem:status=='Absent'?'No notice given':we?'Weekend cover (rostered)':''})})}}
+ db.attendance.reverse().forEach((a,i)=>a.id='AT-'+pad(db.attendance.length-i,5));
+ return db;
+}
+let DB=emptyDB();
+{const fresh=seed();for(const k in fresh)if(!DB[k])DB[k]=fresh[k]}
+function emptyDB(){const d={};['planning','raw','kiln','grinding','qc','silos','readymix','weighbridge','sales','dealers','procurement','finance','energy','machinery','electrical','mechanical','logistics','expenses','revenue','attendance','payroll'].forEach(k=>d[k]=[]);return d}
+/* ---------- Firebase: logins and shared data ---------- */
+const FB={on:false,app:null,auth:null,db:null,last:{},chunks:{},unsub:null,cfg:{apiKey:"AIzaSyBMr8E0I1x9_dO-c-A-iiK939dMmWo3Onc",authDomain:"orata-erp.firebaseapp.com",projectId:"orata-erp",storageBucket:"orata-erp.firebasestorage.app",messagingSenderId:"597779976938",appId:"1:597779976938:web:c7cfe355d1276946137d93"}};
+const CH=1200;
+function fbInit(){if(!window.firebase)return false;FB.app=firebase.initializeApp(FB.cfg);FB.auth=firebase.auth();FB.db=firebase.firestore();FB.on=true;return true}
+function saveDB(force){if(!FB.on)return;const b=FB.db.batch();let n=0;
+ for(const k of Object.keys(DB)){if(!Array.isArray(DB[k]))continue;const j=JSON.stringify(DB[k]);if(!force&&FB.last[k]===j)continue;
+  if(!can(k)&&!force)continue;const rows=JSON.parse(j),parts=Math.max(1,Math.ceil(rows.length/CH));
+  for(let i=0;i<parts;i++){b.set(FB.db.doc('data/'+k+'__'+i),{rows:rows.slice(i*CH,(i+1)*CH),i,parts,at:firebase.firestore.FieldValue.serverTimestamp(),by:ME?ME.n:''});n++}
+  for(let i=parts;i<(FB.chunks[k]||1);i++){b.delete(FB.db.doc('data/'+k+'__'+i));n++}
+  FB.last[k]=j;FB.chunks[k]=parts}
+ if(!n)return Promise.resolve();setSync('saving');return b.commit().then(()=>setSync('ok')).catch(e=>{setSync('err');toast(e.code=='permission-denied'?'You do not have permission to change this module.':'Could not save to the database. Check your connection.')})}
+function setSync(st){const el=$('#sync');if(!el)return;el.dataset.s=st;el.title=st=='ok'?'Saved to the database':st=='saving'?'Saving…':'Not saved';el.textContent=st=='ok'?'● Saved':st=='saving'?'● Saving…':'● Not saved'}
+function applySnap(snap){const by={};snap.forEach(d=>{const[k,i]=d.id.split('__');(by[k]=by[k]||[])[+i]=d.data()});
+ let changed=false;for(const k of Object.keys(by)){const ps=by[k],n=(ps.find(Boolean)||{}).parts||ps.length;const rows=[];for(let i=0;i<n;i++)if(ps[i])rows.push(...ps[i].rows);const j=JSON.stringify(rows);FB.chunks[k]=n;if(FB.last[k]!==j){FB.last[k]=j;DB[k]=rows;changed=true}}
+ return changed}
+function listenData(first){if(FB.unsub)FB.unsub();let init=true;FB.unsub=FB.db.collection('data').onSnapshot(snap=>{const ch=applySnap(snap);if(init){init=false;first()}else if(ch&&!snap.metadata.hasPendingWrites&&$('#ov').hidden&&ME)route()},e=>{console.error(e);toast('Lost connection to the database')})}
+async function loadUsers(){if(!can('setup')){USERS=ME?[ME]:[];return}const q=await FB.db.collection('users').get();USERS=q.docs.map(d=>({uid:d.id,...d.data()}))}
+function profileOf(uid,d){return{uid,u:d.email,n:d.n,t:d.t||'',role:d.role,active:d.active!==false}}
+
+/* ---------- payroll (Kenya, 2026) ---------- */
+const PAYE=[[24000,.10],[8333,.25],[467667,.30],[300000,.325],[Infinity,.35]];
+function pay(e){const g=(+e.basic||0)+(+e.allow||0);const nssf=Math.min(g,108000)*.06;const shif=Math.max(300,g*.0275);const ahl=g*.015;let t=Math.max(0,g-nssf-shif-ahl),tax=0,r=t;for(const[b,p]of PAYE){const x=Math.min(r,b);tax+=x*p;r-=x;if(r<=0)break}tax=Math.max(0,tax-2400);return{g,nssf,shif,ahl,taxable:t,paye:tax,net:g-nssf-shif-ahl-tax}}
+
+/* ---------- helpers for computed values ---------- */
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const salesNet=s=>(+s.qty||0)*(+s.price||0),salesVat=s=>salesNet(s)*SET.vat/100,salesTot=s=>salesNet(s)+salesVat(s);
+const tons=s=>UOM(s.prod)=='Tonne'?+s.qty:(+s.qty)*.05;
+const dealerBal=d=>sum(DB.sales.filter(s=>s.cust==d.name&&s.status!='Paid'),salesTot);
+const B=(v,map)=>`<span class="bd ${map[v]||''}">${esc(v)}</span>`;
+
+/* ---------- module definitions ---------- */
+// col: k key, l label, t type (text,num,money,date,select,time), o options, f computed, d decimals, hide on table (h)
+const vatR=v=>({'16%':.16,'8%':.08}[v]||0);
+const XCATS=['Spares & maintenance','Transport & haulage','Casual wages','Packaging & consumables','Quarry royalties & county cess','Office & admin','Water & sanitation','Staff welfare & medical','Travel & accommodation','Bank charges','Professional fees','Marketing & promotions','Insurance','Security services','Other'];
+const RSRC=['Cash cement sales (counter)','Clinker sales','Transport recharge','Scrap sales','Rental income','Interest income','Other income'];
+let PMONTH=null;
+const pmonth=()=>PMONTH||MONTH;
+const wdays=m=>{let n=0;for(let i=1;i<=dim(m);i++){const w=new Date(+m.slice(0,4),+m.slice(5,7)-1,i).getDay();if(w&&w!=6)n++}return n};
+const tmin=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const SHIFTS={A:{l:'Shift A',h:'06:00 to 14:00',al:0,m:'k'},B:{l:'Shift B',h:'14:00 to 22:00',al:300,m:'s'},C:{l:'Shift C (night)',h:'22:00 to 06:00',al:600,m:'a'},General:{l:'General (day)',h:'08:00 to 17:00',al:0,m:'l'}};
+const shiftOf=t=>{const m=tmin(t);return m==null?'':m>=360&&m<840?'A':m>=840&&m<1320?'B':'C'};
+const dayW=d=>new Date(d+'T00:00').getDay();
+const workH=a=>{const i=tmin(a.tin);let o=tmin(a.tout);if(i==null||o==null)return 0;if(o<=i)o+=1440;const h=(o-i)/60;return(!a.shift||a.shift=='General')&&h>5?h-1:h};
+const otH=a=>{if(a.status!='Present')return 0;const w=dayW(a.date),h=workH(a);return Math.floor((w==0||w==6?h:Math.max(0,h-8))*2)/2};
+const otX=a=>dayW(a.date)==0?2:1.5;
+const empOf=n=>DB.payroll.find(e=>e.name==n)||{};
+const shAl=a=>{const v=(SHIFTS[a.shift]||{}).al||0;return a.status=='Present'?v:a.status=='Half day'?v/2:0};
+const otPay=(a,e=empOf(a.emp))=>e.ot=='No'||!e.basic?0:otH(a)*otX(a)*(+e.basic/(wdays(a.date.slice(0,7))*8));
+function att(e,m){const r=DB.attendance.filter(a=>a.emp==e.name&&a.date.startsWith(m)),wk=r.filter(a=>{const w=dayW(a.date);return w&&w!=6}),c=(...s)=>wk.filter(a=>s.includes(a.status)).length;const pres=c('Present'),half=c('Half day'),lv=c('Leave (paid)','Sick leave','Public holiday'),abs=c('Absent','Leave (unpaid)');return{pres,half,lv,abs,wkend:r.length-wk.length,ot:sum(r,otH),otp:sum(r,a=>otPay(a,e)),sa:sum(r,shAl),paid:pres+lv+half*.5,wd:wdays(m),rec:r.length}}
+function payA(e,m=pmonth()){const a=att(e,m),f=Math.min(1,a.paid/(a.wd||1)),otp=a.otp,sa=a.sa,eb=(+e.basic||0)*f,ea=(+e.allow||0)*f;return{...pay({basic:eb+otp,allow:ea+sa}),a,f,eb,ea,otp,sa}}
+const monthsAtt=()=>[...new Set(DB.attendance.map(a=>a.date.slice(0,7)))].sort().reverse();
+const mName=m=>new Date(m+'-01T00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const pmSel=()=>`<label style="max-width:240px">Pay month<select id="pm_sel">${(monthsAtt().length?monthsAtt():[MONTH]).map(m=>`<option value="${m}"${m==pmonth()?' selected':''}>${esc(mName(m))}${m==MONTH?' (to date)':''}</option>`).join('')}</select></label>`;
+function attSummary(){const m=pmonth(),rows=DB.payroll.map(e=>[e,payA(e,m)]),T=f=>sum(rows,x=>f(x[1]));return`<div class="card"><header><div><h2>Monthly attendance and salary, ${esc(mName(m))}</h2><p>${wdays(m)} working days (Monday to Friday). Pay = (basic + allowances) × days paid ÷ working days, plus overtime and shift allowances. Overtime: weekday hours beyond 8 and Saturday shifts at 1.5 ×, Sunday shifts at 2 × the hourly rate (OT-eligible staff only). Shift allowance: ${money(300)} per B shift, ${money(600)} per C (night) shift.</p></div><div class="acts">${pmSel()}<button class="btn" id="attXls"><i data-lucide="file-spreadsheet"></i>Excel</button><button class="btn pri" id="attPdf"><i data-lucide="printer"></i>Print / PDF</button></div></header>
+ <div class="scroll"><table class="stack"><thead><tr><th>Employee</th><th class="n">Present</th><th class="n">Half days</th><th class="n">Leave</th><th class="n">Absent</th><th class="n">Weekend shifts</th><th class="n">Overtime (h)</th><th class="n">Overtime pay</th><th class="n">Shift allowance</th><th class="n">Days paid</th><th class="n">Earned gross</th><th class="n">Net pay</th></tr></thead><tbody>${rows.map(([e,p])=>`<tr><td>${esc(e.name)}<br><small class="note">${esc(e.pos)}${e.ot=='No'?' · no OT':''}</small></td><td class="n">${p.a.pres}</td><td class="n">${p.a.half}</td><td class="n">${p.a.lv}</td><td class="n">${p.a.abs?`<b style="color:var(--bad)">${p.a.abs}</b>`:0}</td><td class="n">${p.a.wkend}</td><td class="n">${num(p.a.ot,1)}</td><td class="n">${p.otp?money(p.otp):'–'}</td><td class="n">${p.sa?money(p.sa):'–'}</td><td class="n">${num(p.a.paid,1)} / ${p.a.wd}</td><td class="n">${money(p.g)}</td><td class="n"><b>${money(p.net)}</b></td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="n"><b>${T(p=>p.a.wkend)}</b></td><td class="n"><b>${num(T(p=>p.a.ot),1)}</b></td><td class="n"><b>${money(T(p=>p.otp))}</b></td><td class="n"><b>${money(T(p=>p.sa))}</b></td><td></td><td class="n"><b>${money(T(p=>p.g))}</b></td><td class="n"><b>${money(T(p=>p.net))}</b></td></tr></tbody></table></div></div>`}
+async function attPDF(){const m=pmonth(),rows=DB.payroll.map(e=>[e,payA(e,m)]),T=f=>sum(rows,x=>f(x[1])),M=v=>latin(money(v));const{doc,y}=await pdfDoc('Attendance and salary · '+mName(m),`${wdays(m)} working days · OT 1.5x (Sundays 2x) · shift allowance B and C · amounts in ${CUR}`,true);
+ doc.autoTable({...AT,startY:y,styles:{...AT.styles,fontSize:7.5},head:[['Staff no','Employee','Present','Half','Leave','Absent','Wknd','OT h','OT pay','Shift allow.','Days paid','Earned gross','PAYE','NSSF+SHIF+AHL','Net pay']],body:[...rows.map(([e,p])=>[e.id,latin(e.name),p.a.pres,p.a.half,p.a.lv,p.a.abs,p.a.wkend,num(p.a.ot,1),M(p.otp),M(p.sa),num(p.a.paid,1)+' / '+p.a.wd,M(p.g),M(p.paye),M(p.nssf+p.shif+p.ahl),M(p.net)]),[{content:'Total',colSpan:7,styles:{fontStyle:'bold'}},num(T(p=>p.a.ot),1),M(T(p=>p.otp)),M(T(p=>p.sa)),'',M(T(p=>p.g)),M(T(p=>p.paye)),M(T(p=>p.nssf+p.shif+p.ahl)),{content:M(T(p=>p.net)),styles:{fontStyle:'bold'}}]],columnStyles:Object.fromEntries([2,3,4,5,6,7,8,9,10,11,12,13,14].map(i=>[i,{halign:'right'}]))});
+ const S=['A','B','C','General'],r=DB.attendance.filter(a=>a.date.startsWith(m));
+ doc.autoTable({...AT,startY:doc.lastAutoTable.finalY+14,head:[['Shift','Hours','Staff','Shifts worked','Hours worked','Overtime h','Overtime pay','Shift allowance']],body:S.map(s=>{const q=r.filter(a=>(a.shift||'General')==s),w=q.filter(a=>a.status=='Present'||a.status=='Half day');return[SHIFTS[s].l,SHIFTS[s].h,new Set(q.map(a=>a.emp)).size,w.length,num(sum(w,workH),1),num(sum(q,otH),1),M(sum(q,a=>otPay(a))),M(sum(q,shAl))]}),columnStyles:Object.fromEntries([2,3,4,5,6,7].map(i=>[i,{halign:'right'}]))});
+ pdfFooter(doc);await dl(`Orata attendance and salary ${m}.pdf`,doc.output('arraybuffer'))}
+async function attXLS(){await loadLib('xlsx');const m=pmonth(),c=v=>+((v)/rate()).toFixed(2),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,wsOf([['Staff no','Employee','Department','Position','OT eligible','Working days','Present','Half days','Leave','Absent','Weekend shifts','Overtime hours','Days paid',`Earned basic (${CUR})`,`Earned allowances (${CUR})`,`Overtime pay (${CUR})`,`Shift allowance (${CUR})`,`Gross (${CUR})`,`PAYE (${CUR})`,`NSSF (${CUR})`,`SHIF (${CUR})`,`Housing levy (${CUR})`,`Net pay (${CUR})`],...DB.payroll.map(e=>{const p=payA(e,m);return[e.id,e.name,e.dept,e.pos,e.ot||'Yes',p.a.wd,p.a.pres,p.a.half,p.a.lv,p.a.abs,p.a.wkend,+p.a.ot.toFixed(2),p.a.paid,c(p.eb),c(p.ea),c(p.otp),c(p.sa),c(p.g),c(p.paye),c(p.nssf),c(p.shif),c(p.ahl),c(p.net)]})]),sheetName('Salary '+m));
+ const r=DB.attendance.filter(a=>a.date.startsWith(m));XLSX.utils.book_append_sheet(wb,wsOf([['Date','Employee','Department','Shift','Status','Time in','Time out','Hours','Overtime hours','OT rate',`Overtime pay (${CUR})`,`Shift allowance (${CUR})`],...r.slice().reverse().map(a=>[a.date,a.emp,empOf(a.emp).dept||'',a.shift||'General',a.status,a.tin,a.tout,+workH(a).toFixed(2),otH(a),otH(a)?otX(a)+'x':'',c(otPay(a)),c(shAl(a))])]),sheetName('Daily '+m));
+ await dl(`Orata attendance and salary ${m}.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function stackG(){return[['Present',['Present'],'k'],['Half day',['Half day'],'l'],['Leave',['Leave (paid)','Sick leave','Public holiday'],'s'],['Absent',['Absent','Leave (unpaid)'],'a']]}
+function attByShift(r){const G=stackG();return['A','B','C','General'].map(s=>{const q=r.filter(a=>(a.shift||'General')==s);return{l:SHIFTS[s].l.replace(/ \(.*\)/,''),v:G.map(g=>q.filter(a=>g[1].includes(a.status)).length)}})}
+function attShift(){const r=DB.attendance.filter(a=>inP(a.date)),S=['A','B','C','General'],G=stackG();
+ const otd=[...new Set(DB.payroll.map(e=>e.dept))].map(d=>({l:d,v:S.map(s=>sum(r.filter(a=>(a.shift||'General')==s&&empOf(a.emp).dept==d),otH))})).filter(x=>x.v.some(v=>v>0)).sort((a,b)=>sum(b.v,v=>v)-sum(a.v,v=>v)).slice(0,6);
+ const row=(l,h,q)=>{const w=q.filter(a=>a.status=='Present'||a.status=='Half day');return`<tr><td>${l}${h?`<br><small class="note">${h}</small>`:''}</td><td class="n">${new Set(q.map(a=>a.emp)).size}</td><td class="n">${w.length}</td><td class="n">${num(sum(w,workH),1)}</td><td class="n">${num(sum(q,otH),1)}</td><td class="n">${money(sum(q,a=>otPay(a)))}</td><td class="n">${money(sum(q,shAl))}</td><td class="n">${q.filter(a=>a.status=='Absent').length}</td></tr>`};
+ return`<div class="g2"><div class="card d3"><header><div><h2>Attendance by shift, ${esc(perLbl())}</h2><p>Staff-days by status for each shift</p></div></header>${isoStack(attByShift(r),G.map(g=>({l:g[0],m:g[2]})),{lab:'Attendance by shift'})}</div>
+ <div class="card d3"><header><div><h2>Overtime by department, ${esc(perLbl())}</h2><p>Hours split by shift. Weekday hours beyond 8 and Saturday shifts at 1.5 ×, Sunday shifts at 2 ×.</p></div></header>${otd.length?isoStack(otd,S.map(s=>({l:SHIFTS[s].l,m:SHIFTS[s].m})),{fmt:v=>num(v,1)+' h',lab:'Overtime hours by department and shift'}):'<p class="empty">No overtime in this period.</p>'}</div></div>
+ <div class="card"><header><div><h2>Shift summary, ${esc(perLbl())}</h2><p>Shift B earns ${money(300)} and shift C (night) ${money(600)} per shift worked, on top of overtime.</p></div></header><div class="scroll"><table class="stack"><thead><tr><th>Shift</th><th class="n">Staff</th><th class="n">Shifts worked</th><th class="n">Hours worked</th><th class="n">Overtime (h)</th><th class="n">Overtime pay</th><th class="n">Shift allowance</th><th class="n">Absences</th></tr></thead><tbody>${S.map(s=>row(esc(SHIFTS[s].l),SHIFTS[s].h,r.filter(a=>(a.shift||'General')==s))).join('')}${row('<b>All shifts</b>','',r)}</tbody></table></div></div>`}
+function isoStack(items,series,{fmt=v=>num(v),lab='3D stacked bars'}={}){
+ const pre='q'+(UID++),n=items.length,gap=3.3,bw=1.5,s=n>5?18:24,Hm=5,{P,box}=isoKit(0,0,s,pre);
+ const tot=items.map(it=>it.v.reduce((a,b)=>a+(+b||0),0)),mx=Math.max(...tot)||1;
+ const fl=[P(-.6,-.6),P((n-1)*gap+bw+.6,-.6),P((n-1)*gap+bw+.6,bw+.6),P(-.6,bw+.6)];
+ let g=`<polygon points="${fl.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" style="fill:var(--panel2)"/>`,lb='';const tops=[];
+ items.forEach((it,i)=>{const x=i*gap;let z=0;series.forEach((se,j)=>{const h=(+it.v[j]||0)/mx*Hm;if(h>.001){g+=box(x,0,z,bw,bw,h,se.m);z+=h}});
+  const t=P(x+bw/2,bw/2,z);tops.push(t);lb+=`<text x="${t[0].toFixed(1)}" y="${(t[1]-12).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">${esc(fmt(tot[i]))}</text>`;
+  const b=P(x+bw,bw+.6,0);lb+=`<text x="${b[0].toFixed(1)}" y="${(b[1]+18).toFixed(1)}" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${esc(it.l)}</text>`});
+ const xs=[...fl,...tops].map(p=>p[0]),ys=[...fl,...tops].map(p=>p[1]),x0=Math.min(...xs)-50,y0=Math.min(...ys)-34,w=Math.max(...xs)+50-x0,h=Math.max(...ys)+30-y0;
+ return`<svg class="iso3" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${esc(lab)}">${g}${lb}</svg><div class="lg3">${series.map(se=>`<span><i style="background:var(--${se.m}2)"></i>${esc(se.l)}</span>`).join('')}</div>`}
+function shiftCard(k){const m=MOD[k],sm=m.sm,c=m.cols.find(c=>c.k=='shift'),sv=x=>String(c.f?c.f(x):x.shift||''),rows=DB[k].filter(x=>inP(x.date));
+ const keys=sm.split?[...new Set(rows.map(x=>x[sm.split]))].filter(Boolean).sort():[sm.t],pal=['s','k','a','l','c'];
+ const series=keys.map((l,j)=>({l,m:(sm.cm&&sm.cm[l])||pal[j%5]})),sh=['A','B','C'],acc={};sh.forEach(s=>acc[s]={v:keys.map(()=>0),n:0});
+ rows.forEach(x=>{const ss=sv(x).split('+').filter(s=>acc[s]);ss.forEach(s=>{acc[s].n++;acc[s].v[sm.split?keys.indexOf(x[sm.split]):0]+=(+sm.v(x)||0)/ss.length})});
+ const tot=sh.map(s=>acc[s].v.reduce((a,b)=>a+b,0)),T=tot.reduce((a,b)=>a+b,0)||1,u=sm.u?' '+sm.u:'';
+ return`<div class="card d3"><header><div><h2>${esc(sm.t)} by shift, ${esc(perLbl())}</h2><p>Shift A 06:00 to 14:00 · B 14:00 to 22:00 · C 22:00 to 06:00${sm.split?' · stacked by '+esc(m.cols.find(c=>c.k==sm.split).l.toLowerCase()):''}</p></div></header><div class="g2s"><div>${isoStack(sh.map(s=>({l:SHIFTS[s].l,v:acc[s].v})),series,{fmt:v=>num(v)+u,lab:sm.t+' by shift'})}</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Shift</th><th class="n">Records</th><th class="n">${esc(sm.t)}${sm.u?' ('+esc(sm.u)+')':''}</th><th class="n">Share</th></tr></thead><tbody>${sh.map((s,i)=>`<tr><td>${esc(SHIFTS[s].l)}<br><small class="note">${SHIFTS[s].h}</small></td><td class="n">${acc[s].n}</td><td class="n">${num(tot[i],sm.d||0)}</td><td class="n">${pct(tot[i]/T*100)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${sum(sh,s=>acc[s].n)}</b></td><td class="n"><b>${num(T==1&&!tot.some(Boolean)?0:T,sm.d||0)}</b></td><td></td></tr></tbody></table></div></div></div>`}
+const S_OK={Completed:'ok','In progress':'info',Planned:'',Delayed:'bad',Paid:'ok',Unpaid:'warn',Overdue:'bad',Active:'ok','On hold':'bad',Pass:'ok',Fail:'bad','Pending 28d':'warn',Delivered:'ok','In transit':'info','Weighed out':'info',Loading:'warn','At gate':'',Batching:'warn','On route':'info',Draft:'',Approved:'info',Received:'ok',Cancelled:'bad',Running:'ok',Present:'ok',Absent:'bad','Leave (paid)':'info','Leave (unpaid)':'warn','Sick leave':'info','Half day':'warn','Public holiday':'',Pending:'warn',Rejected:'bad',Received:'ok',Receivable:'warn',Standby:'','Under maintenance':'warn',Breakdown:'bad',Normal:'ok',Alarm:'warn',Trip:'bad',Good:'ok',Watch:'warn',Critical:'bad','On trip':'info',Available:'ok','In workshop':'warn','Off road':'bad'};
+const MOD={
+ planning:{t:'Production planning',i:'calendar-range',g:'Plant',idp:'PP-',desc:'Daily and shift plans for the kiln, cement mills and packing plant, with actual output against plan.',sm:{t:'Actual output',u:'t',split:'line',v:x=>x.act},
+  cols:[{k:'id',l:'Plan no'},{k:'date',l:'Date',t:'date'},{k:'line',l:'Line',t:'select',o:['Kiln 1','Cement Mill 1','Cement Mill 2','Packing plant']},{k:'prod',l:'Product',t:'select',o:['Clinker',...PRODUCTS.slice(0,3),'Bagged cement']},{k:'shift',l:'Shifts',t:'select',o:['A','B','C','A+B','A+B+C']},{k:'plan',l:'Planned (t)',t:'num'},{k:'act',l:'Actual (t)',t:'num'},{k:'att',l:'Attainment',f:r=>r.act&&r.plan?pct(r.act/r.plan*100):'',n:1},{k:'status',l:'Status',t:'select',o:['Planned','In progress','Completed','Delayed'],b:1},{k:'owner',l:'Owner',h:1}],
+  kpis:r=>{const m=r.filter(x=>inP(x.date)&&x.status!='Planned'),p=sum(m,x=>x.plan),a=sum(m,x=>x.act);return[['Planned to date (t)',num(p)],['Actual to date (t)',num(a)],['Plan attainment',pct(p?a/p*100:0),1],['Delayed jobs',r.filter(x=>x.status=='Delayed').length]]}},
+ raw:{t:'Limestone & raw materials',i:'mountain',g:'Plant',idp:'RM-',desc:'Quarry limestone, correctives, fuels and packing materials with month-to-date movement and reorder levels.',
+  cols:[{k:'id',l:'Code'},{k:'item',l:'Material'},{k:'src',l:'Source',h:1},{k:'unit',l:'Unit',t:'select',o:['t','kg','L','pcs']},{k:'open',l:'Opening',t:'num'},{k:'rec',l:'Received',t:'num'},{k:'use',l:'Consumed',t:'num'},{k:'close',l:'Closing',f:r=>num(+r.open+ +r.rec-r.use),n:1},{k:'reorder',l:'Reorder level',t:'num'},{k:'cost',l:'Unit cost',t:'money'},{k:'val',l:'Stock value',f:r=>money((+r.open+ +r.rec-r.use)*r.cost),n:1},{k:'st',l:'Stock',f:r=>(+r.open+ +r.rec-r.use)<+r.reorder?B('Reorder',{Reorder:'bad'}):B('OK',{OK:'ok'}),raw:1}],
+  kpis:r=>{const c=x=>+x.open+ +x.rec-x.use;return[['Limestone in stock (t)',num(c(r.find(x=>x.item=='Limestone')||{open:0,rec:0,use:0}))],['Stock value',money(sum(r,x=>c(x)*x.cost),1)],['Items below reorder',r.filter(x=>c(x)<+x.reorder).length,r.some(x=>c(x)<+x.reorder)],['Materials tracked',r.length]]}},
+ kiln:{t:'Clinker & kiln records',i:'flame',g:'Plant',idp:'KL-',sm:{t:'Clinker',u:'t',v:x=>x.clinker},desc:'Kiln log by shift (A 06:00 to 14:00, B 14:00 to 22:00, C 22:00 to 06:00): feed rate, run hours, clinker output, burning zone temperature, heat consumption and free lime.',
+  cols:[{k:'id',l:'Log no'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'kiln',l:'Kiln',t:'select',o:['Kiln 1']},{k:'feed',l:'Feed (t/h)',t:'num',d:1},{k:'hrs',l:'Run hours (of 8)',t:'num',d:1},{k:'clinker',l:'Clinker (t)',t:'num'},{k:'bzt',l:'BZ temp (°C)',t:'num'},{k:'heat',l:'Heat (kcal/kg)',t:'num'},{k:'fcao',l:'Free lime %',t:'num',d:2},{k:'stop',l:'Stoppage (min)',t:'num'},{k:'rem',l:'Remarks'}],
+  kpis:r=>{const m=r.filter(x=>inP(x.date)),d7=[...new Set(r.map(x=>x.date))].sort().reverse().slice(0,7),l7=r.filter(x=>d7.includes(x.date));return[['Clinker '+perLbl()+' (t)',num(sum(m,x=>x.clinker))],['Avg daily clinker, 7 days (t)',num(sum(l7,x=>x.clinker)/(d7.length||1))],['Heat, 7-day avg (kcal/kg)',num(sum(l7,x=>x.heat)/(l7.length||1))],['Run factor '+perLbl()+'',pct(sum(m,x=>x.hrs)/((m.length||1)*8)*100),1]]}},
+ grinding:{t:'Cement grinding & mills',i:'cog',g:'Plant',idp:'GM-',sm:{t:'Cement ground',u:'t',split:'mill',v:x=>x.out},desc:'Shift log per mill: output, specific power, fineness (Blaine), 45 µm residue and gypsum dosing by mill and product.',
+  cols:[{k:'id',l:'Log no'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'mill',l:'Mill',t:'select',o:['Cement Mill 1','Cement Mill 2']},{k:'prod',l:'Product',t:'select',o:PRODUCTS.slice(0,3)},{k:'hrs',l:'Run hours',t:'num',d:1},{k:'out',l:'Output (t)',t:'num'},{k:'tph',l:'Rate (t/h)',f:r=>num(r.out/(r.hrs||1),1),n:1},{k:'kwh',l:'Power (kWh/t)',t:'num',d:1},{k:'blaine',l:'Blaine (cm²/g)',t:'num'},{k:'res',l:'45 µm residue %',t:'num',d:1},{k:'gyp',l:'Gypsum %',t:'num',d:1}],
+  kpis:r=>{const m=r.filter(x=>inP(x.date));return[['Cement ground '+perLbl()+' (t)',num(sum(m,x=>x.out))],['Mill 1 power (kWh/t)',num(sum(m.filter(x=>x.mill=='Cement Mill 1'),x=>x.kwh)/(m.filter(x=>x.mill=='Cement Mill 1').length||1),1)],['Mill 2 power (kWh/t)',num(sum(m.filter(x=>x.mill=='Cement Mill 2'),x=>x.kwh)/(m.filter(x=>x.mill=='Cement Mill 2').length||1),1)],['Mill run hours',num(sum(m,x=>x.hrs))]]}},
+ qc:{t:'Quality control lab',i:'flask-conical',g:'Plant',idp:'QC-',sm:{t:'Samples',split:'mat',v:()=>1},desc:'Laboratory results for raw meal, clinker and cement against KS EAS 18-1 strength classes.',
+  cols:[{k:'id',l:'Sample'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'mat',l:'Material',t:'select',o:['Raw meal','Clinker','Cement']},{k:'prod',l:'Product'},{k:'lsf',l:'LSF',t:'num',d:1},{k:'so3',l:'SO₃ %',t:'num',d:2},{k:'loi',l:'LOI %',t:'num',d:2},{k:'s2',l:'2-day (MPa)',t:'num',d:1},{k:'s28',l:'28-day (MPa)',t:'num',d:1},{k:'verdict',l:'Verdict',t:'select',o:['Pass','Fail','Pending 28d'],b:1},{k:'analyst',l:'Analyst',h:1}],
+  kpis:r=>{const d=r.filter(x=>x.verdict!='Pending 28d'),p=d.filter(x=>x.verdict=='Pass').length;const c=r.filter(x=>x.s28!==''&&x.prod.includes('42.5'));return[['Pass rate',pct(d.length?p/d.length*100:0)],['Failed samples',d.length-p,d.length-p>0],['Avg 28-day, 42.5N (MPa)',num(sum(c,x=>x.s28)/(c.length||1),1)],['Samples '+perLbl()+'',r.filter(x=>inP(x.date)).length]]}},
+ silos:{t:'Silo, bulk & bagged stock',i:'cylinder',g:'Plant',idp:'ST-',desc:'Clinker store, cement silos, bagged warehouse and coal yard levels. Update levels after each stock-take.',
+  cols:[{k:'id',l:'Code'},{k:'name',l:'Store'},{k:'prod',l:'Content'},{k:'type',l:'Type',t:'select',o:['Silo','Clinker store','Bagged store','Open yard']},{k:'cap',l:'Capacity (t)',t:'num'},{k:'lvl',l:'Level (t)',t:'num'},{k:'fill',l:'Fill',f:r=>pct(r.lvl/r.cap*100),n:1},{k:'bags',l:'Bag equivalent',f:r=>/cem|bag/i.test(r.prod)?num(r.lvl*20):'',n:1},{k:'upd',l:'Updated',t:'date'}],
+  kpis:r=>{const c=r.filter(x=>/CEM|bagged/i.test(x.prod));return[['Cement in stock (t)',num(sum(c,x=>x.lvl))],['As 50 kg bags',num(sum(c,x=>x.lvl)*20)],['Clinker in store (t)',num(sum(r.filter(x=>x.prod=='Clinker'),x=>x.lvl))],['Stores under 25%',r.filter(x=>x.lvl/x.cap<.25).length,r.some(x=>x.lvl/x.cap<.25)]]},
+  extra:()=>`<div class="card"><header><div><h2>Silo levels</h2><p>Fill shown in 3D; stores under 25% are in coral.</p></div></header>${siloSVG(DB.silos)}</div>`},
+ readymix:{t:'Ready-mix batching',i:'truck',g:'Plant',idp:'RMX-',sm:{t:'Concrete',u:'m³',split:'grade',v:x=>x.status=='Cancelled'?0:x.vol},desc:'Concrete batches by grade, site and truck mixer, with cement consumption and value.',
+  cols:[{k:'id',l:'Batch'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'client',l:'Client'},{k:'site',l:'Site'},{k:'grade',l:'Grade',t:'select',o:['C20/25','C25/30','C30/37','C35/45']},{k:'vol',l:'Volume (m³)',t:'num'},{k:'cem',l:'Cement (kg/m³)',t:'num'},{k:'cemt',l:'Cement used (t)',f:r=>num(r.vol*r.cem/1000,1),n:1},{k:'truck',l:'Truck'},{k:'price',l:'Price per m³',t:'money'},{k:'val',l:'Value',f:r=>money(r.vol*r.price),n:1},{k:'status',l:'Status',t:'select',o:['Batching','On route','Delivered','Cancelled'],b:1}],
+  kpis:r=>{const m=r.filter(x=>inP(x.date));return[['Concrete '+perLbl()+' (m³)',num(sum(m,x=>x.vol))],['Value '+perLbl()+'',money(sum(m,x=>x.vol*x.price),1)],['Cement used (t)',num(sum(m,x=>x.vol*x.cem/1000),1)],['Trucks on the road',r.filter(x=>x.status=='On route'||x.status=='Batching').length]]}},
+ weighbridge:{t:'Weighbridge & dispatch',i:'scale',g:'Commercial',idp:'WB-',sm:{t:'Net dispatched',u:'t',v:x=>Math.max(0,x.gross-x.tare)},desc:'Truck tickets with tare and gross weights. Net weight is computed; trucks loading show no gross yet.',
+  cols:[{k:'id',l:'Ticket'},{k:'date',l:'Date',t:'date'},{k:'time',l:'Time',t:'time'},{k:'shift',l:'Shift',f:r=>shiftOf(r.time)},{k:'truck',l:'Truck'},{k:'driver',l:'Driver',h:1},{k:'cust',l:'Customer',t:'select',o:()=>DB.dealers.map(d=>d.name)},{k:'prod',l:'Product',t:'select',o:PRODUCTS},{k:'tare',l:'Tare (t)',t:'num',d:2},{k:'gross',l:'Gross (t)',t:'num',d:2},{k:'net',l:'Net (t)',f:r=>num(Math.max(0,r.gross-r.tare),2),n:1},{k:'dest',l:'Destination',t:'select',o:TOWNS},{k:'status',l:'Status',t:'select',o:['At gate','Loading','Weighed out','In transit','Delivered'],b:1}],
+  kpis:r=>{const t=r.filter(x=>x.date==TODAY);return[['Dispatched today (t)',num(sum(t,x=>Math.max(0,x.gross-x.tare)),1)],['Trucks today',t.length],['At gate or loading',t.filter(x=>x.status=='Loading'||x.status=='At gate').length],['Last 7 days (t)',num(sum(r.filter(x=>x.date>=ago(7)),x=>Math.max(0,x.gross-x.tare)))]]}},
+ sales:{t:'Sales & invoicing',i:'receipt',g:'Commercial',idp:'INV-',desc:'Tax invoices with 16% VAT and the fields KRA eTIMS needs: buyer PIN, item tax type and control-unit invoice number.',
+  cols:[{k:'id',l:'Invoice'},{k:'date',l:'Date',t:'date'},{k:'cust',l:'Customer',t:'select',o:()=>DB.dealers.map(d=>d.name)},{k:'pin',l:'Buyer KRA PIN',h:1},{k:'prod',l:'Product',t:'select',o:PRODUCTS},{k:'qty',l:'Qty',t:'num'},{k:'uom',l:'Unit',f:r=>UOM(r.prod)},{k:'price',l:'Unit price (excl. VAT)',t:'money',h:1},{k:'net',l:'Net',f:r=>money(salesNet(r)),n:1,h:1},{k:'vat',l:'VAT 16%',f:r=>money(salesVat(r)),n:1},{k:'tot',l:'Total',f:r=>money(salesTot(r)),n:1},{k:'status',l:'Status',t:'select',o:['Unpaid','Paid','Overdue'],b:1},{k:'pay',l:'Payment',t:'select',o:['Bank transfer','M-Pesa Paybill','Cheque','RTGS','Cash'],h:1},{k:'cu',l:'CU invoice no',h:1}],
+  act:[['file-text','View invoice',r=>invoice(r)]],
+  kpis:r=>{const m=r.filter(x=>inP(x.date)),o=r.filter(x=>x.status!='Paid');return[['Sales '+perLbl()+' (incl. VAT)',money(sum(m,salesTot),1)],['Output VAT '+perLbl()+'',money(sum(m,salesVat),1)],['Receivables',money(sum(o,salesTot),1)],['Overdue invoices',r.filter(x=>x.status=='Overdue').length,r.some(x=>x.status=='Overdue')]]},
+  onSave:r=>{const d=DB.dealers.find(x=>x.name==r.cust);if(d&&!r.pin)r.pin=d.pin;if(!r.cu)r.cu='0041'+pad(Math.floor(Math.random()*9e6+1e6),7)+pad(DB.sales.length+1,5)}},
+ dealers:{t:'Dealers & distributors',i:'store',g:'Commercial',idp:'DL-',desc:'Dealer network by region with credit limits. Balance is the live total of each dealer\u2019s unpaid invoices.',
+  cols:[{k:'id',l:'Code'},{k:'name',l:'Dealer'},{k:'town',l:'Town',t:'select',o:TOWNS},{k:'region',l:'Region',t:'select',o:['Nairobi','Central','Eastern','Coast','Rift Valley','Nyanza','Western','North Eastern']},{k:'contact',l:'Contact'},{k:'phone',l:'Phone',h:1},{k:'pin',l:'KRA PIN',h:1},{k:'tier',l:'Tier',t:'select',o:['Platinum','Gold','Silver']},{k:'limit',l:'Credit limit',t:'money'},{k:'bal',l:'Balance',f:r=>money(dealerBal(r)),n:1},{k:'use',l:'Limit used',f:r=>{const u=dealerBal(r)/(r.limit||1)*100;return u>100?B(pct(u),{[pct(u)]:'bad'}):pct(u)},n:1,raw:1},{k:'status',l:'Status',t:'select',o:['Active','On hold'],b:1}],
+  kpis:r=>{const o=r.filter(d=>dealerBal(d)>d.limit);return[['Active dealers',r.filter(d=>d.status=='Active').length],['Outstanding',money(sum(r,dealerBal),1)],['Over credit limit',o.length,o.length>0],['Regions covered',new Set(r.map(d=>d.region)).size]]}},
+ procurement:{t:'Procurement',i:'shopping-cart',g:'Commercial',idp:'PO-',desc:'Purchase orders for coal, power, gypsum, bags, spares and services, with 16% input VAT.',
+  cols:[{k:'id',l:'PO no'},{k:'date',l:'Date',t:'date'},{k:'supp',l:'Supplier'},{k:'item',l:'Item'},{k:'qty',l:'Qty',t:'num'},{k:'unit',l:'Unit'},{k:'price',l:'Unit price',t:'money',h:1},{k:'amt',l:'Amount (excl. VAT)',f:r=>money(r.qty*r.price),n:1},{k:'vat',l:'Input VAT',f:r=>money(r.qty*r.price*SET.vat/100),n:1,h:1},{k:'due',l:'Due',t:'date'},{k:'status',l:'Status',t:'select',o:['Draft','Approved','Received','Paid','Cancelled'],b:1}],
+  kpis:r=>{const op=r.filter(x=>x.status=='Approved'||x.status=='Received');return[['Open commitments',money(sum(op,x=>x.qty*x.price*(1+SET.vat/100)),1)],['Awaiting approval',r.filter(x=>x.status=='Draft').length,r.some(x=>x.status=='Draft')],['Input VAT (all POs)',money(sum(r.filter(x=>x.status!='Cancelled'),x=>x.qty*x.price*SET.vat/100),1)],['Suppliers',new Set(r.map(x=>x.supp)).size]]}},
+ finance:{t:'Journals & VAT',i:'landmark',g:'Finance & people',idp:'JV-',desc:'Manual journal entries (debit and credit accounts) and the VAT position for the KRA VAT3 return. They post to the general ledger.',
+  cols:[{k:'id',l:'Journal'},{k:'date',l:'Date',t:'date'},{k:'desc',l:'Description'},{k:'dr',l:'Debit account',t:'select',o:()=>ACCOUNTS},{k:'cr',l:'Credit account',t:'select',o:()=>ACCOUNTS},{k:'amt',l:'Amount',t:'money'}],
+  kpis:()=>{const ov=sum(DB.sales.filter(x=>inP(x.date)),salesVat),iv=sum(DB.procurement.filter(x=>inP(x.date)&&x.status!='Cancelled'),x=>x.qty*x.price*SET.vat/100);const bank=a=>sum(DB.finance.filter(x=>x.dr==a),x=>x.amt)-sum(DB.finance.filter(x=>x.cr==a),x=>x.amt);return[['Output VAT '+perLbl()+'',money(ov,1)],['Input VAT '+perLbl()+'',money(iv,1)],['Net VAT '+(ov-iv>=0?'payable':'refundable'),money(Math.abs(ov-iv),1),ov-iv>0],['Net bank movement (journals)',money(bank('Bank: KCB')+bank('Bank: Equity')+bank('M-Pesa Paybill'),1)]]},
+  extra:()=>`<div class="card"><header><div><h2>Statements</h2><p>Journals, invoices, receipts and expenses post automatically.</p></div><div class="acts"><a class="btn" href="#ledger"><i data-lucide="book-open"></i>General ledger</a><a class="btn pri" href="#pnl"><i data-lucide="trending-up"></i>Profit & loss</a></div></header></div>`},
+ energy:{t:'Cost & energy',i:'zap',g:'Finance & people',idp:'EN-',desc:'Monthly power, coal and diesel use and cost, with energy cost per tonne of cement.',
+  cols:[{k:'month',l:'Month'},{k:'cement',l:'Cement (t)',t:'num'},{k:'disp',l:'Dispatched (t)',t:'num',h:1},{k:'clinker',l:'Clinker (t)',t:'num',h:1},{k:'kwh',l:'Power (kWh)',t:'num'},{k:'kwhc',l:'Tariff per kWh',t:'money',h:1},{k:'kwht',l:'kWh per t',f:r=>num(r.kwh/(r.cement||1),1),n:1},{k:'coal',l:'Coal (t)',t:'num'},{k:'coalc',l:'Coal price per t',t:'money',h:1},{k:'diesel',l:'Diesel (L)',t:'num',h:1},{k:'dieselc',l:'Diesel price per L',t:'money',h:1},{k:'ecost',l:'Energy cost',f:r=>money(eCost(r),1),n:1},{k:'cpt',l:'Energy cost per t',f:r=>money(eCost(r)/(r.cement||1)),n:1}],
+  kpis:r=>{const l=r[0]||{},p=r[1]||{};return[['Energy cost per t, '+(p.month||''),money(eCost(p)/(p.cement||1))],['Power per t, '+(p.month||''),num(p.kwh/(p.cement||1),1)+' kWh'],['Coal per t clinker',num(p.coal/(p.clinker||1)*1000,0)+' kg'],['Energy spend, 6 months',money(sum(r,eCost),1)]]}},
+ machinery:{t:'Machinery register',i:'factory',g:'Operations',idp:'MC-',desc:'Every major machine with its area, model, installed power, voltage, speed and rated capacity.',
+  cols:[{k:'id',l:'Tag'},{k:'name',l:'Machine'},{k:'area',l:'Area',t:'select',o:['Quarry','Raw milling','Kiln','Coal milling','Cement milling','Packing','Dispatch','Utilities','Mobile']},{k:'model',l:'Type / model'},{k:'kw',l:'Power (kW)',t:'num'},{k:'volt',l:'Voltage'},{k:'rpm',l:'Speed (rpm)',t:'num',h:1},{k:'spec',l:'Capacity / specs'},{k:'year',l:'Year installed',t:'num',h:1},{k:'crit',l:'Criticality',t:'select',o:['A','B','C']},{k:'status',l:'Status',t:'select',o:['Running','Standby','Under maintenance','Breakdown'],b:1}],
+  kpis:r=>{const kw=sum(r,x=>x.kw);return[['Machines registered',r.length],['Installed power',num(kw/1000,1)+' MW'],['Under maintenance',r.filter(x=>x.status=='Under maintenance').length],['Breakdowns',r.filter(x=>x.status=='Breakdown').length,r.some(x=>x.status=='Breakdown')]]},
+  extra:()=>{const a={};DB.machinery.forEach(m=>a[m.area]=(a[m.area]||0)+(+m.kw||0));const e=Object.entries(a).sort((x,y)=>y[1]-x[1]),mx=e[0]?.[1]||1;return`<div class="card"><header><div><h2>Installed power by area</h2><p>Sum of rated motor power, kW</p></div></header><div class="bars">${e.map(([l,v],i)=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><span class="${i==0?'a':''}" style="width:${v/mx*100}%"></span></div><b>${num(v)} kW</b></div>`).join('')}</div></div>`}},
+ electrical:{t:'Electrical data',i:'plug-zap',g:'Operations',idp:'EL-',sm:{t:'Energy',u:'kWh',v:x=>elKW(x)*x.hrs},desc:'Readings per shift for the main drives. Power (kW = √3 × kV × A × pf) and energy are computed from the readings.',
+  cols:[{k:'id',l:'Log no'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'equip',l:'Equipment',t:'select',o:()=>DB.machinery.map(m=>m.name)},{k:'kv',l:'Voltage (kV)',t:'num',d:2},{k:'amps',l:'Current (A)',t:'num'},{k:'pf',l:'Power factor',t:'num',d:2},{k:'kw',l:'Power (kW)',f:r=>num(elKW(r)),n:1},{k:'hrs',l:'Run hours',t:'num',d:1},{k:'kwh',l:'Energy (kWh)',f:r=>num(elKW(r)*r.hrs),n:1},{k:'mdkva',l:'Max demand (kVA)',t:'num',h:1},{k:'wtemp',l:'Winding temp (°C)',t:'num'},{k:'status',l:'Status',t:'select',o:['Normal','Alarm','Trip'],b:1},{k:'eng',l:'Engineer',h:1},{k:'rem',l:'Remarks',h:1}],
+  kpis:r=>{const d=r[0]?.date,t=r.filter(x=>x.date==d);return[['Energy on '+fD(d).slice(0,6),num(sum(t,x=>elKW(x)*x.hrs)/1000,1)+' MWh'],['Load on main drives',num(sum(t,elKW)/1000,1)+' MW'],['Average power factor',num(sum(r,x=>x.pf)/(r.length||1),2)],['Trips and alarms',r.filter(x=>x.status!='Normal').length,r.some(x=>x.status!='Normal')]]}},
+ mechanical:{t:'Mechanical data',i:'wrench',g:'Operations',idp:'ME-',sm:{t:'Inspections',split:'cond',cm:{Good:'k',Watch:'l',Critical:'a'},v:()=>1},desc:'Condition monitoring and maintenance: vibration, bearing temperature, lubrication, running hours and next service.',
+  cols:[{k:'id',l:'Record'},{k:'date',l:'Date',t:'date'},{k:'shift',l:'Shift',t:'select',o:['A','B','C']},{k:'equip',l:'Equipment',t:'select',o:()=>DB.machinery.map(m=>m.name)},{k:'vib',l:'Vibration (mm/s)',t:'num',d:1},{k:'btemp',l:'Bearing temp (°C)',t:'num'},{k:'oil',l:'Lubrication',t:'select',o:['OK','Top-up','Change due']},{k:'hrs',l:'Hours since overhaul',t:'num',h:1},{k:'cond',l:'Condition',t:'select',o:['Good','Watch','Critical'],b:1},{k:'work',l:'Work done'},{k:'next',l:'Next service',t:'date'},{k:'tech',l:'Technician',h:1}],
+  kpis:r=>[['Inspections '+perLbl()+'',r.filter(x=>inP(x.date)).length],['Critical machines',new Set(r.filter(x=>x.cond=='Critical').map(x=>x.equip)).size,r.some(x=>x.cond=='Critical')],['On watch',r.filter(x=>x.cond=='Watch').length],['Service due in 7 days',r.filter(x=>x.next<=ago(-7)&&x.next>=TODAY).length]]},
+ logistics:{t:'Logistics & fleet',i:'truck',g:'Operations',idp:'FL-',desc:'Own and hired trucks: bulkers, flatbeds, tippers and mixers, with trips, distance, fuel, insurance and service dates.',
+  cols:[{k:'id',l:'Fleet no'},{k:'reg',l:'Registration'},{k:'type',l:'Type',t:'select',o:['Bulker (cement tanker)','Flatbed trailer (bagged)','Tipper (quarry)','Truck mixer (ready-mix)']},{k:'cap',l:'Capacity (t or m³)',t:'num'},{k:'own',l:'Ownership',t:'select',o:['Own fleet','Hired transporter']},{k:'driver',l:'Driver'},{k:'route',l:'Main route',h:1},{k:'trips',l:'Trips this month',t:'num'},{k:'km',l:'Distance (km)',t:'num'},{k:'fuel',l:'Fuel (L)',t:'num',h:1},{k:'eff',l:'km per litre',f:r=>num(r.km/(r.fuel||1),2),n:1},{k:'ins',l:'Insurance expiry',t:'date'},{k:'svc',l:'Next service',t:'date',h:1},{k:'status',l:'Status',t:'select',o:['Available','On trip','In workshop','Off road'],b:1}],
+  kpis:r=>[['Fleet size',r.length],['Trucks on trip',r.filter(x=>x.status=='On trip').length],['Fuel this month',num(sum(r,x=>x.fuel))+' L'],['Insurance expired',r.filter(x=>x.ins<TODAY).length,r.some(x=>x.ins<TODAY)]]},
+ expenses:{t:'Daily expenses',i:'wallet',g:'Finance & people',idp:'EX-',desc:'Day-to-day spending by category with VAT. Energy (power, coal, diesel) and payroll come from their own modules, so do not enter them here.',
+  cols:[{k:'id',l:'Voucher'},{k:'date',l:'Date',t:'date'},{k:'cat',l:'Category',t:'select',o:XCATS},{k:'desc',l:'Description'},{k:'payee',l:'Paid to'},{k:'method',l:'Payment',t:'select',o:['Cash','M-Pesa','Bank transfer','Cheque']},{k:'amt',l:'Amount (excl. VAT)',t:'money'},{k:'vat',l:'VAT rate',t:'select',o:['16%','8%','0%','Exempt']},{k:'vamt',l:'VAT',f:r=>money(r.amt*vatR(r.vat)),n:1,h:1},{k:'tot',l:'Total',f:r=>money(r.amt*(1+vatR(r.vat))),n:1},{k:'ref',l:'Receipt no',h:1},{k:'by',l:'Approved by',h:1},{k:'status',l:'Status',t:'select',o:['Pending','Approved','Paid','Rejected'],b:1}],
+  kpis:r=>{const ok=r.filter(x=>x.status!='Rejected'),t=ok.filter(x=>x.date==TODAY),m=ok.filter(x=>inP(x.date)),days=Math.max(1,daysOf(PER.from,PER.to).length);return[['Spent today (excl. VAT)',money(sum(t,x=>x.amt),1)],['Spent '+perLbl()+' (excl. VAT)',money(sum(m,x=>x.amt),1)],['Daily average '+perLbl()+'',money(sum(m,x=>x.amt)/days,1)],['Awaiting approval',r.filter(x=>x.status=='Pending').length,r.some(x=>x.status=='Pending')]]},
+  extra:()=>xcalc()},
+ revenue:{t:'Revenue & receipts',i:'banknote',g:'Finance & people',idp:'RV-',desc:'Income outside the invoice book: counter cash sales, clinker sales, transport recharges, scrap, rent and interest. Invoiced cement sales come from Sales.',
+  cols:[{k:'id',l:'Receipt'},{k:'date',l:'Date',t:'date'},{k:'src',l:'Source',t:'select',o:RSRC},{k:'cust',l:'Received from'},{k:'desc',l:'Description',h:1},{k:'method',l:'Payment',t:'select',o:['Cash','M-Pesa','Bank transfer','Cheque']},{k:'amt',l:'Amount (excl. VAT)',t:'money'},{k:'vat',l:'VAT rate',t:'select',o:['16%','8%','0%','Exempt']},{k:'vamt',l:'VAT',f:r=>money(r.amt*vatR(r.vat)),n:1,h:1},{k:'tot',l:'Total',f:r=>money(r.amt*(1+vatR(r.vat))),n:1},{k:'ref',l:'Ref no',h:1},{k:'status',l:'Status',t:'select',o:['Received','Receivable'],b:1}],
+  kpis:r=>{const t=TODAY,dayRev=sum(DB.sales.filter(x=>x.date==t),salesNet)+sum(r.filter(x=>x.date==t),x=>x.amt)+sum(DB.readymix.filter(x=>x.date==t&&x.status!='Cancelled'),x=>x.vol*x.price),m=r.filter(x=>inP(x.date));return[['All revenue today (excl. VAT)',money(dayRev,1),0,'Invoices, ready-mix and receipts'],['Receipts '+perLbl()+'',money(sum(m,x=>x.amt),1)],['Still to collect',money(sum(r.filter(x=>x.status=='Receivable'),x=>x.amt*(1+vatR(x.vat))),1)],['Entries '+perLbl()+'',m.length]]}},
+ attendance:{t:'Attendance',i:'calendar-check',g:'Finance & people',idp:'AT-',desc:'Daily attendance per employee by shift (A, B, C or General) with time in and out. Hours, overtime pay, shift allowances and the month\u2019s attendance-based salary are worked out automatically.',
+  cols:[{k:'id',l:'Entry'},{k:'date',l:'Date',t:'date'},{k:'emp',l:'Employee',t:'select',o:()=>DB.payroll.map(e=>e.name)},{k:'dept',l:'Department',f:r=>empOf(r.emp).dept||''},{k:'shift',l:'Shift',t:'select',o:['A','B','C','General']},{k:'status',l:'Status',t:'select',o:['Present','Half day','Absent','Leave (paid)','Leave (unpaid)','Sick leave','Public holiday'],b:1},{k:'tin',l:'Time in',t:'time'},{k:'tout',l:'Time out',t:'time'},{k:'hrs',l:'Hours',f:r=>workH(r)?num(workH(r),1):'',n:1},{k:'ot',l:'Overtime (h)',f:r=>otH(r)?num(otH(r),1):'',n:1},{k:'otx',l:'OT rate',f:r=>otH(r)?otX(r)+'×':''},{k:'otp',l:'Overtime pay',f:r=>{const v=otPay(r);return v?money(v):''},n:1},{k:'sal',l:'Shift allowance',f:r=>shAl(r)?money(shAl(r)):'',n:1,h:1},{k:'rem',l:'Remarks',h:1}],
+  kpis:r=>{const t=r.filter(a=>a.date==(r[0]||{}).date),m=r.filter(a=>inP(a.date)),pr=m.filter(a=>a.status=='Present'||a.status=='Half day').length;return[[`Present on ${fD((r[0]||{}).date).slice(0,6)}`,`${t.filter(a=>a.status=='Present'||a.status=='Half day').length} of ${DB.payroll.length}`],['Absent that day',t.filter(a=>a.status=='Absent').length,t.some(a=>a.status=='Absent')],['Attendance rate '+perLbl()+'',pct(m.length?pr/m.length*100:0)],['Overtime '+perLbl()+'',num(sum(m,otH),1)+' h'],['Overtime pay '+perLbl(),money(sum(m,a=>otPay(a)),1)],['Shift allowances '+perLbl(),money(sum(m,shAl),1)]]},
+  extra:()=>attShift()+attSummary()},
+ payroll:{t:'HR & payroll',i:'users',g:'Finance & people',idp:'EMP-',desc:'Staff register and monthly payroll based on attendance, with PAYE, NSSF (Feb 2026 limits), SHIF 2.75% and Housing Levy 1.5% computed.',
+  cols:[{k:'id',l:'Staff no'},{k:'name',l:'Name'},{k:'dept',l:'Department',t:'select',o:['Production','Quality','Quarry','Maintenance','Finance','Sales','Logistics','HR','Security']},{k:'pos',l:'Position'},{k:'pin',l:'KRA PIN',h:1},{k:'bank',l:'Bank',h:1},{k:'basic',l:'Basic pay',t:'money',h:1},{k:'allow',l:'Allowances',t:'money',h:1},{k:'ot',l:'Overtime eligible',t:'select',o:['Yes','No'],h:1},{k:'full',l:'Full monthly gross',f:r=>money(pay(r).g),n:1,h:1},{k:'days',l:'Days paid',f:r=>{const a=payA(r).a;return num(a.paid,1)+' / '+a.wd},n:1},{k:'otpay',l:'Overtime pay',f:r=>money(payA(r).otp),n:1},{k:'sa',l:'Shift allowance',f:r=>money(payA(r).sa),n:1,h:1},{k:'gross',l:'Earned gross',f:r=>money(payA(r).g),n:1},{k:'paye',l:'PAYE',f:r=>money(payA(r).paye),n:1},{k:'stat',l:'NSSF + SHIF + AHL',f:r=>{const p=payA(r);return money(p.nssf+p.shif+p.ahl)},n:1},{k:'netp',l:'Net pay',f:r=>money(payA(r).net),n:1}],
+  act:[['file-text','Payslip',r=>payslip(r)]],
+  kpis:r=>{const p=r.map(e=>payA(e));return[['Headcount',r.length],['Earned gross, '+mName(pmonth()),money(sum(p,x=>x.g),1)],['PAYE to KRA',money(sum(p,x=>x.paye),1)],['Net pay to banks',money(sum(p,x=>x.net),1)]]},
+  extra:()=>`<div class="card"><div class="tb">${pmSel()}<p class="note" style="flex:1 1 300px">Salaries below are worked out from the attendance register for the chosen month. See the attendance page for the day-by-day breakdown.</p><a class="btn" href="#attendance"><i data-lucide="calendar-check"></i>Attendance</a></div></div>`}
+};
+const ACCT_TYPE={'Bank: KCB':'Asset','Bank: Equity':'Asset','M-Pesa Paybill':'Asset','Cash on hand':'Asset','Trade receivables':'Asset','VAT input':'Asset','Inventory':'Asset','Trade payables':'Liability','VAT payable':'Liability','PAYE & statutory payable':'Liability','Share capital & reserves':'Equity','Sales revenue':'Income','Ready-mix revenue':'Income','Other income':'Income','Cost of sales':'Expense','Electricity (KPLC)':'Expense','Fuel & coal':'Expense','Salaries & wages':'Expense','Repairs & maintenance':'Expense','Transport & logistics':'Expense'};XCATS.forEach(c=>ACCT_TYPE[c]=ACCT_TYPE[c]||'Expense');
+const ACCOUNTS=Object.keys(ACCT_TYPE);
+const elKW=r=>1.732*(+r.kv||0)*(+r.amps||0)*(+r.pf||0);
+const eCost=r=>(r.kwh*r.kwhc||0)+(r.coal*r.coalc||0)+(r.diesel*r.dieselc||0);
+const NAV=[['Overview',[['dashboard','Dashboard','layout-dashboard']]],['Plant',['planning','raw','kiln','grinding','qc','silos','readymix']],['Commercial',['weighbridge','sales','dealers','procurement']],['Operations',['machinery','electrical','mechanical','logistics']],['Finance & people',['expenses','revenue',['pnl','Profit & loss','trending-up'],['ledger','General ledger','book-open'],'finance','energy','attendance','payroll']],['Insights',[['reports','Reports','chart-column'],['setup','Settings','settings']]]];
+
+/* ---------- isometric drawing ---------- */
+let UID=0;
+function isoKit(ox,oy,s,pre=''){
+ const P=(x,y,z=0)=>[ox+(x-y)*s*.866,oy+(x+y)*s*.5-z*s];
+ const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ const poly=(a,f,x='')=>`<polygon points="${pts(a)}" style="fill:${f}" ${x}/>`;
+ const box=(x,y,z,w,d,h,m)=>poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],`var(--${m}2)`)+poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],`var(--${m}3)`)+poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],`var(--${m}1)`);
+ const cyl=(cx,cy,z,r,h,m,op='')=>{const[x0,y0]=P(cx,cy,z),yt=P(cx,cy,z+h)[1],rx=r*s*1.2247,ry=r*s*.7071;return`<path d="M${x0-rx},${yt}L${x0-rx},${y0}A${rx},${ry} 0 0 0 ${x0+rx},${y0}L${x0+rx},${yt}Z" style="fill:url(#${pre}g${m})" ${op}/><ellipse cx="${x0}" cy="${yt}" rx="${rx}" ry="${ry}" style="fill:var(--${m}1)" ${op}/>`};
+ const ring=(c,r)=>{const a=[];for(let i=0;i<28;i++){const t=i/28*Math.PI*2;a.push([c[0]+r*s*(Math.cos(t)*-.866),c[1]+r*s*(Math.cos(t)*.5-Math.sin(t))])}return a};
+ const tube=(x0,x1,y,z0,z1,r,m,end='')=>{const A=P(x0,y,z0),Bp=P(x1,y,z1),k=1.2247*r*s,n=[-.5*k,.866*k];return poly([[A[0]+n[0],A[1]+n[1]],[Bp[0]+n[0],Bp[1]+n[1]],[Bp[0]-n[0],Bp[1]-n[1]],[A[0]-n[0],A[1]-n[1]]],`url(#${pre}g${m})`)+`<line x1="${A[0]-n[0]*.55}" y1="${A[1]-n[1]*.55}" x2="${Bp[0]-n[0]*.55}" y2="${Bp[1]-n[1]*.55}" style="stroke:var(--${m}1);stroke-width:${k*.25}" opacity=".7"/>`+poly(ring(Bp,r),`var(--${m}1)`)+end};
+ return{P,pts,poly,box,cyl,tube,ring};
+}
+const GR=(pre='')=>`<defs>${['c','s','l','a','k'].map(m=>`<linearGradient id="${pre}g${m}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--${m}1)"/><stop offset=".55" style="stop-color:var(--${m}2)"/><stop offset="1" style="stop-color:var(--${m}3)"/></linearGradient>`).join('')}<radialGradient id="${pre}fire"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#e8706b"/></radialGradient></defs>`;
+function plantSVG(info){
+ const pre='p'+(UID++),{P,pts,poly,box,cyl,tube,ring}=isoKit(500,190,12,pre);
+ const tag=(x,y,z,t,v,dx=0,dy=-46,hot)=>{const[a,b]=P(x,y,z),w=Math.max(t.length*6.6,(v||'').length*7.4)+22,X=a+dx,Y=b+dy;return`<g><line x1="${a}" y1="${b}" x2="${X}" y2="${Y+20}" style="stroke:var(--mute)" stroke-width="1.2"/><circle cx="${a}" cy="${b}" r="3.5" style="fill:${hot?'var(--coral)':'var(--mute)'}"/><rect x="${X-w/2}" y="${Y-18}" width="${w}" height="${v?44:28}" rx="8" style="fill:var(--panel);stroke:var(--line)"/><text x="${X}" y="${Y-.5}" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${esc(t)}</text>${v?`<text x="${X}" y="${Y+16}" text-anchor="middle" font-size="14" font-weight="700" style="fill:${hot?'var(--coralk)':'var(--ink)'}">${esc(v)}</text>`:''}</g>`};
+ let g=GR(pre);
+ g+=poly([P(0,0),P(40,0),P(40,30),P(0,30)],'var(--gnd)');
+ g+=poly([P(21,26.2),P(40,26.2),P(40,29.4),P(21,29.4)],'var(--gnd2)');
+ // quarry terraces
+ g+=box(1,19,0,9,9,1.6,'l')+box(2,20,1.6,7,7,1.4,'l')+box(3,21,3,5,5,1.2,'l');
+ g+=box(10.5,21,0,2.6,2.6,3.2,'c');
+ g+=`<polyline class="flow" points="${pts([P(11.8,21,3.2),P(12,15.6,6)])}" style="stroke:var(--s2);fill:none" stroke-width="3"/>`;
+ g+=cyl(12.4,14.4,0,1.7,9.5,'c');
+ g+=box(15.5,7.5,0,4,4,8,'s')+box(16,8,8,3,3,7,'s')+box(16.4,8.4,15,2.2,2.2,6,'s');
+ g+=cyl(17.6,5.4,0,.45,27,'c');
+ g+=`<g opacity=".35">${[[0,28],[1.2,30],[-.4,32.2]].map(([dx,z],i)=>{const p=P(17.6+dx,5.4,z);return`<circle cx="${p[0]}" cy="${p[1]}" r="${10+i*5}" style="fill:var(--c2)"/>`}).join('')}</g>`;
+ for(const x of[22,26.5,31])g+=box(x,9,0,1,1,x==22?3.5:x==26.5?2.6:1.8,'c');
+ g+=tube(19.6,34,9.5,4.6,2.3,1.25,'k',`<ellipse class="glow" cx="${P(34,9.5,2.3)[0]}" cy="${P(34,9.5,2.3)[1]}" rx="${12}" ry="${10}" fill="url(#${pre}fire)"/>`);
+ g+=box(34.2,7.8,0,4,3.6,3.6,'c');
+ g+=cyl(36,15.5,0,2.8,3.4,'c')+poly([P(36,15.5,7.6),...ring(P(36,15.5,3.4),2.8).filter((_,i)=>i>3&&i<18)],'var(--c2)');
+ g+=box(20.5,16.5,0,1,1,1.6,'c')+box(28,16.5,0,1,1,1.6,'c');
+ g+=tube(20,29.6,17,3.4,3.4,1.35,'s');
+ for(const[x,i]of[[19.5,0],[22.6,1],[25.7,2],[28.8,3]])g+=cyl(x,23.6,0,1.25,10.5,'c');
+ g+=box(31.5,22,0,3.4,3,5,'c');
+ g+=`<polyline class="flow" points="${pts([P(31,17.5,3.4),P(31,22,6)])}" style="stroke:var(--s2);fill:none" stroke-width="3"/>`;
+ const truck=(x,y,c)=>box(x,y,0,4.4,1.5,1.8,c)+box(x+4.5,y,0,1.3,1.5,1.5,'s');
+ g+=truck(33,27.3,'a')+truck(25.5,27.3,'c');
+ g+=tag(5.5,23.5,4.2,'Limestone quarry',info.quarry,-50,-60)+tag(12.4,14.4,9.5,'Raw meal silo',info.rawmeal,-70,-50)+tag(17.5,9.5,21,'Preheater & kiln',info.kiln,-110,-10,1)+tag(36,15.5,7.6,'Clinker store',info.clinker,70,-40)+tag(25,17,4.8,'Cement mills',info.mill,40,-120)+tag(24,23.6,10.5,'Cement silos',info.silos,-40,-60)+tag(36,28,1.8,'Dispatch today',info.disp,30,40,1);
+ return g;
+}
+function siloSVG(list){
+ const n=list.length,W=n*130,{P}=isoKit(0,0,1);
+ let g=GR('s').replace('<defs>','<defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient><linearGradient id="gfa" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>');
+ list.forEach((s,i)=>{const cx=65+i*130,base=210,H=150,rx=42,ry=14,f=Math.max(0,Math.min(1,s.lvl/s.cap)),lo=f<.25,top=base-H,lv=base-H*f;
+  g+=`<ellipse cx="${cx}" cy="${base+6}" rx="${rx+6}" ry="${ry+3}" style="fill:var(--line)" opacity=".7"/>`;
+  g+=`<path d="M${cx-rx},${top}L${cx-rx},${base}A${rx},${ry} 0 0 0 ${cx+rx},${base}L${cx+rx},${top}Z" style="fill:var(--c2)" opacity=".55"/>`;
+  g+=`<path d="M${cx-rx},${lv}L${cx-rx},${base}A${rx},${ry} 0 0 0 ${cx+rx},${base}L${cx+rx},${lv}Z" fill="url(#${lo?'gfa':'gf'})"/><ellipse cx="${cx}" cy="${lv}" rx="${rx}" ry="${ry}" style="fill:var(--${lo?'a1':'s1'})"/>`;
+  g+=`<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" style="fill:none;stroke:var(--c3)" stroke-width="1.5"/><path d="M${cx-rx},${top}L${cx-rx},${base}M${cx+rx},${top}L${cx+rx},${base}" style="stroke:var(--c3)" stroke-width="1.5"/>`;
+  g+=`<text x="${cx}" y="${lv-ry-6}" text-anchor="middle" font-size="15" font-weight="700" style="fill:${lo?'var(--coralk)':'var(--ink)'}">${Math.round(f*100)}%</text>`;
+  g+=`<text x="${cx}" y="${base+36}" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">${esc(s.name.replace(/^(Cement silo|Clinker store|Raw meal silo|Bagged warehouse|Coal yard) /,''))}</text><text x="${cx}" y="${base+53}" text-anchor="middle" font-size="12" style="fill:var(--mute)">${esc(s.prod.length>16?s.prod.slice(0,15)+'…':s.prod)}</text><text x="${cx}" y="${base+70}" text-anchor="middle" font-size="12" style="fill:var(--mute)">${num(s.lvl)} t</text>`});
+ return`<div class="scroll"><svg viewBox="0 0 ${W} 290" style="width:100%;min-width:${Math.min(W,720)}px;height:auto" role="img" aria-label="Silo fill levels">${g}</svg></div>`;
+}
+function iso3DBars(rows){
+ if(!rows.length)return'<p class="empty">No monthly cost and energy records yet.</p>';
+ const W=600,H=460,s=26,{P,box}=isoKit(110,215,s);const mx=Math.max(...rows.map(r=>Math.max(r.cement,r.disp)))||1;
+ let g='';const n=rows.length;
+ g+=`<polygon points="${[P(-.4,-.2),P(n*2.9-.3,-.2),P(n*2.9-.3,1.7),P(-.4,1.7)].map(p=>p.join(',')).join(' ')}" style="fill:var(--panel2)"/>`;
+ let lb='';rows.forEach((r,i)=>{const x=i*2.9,h1=r.cement/mx*5.8,h2=r.disp/mx*5.8;
+  g+=box(x,.2,0,1.1,1.1,h1,i==n-1?'a':'s')+box(x+1.25,.2,0,1.1,1.1,h2,'k');
+  const t=P(x+.55,.75,h1);lb+=`<text x="${t[0]}" y="${t[1]-8}" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">${num(r.cement/1000,1)}k</text>`;
+  const m=P(x+1.2,1.9);const lab=new Date(r.month+'-01T00:00').toLocaleDateString('en-GB',{month:'short'});lb+=`<text x="${m[0]}" y="${m[1]+14}" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${lab}</text>`});g+=lb;
+ const a=P(-.6,.75,5.8*rows[0].cement/mx),b=P(1.95,.75,5.8*rows[0].disp/mx);
+ g+=`<text x="${a[0]-6}" y="${a[1]-26}" text-anchor="end" font-size="13" font-weight="600" style="fill:var(--s3)">Produced</text><text x="${b[0]+30}" y="${b[1]-30}" font-size="13" font-weight="600" style="fill:var(--k3)">Dispatched</text>`;
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="3D bars of monthly cement produced and dispatched">${g}</svg>`;
+}
+
+/* ---------- auth ---------- */
+function paintLogos(){$$('.logoimg').forEach(i=>{i.innerHTML=SET.logo?`<img src="${esc(SET.logo)}" alt="${esc(SET.company)} logo">`:(i.dataset.v=='mark'?LOGO_MARK:LOGO_FULL)})}
+function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#loginScene').innerHTML=plantSVG({quarry:'Kitui & Athi River',rawmeal:'',kiln:'3,200 t/day',clinker:'',mill:'',silos:'',disp:''});paintLogos();$('#le').textContent=msg||'';$('#lbtn').disabled=false;$('#lbtn').textContent='Sign in';
+ if(FB.on)FB.db.doc('meta/setup').get().then(d=>{$('#firstSetup').hidden=d.exists}).catch(()=>{})}
+const AUTHMSG={'auth/invalid-credential':'Email or password is not right.','auth/wrong-password':'Email or password is not right.','auth/user-not-found':'Email or password is not right.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/invalid-email':'That email address is not valid.','auth/email-already-in-use':'That email already has an account.','auth/weak-password':'Use a password of at least 8 characters.'};
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();if(!FB.on){$('#le').textContent='Could not reach the login service. Check your internet connection and reload.';return}$('#le').textContent='';$('#lbtn').disabled=true;$('#lbtn').textContent='Signing in…';
+ try{await FB.auth.signInWithEmailAndPassword($('#lu').value.trim(),$('#lp').value);$('#lp').value=''}catch(err){$('#le').textContent=AUTHMSG[err.code]||('Sign-in failed: '+err.code);$('#lbtn').disabled=false;$('#lbtn').textContent='Sign in'}});
+$('#forgot').addEventListener('click',async e=>{e.preventDefault();const em=$('#lu').value.trim();if(!em){$('#le').textContent='Type your email above first, then tap Forgot password.';return}try{await FB.auth.sendPasswordResetEmail(em);$('#le').textContent='If that email has an account, a reset link is on its way.'}catch(err){$('#le').textContent=AUTHMSG[err.code]||err.code}});
+$('#firstSetup').addEventListener('click',e=>{e.preventDefault();openDlg(`<header><h2>First-time setup</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header><form id="sf"><p class="note">Create the first administrator account. Only the system owner's email is accepted, and this works once.</p><div class="fg"><label>Full name<input id="s_n" required></label><label>Job title<input id="s_t" value="Administrator"></label><label>Email<input id="s_e" type="email" required autocomplete="username"></label><label>Password (8+ characters)<input id="s_p" type="password" minlength="8" required autocomplete="new-password"></label></div><label style="flex-direction:row;display:flex;gap:8px;align-items:center"><input type="checkbox" id="s_demo" checked style="width:auto;min-height:0"> Load sample data for a demonstration</label><p class="err" id="se"></p><footer><button type="button" class="btn" data-x>Cancel</button><button class="btn pri" type="submit">Create administrator</button></footer></form>`);
+ $('#sf').onsubmit=async ev=>{ev.preventDefault();$('#se').textContent='Creating…';SETUP={n:$('#s_n').value.trim(),t:$('#s_t').value.trim(),demo:$('#s_demo').checked};
+  try{const c=await FB.auth.createUserWithEmailAndPassword($('#s_e').value.trim(),$('#s_p').value);const b=FB.db.batch();b.set(FB.db.doc('users/'+c.user.uid),{email:c.user.email,n:SETUP.n,t:SETUP.t,role:'admin',active:true});b.set(FB.db.doc('meta/setup'),{by:c.user.uid,at:firebase.firestore.FieldValue.serverTimestamp()});await b.commit();closeDlg();onUser(c.user)}
+  catch(err){SETUP=null;$('#se').textContent=err.code=='permission-denied'?'This email is not allowed to run setup, or setup was already done.':(AUTHMSG[err.code]||err.code);if(FB.auth.currentUser&&err.code=='permission-denied'){try{await FB.auth.currentUser.delete()}catch(x){}}}}});
+let SETUP=null;
+async function onUser(user){if(!user){ME=null;if(FB.unsub){FB.unsub();FB.unsub=null}DB=emptyDB();FB.last={};showLogin();return}
+ if(ME&&ME.uid==user.uid)return;$('#le').textContent='Loading your account…';
+ try{const d=await FB.db.doc('users/'+user.uid).get();if(!d.exists||d.data().active===false){await FB.auth.signOut();showLogin('This account has no access to the ERP. Ask your administrator.');return}
+  ME=profileOf(user.uid,d.data());const st=await FB.db.doc('meta/settings').get();if(st.exists){SET=Object.assign({},DEF_SET,st.data());SET.rates=Object.assign({},DEF_SET.rates,SET.rates||{})}
+  await loadUsers();
+  listenData(async()=>{if(SETUP&&SETUP.demo){DB=seed();await saveDB(true);SETUP=null}else if(SETUP){SETUP=null}$('#le').textContent='';start(ME)})}
+ catch(err){console.error(err);showLogin('Could not load your account: '+(err.code||err.message))}}
+$('#out').addEventListener('click',()=>{location.hash='';FB.on?FB.auth.signOut():showLogin()});
+const can=k=>ME&&(k=='setup'?['admin','md'].includes(ME.role):(ROLES[ME.role]=='*'||(ROLES[ME.role]||'').split(' ').includes(k)));
+
+
+/* ---------- animated production background ---------- */
+function bgFX(){const SL='#3e5f88',SK='#2f93cf',CO='#dc5550',GR='#8ea3b8',DK='#2b4766';let g=`<defs>
+ <pattern id="bxk" width="60" height="26" patternUnits="userSpaceOnUse"><rect width="60" height="26" fill="${SL}"/><rect y="0" width="60" height="7" fill="${SK}" opacity=".55"/><rect x="10" y="13" width="26" height="4" fill="#fff" opacity=".25"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 26" dur="1.1s" repeatCount="indefinite"/></pattern>
+ <linearGradient id="bxsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="bxcy" x1="0" x2="1"><stop offset="0" stop-color="${GR}"/><stop offset=".5" stop-color="#c9d6e2"/><stop offset="1" stop-color="${SL}"/></linearGradient>
+ <radialGradient id="bxfire"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="${CO}" stop-opacity="0"/></radialGradient></defs>`;
+ const puffs=(x,y,c,n=5,d=7)=>Array.from({length:n},(_,i)=>`<circle class="bx-puff" cx="${x}" cy="${y}" r="16" fill="${c}" style="animation-delay:${(i*d/n).toFixed(2)}s;animation-duration:${d}s"/>`).join('');
+ const cyl=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#bxcy)"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${w*.16}" fill="#d9e3ec"/>`;
+ // ground + quarry
+ g+=`<rect x="0" y="770" width="1600" height="130" fill="${GR}" opacity=".35"/><path d="M0,770 L0,600 L60,600 L60,640 L130,640 L130,690 L210,690 L210,730 L280,730 L280,770Z" fill="#b9a27f" opacity=".8"/>`;
+ g+=`<g transform="translate(150,640)"><rect x="0" y="34" width="70" height="22" rx="4" fill="${CO}"/><rect x="48" y="14" width="24" height="22" rx="3" fill="${CO}"/><circle class="bx-wh" cx="14" cy="60" r="10" fill="${DK}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><circle class="bx-wh" cx="58" cy="60" r="10" fill="${DK}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><path d="M-6,40 L-30,10 L-50,16" stroke="${DK}" stroke-width="6" fill="none"/></g>`;
+ // crusher + conveyor with moving buckets
+ g+=`<rect x="285" y="670" width="70" height="100" fill="${SL}"/><path d="M280,670 L360,670 L345,645 L295,645Z" fill="${DK}"/>`;
+ g+=`<line x1="345" y1="690" x2="500" y2="520" stroke="${DK}" stroke-width="10"/><line class="flow" x1="345" y1="684" x2="500" y2="514" stroke="${SK}" stroke-width="4"/>`;
+ g+=[0,1,2,3].map(i=>`<rect class="bx-bucket" x="345" y="676" width="12" height="9" fill="#b9a27f" style="animation-delay:-${i}s"/>`).join('');
+ // preheater tower
+ g+=`<rect x="490" y="330" width="120" height="440" fill="none" stroke="${SL}" stroke-width="6"/>`+[0,1,2,3,4].map(i=>`<line x1="490" y1="${400+i*75}" x2="610" y2="${400+i*75}" stroke="${SL}" stroke-width="4"/>`).join('');
+ g+=[0,1,2,3].map(i=>`<path d="M${505+(i%2)*45},${345+i*90} h50 v28 l-18,34 h-14 l-18,-34Z" fill="${i%2?SK:SL}"/>`).join('');
+ g+=`<rect x="535" y="170" width="26" height="165" fill="${DK}"/><rect x="535" y="190" width="26" height="8" fill="${CO}"/>`+puffs(548,168,'#c8d3de',6,8);
+ // kiln (rotating stripes)
+ g+=`<g transform="translate(600,628) rotate(8.5)"><rect x="0" y="-24" width="430" height="48" rx="22" fill="url(#bxk)"/><rect x="0" y="-24" width="430" height="48" rx="22" fill="url(#bxsh)"/>${[90,230,370].map(x=>`<rect x="${x}" y="-29" width="16" height="58" rx="4" fill="${DK}"/>`).join('')}<ellipse class="bx-flame" cx="432" cy="0" rx="46" ry="22" fill="url(#bxfire)"/></g>`;
+ g+=[680,810,940].map((x,i)=>`<path d="M${x-14},770 L${x-6},${655+i*20} L${x+6},${655+i*20} L${x+14},770Z" fill="${GR}"/>`).join('');
+ // cooler + waste-heat boiler with steam
+ g+=`<rect x="1020" y="690" width="110" height="80" fill="${SL}"/><rect x="1028" y="700" width="94" height="10" fill="${CO}" opacity=".7"/>`;
+ g+=`<rect x="1050" y="450" width="80" height="240" rx="6" fill="${SK}"/>${[0,1,2,3,4,5].map(i=>`<line x1="1058" y1="${475+i*34}" x2="1122" y2="${475+i*34}" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`).join('')}<rect x="1040" y="420" width="100" height="34" rx="17" fill="${DK}"/><text x="1090" y="442" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">BOILER</text>`;
+ g+=`<path d="M560,380 C760,300 980,330 1060,425" stroke="${GR}" stroke-width="12" fill="none"/><path class="flow" d="M560,380 C760,300 980,330 1060,425" stroke="${CO}" stroke-width="3" fill="none"/>`;
+ g+=`<rect x="1140" y="330" width="22" height="120" fill="${DK}"/>`+puffs(1151,328,'#ffffff',6,6);
+ // clinker store, mill with gear, silos, packing
+ g+=`<path d="M1165,770 L1165,700 Q1225,630 1285,700 L1285,770Z" fill="${GR}"/>`;
+ g+=`<rect x="1290" y="705" width="130" height="50" rx="25" fill="url(#bxk)"/><rect x="1290" y="705" width="130" height="50" rx="25" fill="url(#bxsh)"/><g class="bx-gear"><circle cx="1290" cy="730" r="30" fill="none" stroke="${CO}" stroke-width="8" stroke-dasharray="7 6"/><circle cx="1290" cy="730" r="8" fill="${CO}"/></g><rect x="1340" y="755" width="40" height="15" fill="${DK}"/>`;
+ g+=cyl(1425,470,52,300)+cyl(1483,500,52,270)+cyl(1541,450,52,320);
+ g+=`<line class="flow" x1="1420" y1="720" x2="1440" y2="470" stroke="${SK}" stroke-width="4"/>`;
+ // road + trucks
+ g+=`<rect x="0" y="800" width="1600" height="70" fill="${DK}" opacity=".55"/><line class="flow" x1="0" y1="835" x2="1600" y2="835" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" opacity=".7"/>`;
+ const truck=(c,load)=>`<rect x="0" y="12" width="150" height="34" rx="${load=='tank'?17:4}" fill="${c}"/>${load=='bags'?[0,1,2,3,4].map(i=>`<rect x="${6+i*28}" y="2" width="24" height="12" rx="2" fill="#efe6d2"/>`).join(''):''}<path d="M152,46 V18 h26 l14,16 v12Z" fill="${DK}"/><rect x="160" y="22" width="14" height="10" fill="#cfe7f5"/>${[22,52,120,172].map(x=>`<g class="bx-wh"><circle cx="${x}" cy="50" r="11" fill="#1d2b38"/><circle cx="${x}" cy="50" r="5" fill="#c9d6e2"/><rect x="${x-1}" y="40" width="2" height="20" fill="#c9d6e2"/></g>`).join('')}`;
+ g+=[[CO,'tank',0],[SK,'bags',-9],[SL,'tank',-18]].map(([c,l,d])=>`<g transform="translate(0,774)"><g class="bx-tk" style="animation-delay:${d}s">${truck(c,l)}</g></g>`).join('');
+ g+=[['#7a8ea3','bags',-4],[CO,'tank',-15]].map(([c,l,d])=>`<g transform="translate(0,808)"><g class="bx-tk l" style="animation-delay:${d}s"><g transform="scale(-1,1) translate(-200,0)">${truck(c,l)}</g></g></g>`).join('');
+ // magic sparkles
+ let sp='';for(let i=0;i<34;i++){const x=(i*173)%1600,y=90+((i*97)%520);sp+=`<path class="bx-spark" d="M${x},${y-7} L${x+2},${y-2} L${x+7},${y} L${x+2},${y+2} L${x},${y+7} L${x-2},${y+2} L${x-7},${y} L${x-2},${y-2}Z" fill="${i%3?SK:CO}" style="animation-delay:${(i*.37%3.2).toFixed(2)}s"/>`}
+ g+=sp;
+ return`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">${g}</svg>`}
+document.getElementById('bgfx').innerHTML=bgFX();
+function start(u){ME=u;$('#login').hidden=true;$('#app').hidden=false;
+ $('#un').textContent=u.n;$('#ur').textContent=u.t;$('#av').textContent=u.n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ $('#cur').innerHTML=Object.keys(SET.rates).map(c=>`<option value="${esc(c)}"${c==CUR?' selected':''}>${esc(c)} · ${esc((CURS[c]||[c])[0])}</option>`).join('');
+ buildNav();route()}
+function buildNav(){
+ const it=(k,l,i)=>can(k)?`<a href="#${k}" data-k="${k}"><i data-lucide="${i}"></i>${esc(l)}</a>`:'';
+ $('#side').innerHTML=`<div class="brand"><div class="logo"><span class="logoimg" data-v="mark"></span></div><div><b>${esc(SET.company.replace(' Limited',''))}</b><small>${esc(SET.tag)} · Cement ERP</small></div></div>`+
+  NAV.map(([g,items])=>{const h=items.map(x=>Array.isArray(x)?it(...x):it(x,MOD[x].t,MOD[x].i)).join('');return h?`<h4>${esc(g)}</h4>${h}`:''}).join('');
+ paintLogos();icons();
+}
+$('#menu').addEventListener('click',()=>$('#side').classList.toggle('open'));
+$('#side').addEventListener('click',e=>{if(e.target.closest('a'))$('#side').classList.remove('open')});
+$('#cur').addEventListener('change',e=>{CUR=e.target.value;LS.set('orata-cur',CUR);route()});
+
+/* ---------- routing ---------- */
+let VIEW='dashboard';
+function route(){if(!ME)return;let k=(location.hash||'#dashboard').slice(1);if(!(k in MOD)&&!['dashboard','reports','setup','pnl','ledger'].includes(k))k='dashboard';if(!can(k))k='dashboard';const same=VIEW==k;VIEW=k;
+ $$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.k==k));
+ const t=MOD[k]?.t||{dashboard:'Dashboard',reports:'Reports',setup:'Settings',pnl:'Profit & loss',ledger:'General ledger'}[k];
+ $('#ttl').innerHTML=`${esc(SET.company)} · <b>${esc(t)}</b>`;
+ const v=$('#view');v.innerHTML=k=='dashboard'?dash():k=='reports'?reports():k=='setup'?setup():k=='pnl'?pnlView():k=='ledger'?ledgerView():modView(k);
+ if(MOD[k])drawTable();if(k=='expenses')xcCalc();
+ icons();tilt();if(!same)window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function tilt(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$$('.d3').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*5+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*5+'deg')};c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});$$('.kpi').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')};c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
+const kpiHTML=a=>`<div class="kpis">${a.map(([l,v,hot,sub])=>`<div class="kpi${hot?' hot':''}"><span>${esc(l)}</span><b>${esc(v)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`).join('')}</div>`;
+
+/* ---------- dashboard ---------- */
+function dash(){
+ const kM=DB.kiln.filter(x=>inP(x.date)),gM=DB.grinding.filter(x=>inP(x.date)),wT=DB.weighbridge.filter(x=>x.date==TODAY),sM=DB.sales.filter(x=>inP(x.date));
+ const dispT=sum(wT,x=>Math.max(0,x.gross-x.tare)),k7=DB.kiln.slice(0,21),cemStock=sum(DB.silos.filter(x=>/CEM|bagged/i.test(x.prod)),x=>x.lvl);
+ const recv=sum(DB.sales.filter(x=>x.status!='Paid'),salesTot),qd=DB.qc.filter(x=>x.verdict!='Pending 28d'),qp=qd.length?qd.filter(x=>x.verdict=='Pass').length/qd.length*100:0;
+ const clinkerStore=DB.silos.find(x=>x.prod=='Clinker');
+ const info={quarry:num(sum(DB.raw.filter(x=>x.item=='Limestone'),x=>+x.open+ +x.rec-x.use))+' t limestone',rawmeal:num((DB.silos.find(x=>x.prod=='Raw meal')||{}).lvl)+' t',kiln:num(sum(DB.kiln.filter(x=>x.date==(DB.kiln[0]||{}).date),x=>x.clinker))+' t clinker today',clinker:clinkerStore?num(clinkerStore.lvl)+' t':'',mill:num(sum(DB.grinding.filter(x=>x.date==(DB.grinding[0]||{}).date),x=>x.out))+' t yesterday',silos:num(cemStock)+' t cement',disp:num(dispT,0)+' t · '+wT.length+' trucks'};
+ const al=[];
+ DB.silos.filter(x=>x.lvl/x.cap<.25).forEach(x=>al.push(['bad',`${x.name} is at ${pct(x.lvl/x.cap*100)} (${num(x.lvl)} t)`,'silos']));
+ DB.raw.filter(x=>+x.open+ +x.rec-x.use<+x.reorder).forEach(x=>al.push(['',`${x.item} below reorder level: ${num(+x.open+ +x.rec-x.use)} ${x.unit} left`,'raw']));
+ const od=DB.sales.filter(x=>x.status=='Overdue');if(od.length)al.push(['bad',`${od.length} overdue invoices worth ${money(sum(od,salesTot),1)}`,'sales']);
+ DB.dealers.filter(d=>dealerBal(d)>d.limit).forEach(d=>al.push(['',`${d.name} is over its credit limit`,'dealers']));
+ DB.qc.filter(x=>x.verdict=='Fail').forEach(x=>al.push(['bad',`QC sample ${x.id} (${x.prod}) failed on ${fD(x.date)}`,'qc']));
+ DB.machinery.filter(x=>x.status=='Breakdown').forEach(x=>al.push(['bad',`${x.name} (${x.id}) is broken down`,'machinery']));
+ DB.electrical.filter(x=>x.status=='Trip'&&x.date>=ago(7)).forEach(x=>al.push(['bad',`${x.equip} tripped on ${fD(x.date)}`,'electrical']));
+ [...new Set(DB.mechanical.filter(x=>x.cond=='Critical').map(x=>x.equip))].forEach(e=>al.push(['bad',`${e} is in critical mechanical condition`,'mechanical']));
+ DB.logistics.filter(x=>x.ins<TODAY).forEach(x=>al.push(['',`Truck ${x.reg} insurance expired ${fD(x.ins)}`,'logistics']));
+ DB.planning.filter(x=>x.status=='Delayed').forEach(x=>al.push(['',`${x.line} plan ${x.id} delayed (${fD(x.date)})`,'planning']));
+ const byP=PRODUCTS.map(p=>[p,sum(sM.filter(x=>x.prod==p),salesTot)]),mxP=Math.max(...byP.map(x=>x[1]))||1;
+ const reg={};DB.weighbridge.filter(x=>inP(x.date)).forEach(x=>reg[x.dest]=(reg[x.dest]||0)+Math.max(0,x.gross-x.tare));const regA=Object.entries(reg).sort((a,b)=>b[1]-a[1]).slice(0,6),mxR=regA[0]?.[1]||1;
+ const hr=new Date().getHours();
+ return`<div class="mh"><div><h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}, ${esc(ME.n.split(' ')[0])}</h1><p>${esc(new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))} · figures in ${esc(CUR)}</p></div><div class="acts">${can('weighbridge')?'<a class="btn" href="#weighbridge"><i data-lucide="scale"></i>New ticket</a>':''}${can('sales')?'<a class="btn pri" href="#sales"><i data-lucide="receipt"></i>Invoices</a>':''}</div></div>
+ <div class="card">${perBar()}</div>
+ ${kpiHTML([['Clinker '+perLbl(),num(sum(kM,x=>x.clinker))+' t',0,'Heat '+num(sum(k7,x=>x.heat)/(k7.length||1))+' kcal/kg (7-day)'],['Cement ground '+perLbl(),num(sum(gM,x=>x.out))+' t',0,'Mill power '+num(sum(gM,x=>x.kwh)/(gM.length||1),1)+' kWh/t'],['Dispatched today',num(dispT,0)+' t',1,wT.length+' trucks over the weighbridge'],['Sales '+perLbl(),money(sum(sM,salesTot),1),0,'Incl. VAT '+money(sum(sM,salesVat),1)],['Receivables',money(recv,1),0,DB.sales.filter(x=>x.status=='Overdue').length+' invoices overdue'],['Cement in stock',num(cemStock)+' t',0,'QC pass rate '+pct(qp)]])}
+ <div class="dgrid">
+  <div class="hero"><div class="cap"><h2>Plant live view</h2><p>Kiln 1 running · values from today's records</p></div><svg viewBox="150 30 800 600" role="img" aria-label="Isometric 3D view of the cement plant with live values">${plantSVG(info)}</svg></div>
+  <div class="col">
+   <div class="card"><header><div><h2>Needs attention</h2><p>${al.length} items across modules</p></div></header><ul class="alerts">${al.slice(0,9).map(([c,t,k])=>`<li class="${c}"><i></i><a href="#${k}">${esc(t)}</a></li>`).join('')||'<li>All clear.</li>'}</ul></div>
+   <div class="card"><header><div><h2>Sales by product, ${esc(perLbl())}</h2></div></header><div class="bars">${byP.map(([p,v],i)=>`<div class="bar"><span>${esc(p)}</span><div class="tr"><span class="${i==0?'a':''}" style="width:${v/mxP*100}%"></span></div><b>${money(v,1)}</b></div>`).join('')}</div></div>
+  </div>
+ </div>
+ <div class="g2">
+  <div class="card"><header><div><h2>Production and dispatch, 6 months</h2><p>Produced vs dispatched; current month to date in coral</p></div></header>${iso3DBars(DB.energy.slice().reverse())}</div>
+  <div class="card"><header><div><h2>Silo levels</h2><p>Stores under 25% show in coral</p></div><a class="btn ghost" href="#silos">Open</a></header>${siloSVG(DB.silos.filter(x=>x.type!='Open yard'))}</div>
+ </div>
+ <div class="g2">
+  <div class="card d3"><header><div><h2>Output by shift, ${esc(perLbl())}</h2><p>Clinker from the kiln and cement from both mills, per shift</p></div><a class="btn ghost" href="#kiln">Kiln log</a></header>${isoStack(['A','B','C'].map(s=>({l:SHIFTS[s].l,v:[sum(kM.filter(x=>x.shift==s),x=>x.clinker),sum(gM.filter(x=>x.shift==s),x=>x.out)]})),[{l:'Clinker (t)',m:'s'},{l:'Cement ground (t)',m:'k'}],{fmt:v=>num(v)+' t',lab:'Clinker and cement output by shift'})}</div>
+  <div class="card d3"><header><div><h2>Staff by shift, ${esc(fD((DB.attendance[0]||{}).date||TODAY))}</h2><p>Present, half day, leave and absent for the latest attendance day</p></div><a class="btn ghost" href="#attendance">Attendance</a></header>${isoStack(attByShift(DB.attendance.filter(a=>a.date==(DB.attendance[0]||{}).date)),stackG().map(g=>({l:g[0],m:g[2]})),{lab:'Staff by shift'})}</div>
+ </div>
+ <div class="g2">
+  <div class="card"><header><div><h2>Latest weighbridge tickets</h2></div><a class="btn ghost" href="#weighbridge">All tickets</a></header><div class="scroll"><table class="stack"><thead><tr><th>Ticket</th><th>Truck</th><th>Customer</th><th class="n">Net (t)</th><th>Status</th></tr></thead><tbody>${DB.weighbridge.slice(0,6).map(w=>`<tr><td>${esc(w.id)}<br><small class="note">${esc(fD(w.date))} ${esc(w.time)}</small></td><td>${esc(w.truck)}</td><td>${esc(w.cust)}</td><td class="n">${num(Math.max(0,w.gross-w.tare),2)}</td><td>${B(w.status,S_OK)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><header><div><h2>Dispatch by destination, ${esc(perLbl())}</h2></div></header><div class="bars">${regA.map(([t,v],i)=>`<div class="bar"><span>${esc(t)}</span><div class="tr"><span class="${i==0?'a':''}" style="width:${v/mxR*100}%"></span></div><b>${num(v)} t</b></div>`).join('')}</div></div>
+ </div>
+ <p class="note">Sample data for demonstration. Records are stored in this browser only.</p>`;
+}
+
+/* ---------- generic module view ---------- */
+let Q='',SORT=null,FIL='',ALL=false,SHF='';
+function modView(k){const m=MOD[k];Q='';SORT=null;FIL='';ALL=false;SHF='';const st=m.cols.find(c=>c.b);
+ return`<div class="mh"><div><h1>${esc(m.t)}</h1><p>${esc(m.desc)}</p></div><div class="acts"><button class="btn pri" id="add"><i data-lucide="plus"></i>New record</button></div></div>
+ ${DATED(k)?`<div class="card">${perBar()}</div>`:''}${kpiHTML(m.kpis(DB[k]))}${m.extra?m.extra():''}${m.sm?shiftCard(k):''}
+ <div class="card"><div class="tb"><input class="srch" id="q" type="search" placeholder="Search ${esc(m.t.toLowerCase())}" aria-label="Search">${st?`<select id="fil" aria-label="Filter by ${esc(st.l)}"><option value="">All ${esc(st.l.toLowerCase())}</option>${opts(st).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:''}${m.cols.some(c=>c.k=='shift')?`<select id="shf" aria-label="Filter by shift"><option value="">All shifts</option>${['A','B','C',...(k=='attendance'?['General']:[])].map(s=>`<option value="${s}">${esc(SHIFTS[s].l)}</option>`).join('')}</select>`:''}<span class="cnt" id="cnt"></span></div><div class="tb io"><button class="btn" id="pdf"><i data-lucide="printer"></i>Print / PDF</button><button class="btn" id="xls"><i data-lucide="file-spreadsheet"></i>Excel</button><button class="btn" id="csvd"><i data-lucide="download"></i>CSV</button><button class="btn" id="csv"><i data-lucide="copy"></i>Copy</button><span class="sep"></span><button class="btn" id="tpl"><i data-lucide="file-down"></i>Blank template</button><button class="btn" id="imp"><i data-lucide="upload"></i>Upload filled template</button><input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden></div><div class="scroll"><table class="stack" id="tbl"></table></div></div>`}
+const opts=c=>typeof c.o=='function'?c.o():c.o||[];
+const cell=(c,r)=>{if(c.f){const v=c.f(r);return c.raw?v:esc(v)}const v=r[c.k];if(c.b)return B(v,S_OK);if(c.t=='money')return v===''||v==null?'':esc(money(v));if(c.t=='num')return v===''||v==null?'':esc(num(v,c.d||0));if(c.t=='date')return esc(fD(v)).replace(/ /g,'&nbsp;');return esc(v)};
+const isN=c=>c.n||c.t=='num'||c.t=='money';
+const DATED=k=>k=='energy'||MOD[k].cols.some(c=>c.k=='date');
+function rowsOf(k){const m=MOD[k];let r=DB[k].map((x,i)=>({x,i}));if(k=='energy')r=r.filter(o=>inPM(o.x.month));else if(DATED(k))r=r.filter(o=>inP(o.x.date));if(FIL){const st=m.cols.find(c=>c.b);r=r.filter(o=>o.x[st.k]==FIL)}if(SHF){const c=m.cols.find(c=>c.k=='shift');r=r.filter(o=>String((c.f?c.f(o.x):o.x.shift)||'General').split('+').includes(SHF))}
+ if(Q){const q=Q.toLowerCase();r=r.filter(o=>m.cols.some(c=>String(c.f?c.f(o.x):o.x[c.k]??'').toLowerCase().includes(q)))}
+ if(SORT){const c=m.cols.find(c=>c.k==SORT.k),val=x=>c.f?(isN(c)?parseFloat(String(c.f(x)).replace(/[^0-9.-]/g,''))||0:c.f(x)):x[c.k];r.sort((a,b)=>{const A=val(a.x),Bv=val(b.x);return(A>Bv?1:A<Bv?-1:0)*SORT.d})}
+ return r}
+function drawTable(){const k=VIEW,m=MOD[k],cols=m.cols.filter(c=>!c.h),rAll=rowsOf(k),r=ALL?rAll:rAll.slice(0,150);
+ $('#tbl').innerHTML=`<thead><tr>${cols.map(c=>`<th class="${isN(c)?'n':''}" data-k="${c.k}" aria-sort="${SORT&&SORT.k==c.k?(SORT.d>0?'ascending':'descending'):'none'}">${esc(c.l)}${SORT&&SORT.k==c.k?(SORT.d>0?' ↑':' ↓'):''}</th>`).join('')}<th><span hidden>Actions</span></th></tr></thead><tbody>${r.length?r.map(({x,i})=>`<tr>${cols.map(c=>`<td class="${isN(c)?'n':''}">${cell(c,x)}</td>`).join('')}<td class="ra">${(m.act||[]).map(([ic,l],j)=>`<button class="ib" data-a="${j}" data-i="${i}" title="${esc(l)}" aria-label="${esc(l)}"><i data-lucide="${ic}"></i></button>`).join('')}<button class="ib" data-e="${i}" title="Edit" aria-label="Edit"><i data-lucide="pencil"></i></button><button class="ib" data-d="${i}" title="Delete" aria-label="Delete"><i data-lucide="trash-2"></i></button></td></tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="empty">No records match.</td></tr>`}${rAll.length>r.length?`<tr><td colspan="${cols.length+1}" class="empty"><button class="btn" id="more">Show all ${rAll.length} records</button></td></tr>`:''}</tbody>`;
+ $('#cnt').textContent=`${rAll.length} of ${DB[k].length} records${rAll.length>r.length?', first '+r.length+' shown':''}`;icons()}
+$('#view').addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;drawTable()}if(/^xc_/.test(e.target.id))xcCalc()});
+$('#view').addEventListener('change',e=>{const id=e.target.id;if(id=='xc_day'){XDAY=e.target.value||TODAY;$('#xc_sum').innerHTML=xcSum();return}if(id=='per_p'){setPer(e.target.value);route();return}if(id=='per_m'&&e.target.value){PER.m=e.target.value;setPer('pickm');route();return}if(id=='per_y'){PER.y=e.target.value;setPer('picky');route();return}if(id=='per_from'||id=='per_to'){PER[id.slice(4)]=e.target.value;PER.p='custom';if(PER.from>PER.to)[PER.from,PER.to]=[PER.to,PER.from];route();return}if(id=='ld_acct'){LACCT=e.target.value;route()}if(id=='pm_sel'){PMONTH=e.target.value;route()}});
+$('#view').addEventListener('change',e=>{if(e.target.id=='fil'){FIL=e.target.value;drawTable()}if(e.target.id=='shf'){SHF=e.target.value;drawTable()}if(e.target.dataset.rate){const v=parseFloat(e.target.value);if(v>0){SET.rates[e.target.dataset.rate]=v;saveSet();toast('Rate updated')}}});
+$('#view').addEventListener('click',e=>{const t=e.target.closest('button,th');if(!t)return;const k=VIEW,m=MOD[k];
+ if(t.tagName=='TH'&&t.dataset.k){SORT=SORT&&SORT.k==t.dataset.k?{k:SORT.k,d:-SORT.d}:{k:t.dataset.k,d:1};drawTable();return}
+ if(t.id=='more'){ALL=true;drawTable();return}
+ if(t.id=='add')return form(k,null);
+ if(t.id=='csv')return copyCSV(k);
+ if(t.id=='pdf')return busy('Preparing PDF…',()=>modPDF(k));
+ if(t.id=='xls')return busy('Preparing Excel file…',()=>modXLS(k));
+ if(t.id=='csvd')return dl(`Orata ${fileSlug(m.t)} ${TODAY}.csv`,csvOf(k));
+ if(t.id=='tpl')return busy('Preparing template…',()=>tplXLS(k));
+ if(t.id=='imp')return $('#impFile').click();
+ if(t.id=='attPdf')return busy('Preparing PDF…',()=>attPDF());
+ if(t.id=='attXls')return busy('Preparing Excel file…',()=>attXLS());
+ if(t.id=='xc_add')return xcAdd();
+ if(t.id=='plPdf')return busy('Preparing P&L…',()=>plPDF());
+ if(t.id=='plXls')return busy('Preparing Excel file…',()=>plXLS());
+ if(t.id=='ldPdf')return busy('Preparing ledger…',()=>ldPDF());
+ if(t.id=='ldXls')return busy('Preparing Excel file…',()=>ldXLS());
+ if(t.id=='repPdf')return busy('Preparing report…',()=>repPDF());
+ if(t.id=='allXls')return busy('Preparing workbook…',()=>allXLS());
+ if(t.dataset.e!=null)return form(k,+t.dataset.e);
+ if(t.dataset.a!=null)return m.act[+t.dataset.a][2](DB[k][+t.dataset.i]);
+ if(t.dataset.d!=null){const i=+t.dataset.d,rec=DB[k][i];DB[k].splice(i,1);saveDB();route();toast(`Deleted ${rec.id||'record'}`,()=>{DB[k].splice(i,0,rec);saveDB();route()});return}
+ if(t.id=='logoUp')return $('#logoFile').click();
+ if(t.id=='logoReset'){SET.logo=null;saveSet();paintLogos();toast('Using the Orata logo');return}
+ if(t.id=='saveCo')return saveCompany();
+ if(t.id=='addUser')return userForm(null);
+ if(t.dataset.ue!=null)return userForm(+t.dataset.ue);
+ if(t.id=='reset')return confirmBox('Replace ALL records in the shared database with sample data? Everyone will see the change and current records will be lost.',()=>{DB=seed();saveDB(true);route();toast('Sample data loaded')});
+ if(t.id=='copyRep')return copyText(repText(),'Report summary copied');
+});
+function copyCSV(k){const m=MOD[k],r=rowsOf(k);const q=v=>`"${String(v??'').replace(/<[^>]+>/g,'').replace(/"/g,'""')}"`;
+ const txt=[m.cols.map(c=>q(c.l)).join(','),...r.map(({x})=>m.cols.map(c=>q(c.f?c.f(x):c.t=='money'?((+x[c.k]||0)/rate()).toFixed(2):x[c.k])).join(','))].join('\n');copyText(txt,`Copied ${r.length} rows as CSV (${CUR})`)}
+function copyText(t,msg){navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Copy was blocked by the browser'))}
+
+/* ---------- forms ---------- */
+function openDlg(html){$('#dlg').innerHTML=html;$('#ov').hidden=false;icons();setTimeout(()=>{const f=$('#dlg input:not([readonly]),#dlg select');f&&f.focus()},30)}
+function closeDlg(){$('#ov').hidden=true;$('#dlg').innerHTML=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id=='ov'||e.target.closest('[data-x]'))closeDlg()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#ov').hidden)closeDlg()});
+function field(c,v){const id='f_'+c.k,lab=c.l+(c.t=='money'?` (${CUR})`:'');
+ if(c.f)return'';
+ if(c.t=='select')return`<label>${esc(lab)}<select id="${id}">${opts(c).map(o=>`<option${o==v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+ const ty=c.t=='date'?'date':c.t=='time'?'time':(c.t=='num'||c.t=='money')?'number':'text';
+ const val=c.t=='money'&&v!==''&&v!=null?+((+v)/rate()).toFixed(2):v??'';
+ return`<label${c.k=='id'?' class="ro"':''}>${esc(lab)}<input id="${id}" type="${ty}" ${ty=='number'?'step="any"':''} value="${esc(val)}"${c.k=='id'?' readonly':''}></label>`}
+function nextId(k){const m=MOD[k];if(k=='energy')return'EN-'+MONTH;const ns=DB[k].map(r=>parseInt(String(r.id).replace(/\D/g,'').slice(-5))||0);const n=(Math.max(0,...ns)+1);return k=='sales'?'INV-'+TODAY.slice(2,4)+TODAY.slice(5,7)+'-'+pad(n%10000,4):m.idp+pad(n,k=='weighbridge'?6:k=='qc'||k=='readymix'||k=='procurement'||k=='kiln'||k=='grinding'?5:3)}
+function form(k,i){const m=MOD[k],r=i==null?{id:nextId(k),date:TODAY,upd:TODAY,month:MONTH}:DB[k][i];
+ if(i==null&&k=='sales')Object.assign(r,{prod:PRODUCTS[0],price:PRICE[PRODUCTS[0]],status:'Unpaid',pay:'Bank transfer'});
+ openDlg(`<header><h2>${i==null?'New':'Edit'} · ${esc(m.t)}</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header>
+ <form id="rf"><div class="fg">${m.cols.map(c=>field(c,r[c.k])).join('')}</div><p class="err" id="fe"></p><footer><button type="button" class="btn" data-x>Cancel</button><button class="btn pri" type="submit"><i data-lucide="check"></i>Save</button></footer></form>`);
+ if(k=='sales')$('#f_prod').addEventListener('change',e=>{$('#f_price').value=+(PRICE[e.target.value]/rate()).toFixed(2)});
+ $('#rf').addEventListener('submit',e=>{e.preventDefault();const o=i==null?{}:Object.assign({},DB[k][i]);
+  for(const c of m.cols){if(c.f)continue;const el=$('#f_'+c.k);if(!el)continue;let v=el.value;if(c.t=='num'||c.t=='money'){v=v===''?'':+v;if(c.t=='money'&&v!=='')v=+(v*rate()).toFixed(4)}o[c.k]=v}
+  const first=m.cols.find(c=>!c.f&&c.k!='id'&&c.t!='date');if(first&&(o[first.k]===''||o[first.k]==null)){$('#fe').textContent=first.l+' is required.';return}
+  if(!o.id)o.id=nextId(k);if(m.onSave)m.onSave(o);
+  if(i==null)DB[k].unshift(o);else DB[k][i]=o;saveDB();closeDlg();route();toast(`Saved ${o.id}`)})}
+function confirmBox(msg,ok){openDlg(`<header><h2>Please confirm</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header><p>${esc(msg)}</p><footer><button class="btn" data-x>Cancel</button><button class="btn pri" id="okb">Yes, continue</button></footer>`);$('#okb').onclick=()=>{closeDlg();ok()}}
+let tt;function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button id="undo">Undo</button>':''}`;t.hidden=false;clearTimeout(tt);if(undo)$('#undo').onclick=()=>{t.hidden=true;undo()};tt=setTimeout(()=>t.hidden=true,undo?7000:2600)}
+
+/* ---------- invoice & payslip ---------- */
+function coBlock(){return`<div style="display:flex;gap:14px;align-items:center"><div class="logo"><span class="logoimg"></span></div><div><b style="font-family:Outfit;font-size:16px">${esc(SET.company)}</b><div class="note">${esc(SET.addr)}</div><div class="note">KRA PIN ${esc(SET.pin)} · ${esc(SET.phone)}</div></div></div>`}
+function invoice(r){const d=DB.dealers.find(x=>x.name==r.cust)||{};
+ openDlg(`<header><h2>Tax invoice ${esc(r.id)}</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header>
+ <div class="doc" id="docx"><div class="hd">${coBlock()}<dl><dt>Invoice no</dt><dd>${esc(r.id)}</dd><dt>Date</dt><dd>${esc(fD(r.date))}</dd><dt>Status</dt><dd>${B(r.status,S_OK)}</dd><dt>Payment</dt><dd>${esc(r.pay)}</dd></dl></div>
+ <dl><dt>Bill to</dt><dd>${esc(r.cust)}</dd><dt>Buyer KRA PIN</dt><dd>${esc(r.pin)}</dd><dt>Address</dt><dd>${esc(d.town||'')}, ${esc(d.region||'')} · ${esc(d.phone||'')}</dd></dl>
+ <div class="scroll"><table><thead><tr><th>Item</th><th>Tax</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody><tr><td>${esc(r.prod)} (${esc(UOM(r.prod))})</td><td>B · ${SET.vat}%</td><td class="n">${num(r.qty)}</td><td class="n">${money(r.price)}</td><td class="n">${money(salesNet(r))}</td></tr></tbody></table></div>
+ <div class="tot"><div><span>Taxable amount (B)</span><span>${money(salesNet(r))}</span></div><div><span>VAT ${SET.vat}%</span><span>${money(salesVat(r))}</span></div><div><span>Total (${esc(CUR)})</span><span>${money(salesTot(r))}</span></div></div>
+ <div class="etims"><b>KRA eTIMS details</b><div>Control unit (SCU) ID: ${esc(SET.scu)}</div><div>CU invoice number: ${esc(r.cu)}</div><div>Seller PIN ${esc(SET.pin)} · Buyer PIN ${esc(r.pin)} · Tax type B (16% standard rate)</div><div class="note">Not yet connected to KRA. Once linked through OSCU or VSCU, the signed receipt number and verification QR code print here.</div></div></div>
+ <footer><button class="btn" data-x>Close</button><button class="btn" id="cpInv"><i data-lucide="copy"></i>Copy text</button><button class="btn pri" id="pInv"><i data-lucide="printer"></i>Print / PDF</button></footer>`);paintLogos();$('#pInv').onclick=()=>busy('Preparing invoice PDF…',()=>invPDF(r));
+ $('#cpInv').onclick=()=>copyText($('#docx').innerText,'Invoice copied')}
+function payslip(e){const p=payA(e),mo=mName(pmonth());const L=(a,b,c)=>`<tr><td>${a}</td><td class="n">${b}</td>${c!=null?`<td class="n">${c}</td>`:''}</tr>`;
+ openDlg(`<header><h2>Payslip · ${esc(mo)}</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header>
+ <div class="doc" id="docx"><div class="hd">${coBlock()}<dl><dt>Employee</dt><dd>${esc(e.name)}</dd><dt>Staff no</dt><dd>${esc(e.id)}</dd><dt>Position</dt><dd>${esc(e.pos)}, ${esc(e.dept)}</dd><dt>KRA PIN</dt><dd>${esc(e.pin)}</dd><dt>Bank</dt><dd>${esc(e.bank)}</dd></dl></div>
+ <div class="scroll"><table><tbody>${L(`Days paid (of ${p.a.wd} working days)`,num(p.a.paid,1))}${L(`Present ${p.a.pres} · half days ${p.a.half} · leave ${p.a.lv} · absent ${p.a.abs}`,'')}${L(`Basic pay earned (full ${money(e.basic)})`,money(p.eb))}${L('Allowances earned',money(p.ea))}${L(`Overtime ${num(p.a.ot,1)} h (1.5×, Sundays 2×)`,money(p.otp))}${L(`Shift allowances (evening and night shifts)`,money(p.sa))}${L('<b>Gross pay</b>','<b>'+money(p.g)+'</b>')}${L('NSSF (6%, Tier I + II)',money(-p.nssf))}${L('SHIF (2.75%)',money(-p.shif))}${L('Affordable Housing Levy (1.5%)',money(-p.ahl))}${L('Taxable pay',money(p.taxable))}${L('PAYE (after relief KES 2,400)',money(-p.paye))}${L('<b>Net pay</b>','<b>'+money(p.net)+'</b>')}</tbody></table></div>
+ <p class="note">NSSF uses the February 2026 limits (lower KES 9,000, upper KES 108,000). NSSF, SHIF and the Housing Levy are deducted before PAYE.</p></div>
+ <footer><button class="btn" data-x>Close</button><button class="btn" id="cpInv"><i data-lucide="copy"></i>Copy text</button><button class="btn pri" id="pInv"><i data-lucide="printer"></i>Print / PDF</button></footer>`);paintLogos();$('#pInv').onclick=()=>busy('Preparing payslip PDF…',()=>slipPDF(e));
+ $('#cpInv').onclick=()=>copyText($('#docx').innerText,'Payslip copied')}
+
+/* ---------- finance extra ---------- */
+function finExtra(){const rev=sum(DB.sales.filter(x=>x.date.startsWith(MONTH)),salesNet),en=DB.energy[0]||{},ec=eCost(en),pr=sum(DB.payroll.map(pay),x=>x.g),cl=sum(DB.weighbridge.filter(x=>x.date.startsWith(MONTH)),x=>Math.max(0,x.gross-x.tare))*220,rm=sum(DB.readymix.filter(x=>x.date.startsWith(MONTH)),x=>x.vol*x.price)/1.16;
+ const rows=[['Cement sales (net of VAT)',rev],['Ready-mix sales',rm],['Energy: power, coal, diesel',-ec],['Payroll (gross)',-pr],['Haulage (est. KES 220 per t)',-cl]],tot=sum(rows,x=>x[1]),mx=Math.max(...rows.map(x=>Math.abs(x[1])))||1;
+ return`<div class="card"><header><div><h2>Month to date, operating view</h2><p>Built from this month's sales, energy, payroll and dispatch records</p></div></header><div class="bars">${rows.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><span class="${v<0?'a':''}" style="width:${Math.abs(v)/mx*100}%"></span></div><b>${money(v,1)}</b></div>`).join('')}<div class="bar"><span><b>Operating result</b></span><div></div><b style="color:${tot<0?'var(--bad)':'var(--ok)'}">${money(tot,1)}</b></div></div></div>`}
+
+/* ---------- reports ---------- */
+function repText(){const e=DB.energy;return[`${SET.company} · management summary · ${fD(TODAY)} · ${CUR}`,...e.map(r=>`${r.month}: cement ${num(r.cement)} t, dispatched ${num(r.disp)} t, energy cost per t ${money(eCost(r)/(r.cement||1))}`),`Receivables: ${money(sum(DB.sales.filter(x=>x.status!='Paid'),salesTot))}`,`Cement in stock: ${num(sum(DB.silos.filter(x=>/CEM|bagged/i.test(x.prod)),x=>x.lvl))} t`].join('\n')}
+function reports(){const e=DB.energy.slice().reverse(),mxc=Math.max(...e.map(r=>eCost(r)/(r.cement||1)))||1;
+ const byD={};DB.sales.filter(x=>inP(x.date)).forEach(s=>byD[s.cust]=(byD[s.cust]||0)+salesTot(s));const top=Object.entries(byD).sort((a,b)=>b[1]-a[1]).slice(0,8),mxt=top[0]?.[1]||1;
+ const reg={};DB.sales.filter(x=>inP(x.date)).forEach(s=>{const d=DB.dealers.find(x=>x.name==s.cust);if(d)reg[d.region]=(reg[d.region]||0)+tons(s)});const rg=Object.entries(reg).sort((a,b)=>b[1]-a[1]),mxr=rg[0]?.[1]||1;
+ const aging=[['Current (0 to 30 days)',0],['31 to 60 days',0],['Over 60 days',0]];DB.sales.filter(s=>s.status!='Paid').forEach(s=>{const d=(new Date(TODAY)-new Date(s.date))/864e5;aging[d<=30?0:d<=60?1:2][1]+=salesTot(s)});const mxa=Math.max(...aging.map(x=>x[1]))||1;
+ const mill=['Cement Mill 1','Cement Mill 2'].map(m=>{const r=DB.grinding.filter(x=>x.mill==m&&inP(x.date));return[m,sum(r,x=>x.out),sum(r,x=>x.kwh)/(r.length||1)]});
+ const bar=(a,mx,f,hl=0)=>`<div class="bars">${a.map(([l,v],i)=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><span class="${i==hl?'a':''}" style="width:${v/mx*100}%"></span></div><b>${f(v)}</b></div>`).join('')}</div>`;
+ return`<div class="mh"><div><h1>Reports</h1><p>Management view across plant, sales and finance. Amounts in ${esc(CUR)}.</p></div><div class="acts"><button class="btn" id="copyRep"><i data-lucide="copy"></i>Copy summary</button><button class="btn" id="allXls"><i data-lucide="file-spreadsheet"></i>All data (Excel)</button><button class="btn pri" id="repPdf"><i data-lucide="printer"></i>Print / PDF report</button></div></div>
+ <div class="card">${perBar()}</div>
+ <div class="g2"><div class="card"><header><div><h2>Production and dispatch</h2><p>Monthly tonnes, current month to date</p></div></header>${iso3DBars(e)}</div>
+ <div class="card"><header><div><h2>Energy cost per tonne of cement</h2></div></header>${bar(e.map(r=>[r.month,eCost(r)/(r.cement||1)]),mxc,v=>money(v),e.length-1)}</div></div>
+ <div class="g2"><div class="card"><header><div><h2>Top dealers by invoiced value</h2><p>${esc(perTxt())}, incl. VAT</p></div></header>${bar(top,mxt,v=>money(v,1))}</div>
+ <div class="card"><header><div><h2>Tonnes sold by region</h2><p>${esc(perTxt())}</p></div></header>${bar(rg,mxr,v=>num(v)+' t')}</div></div>
+ <div class="g2"><div class="card"><header><div><h2>Receivables ageing</h2></div></header>${bar(aging,mxa,v=>money(v,1),2)}</div>
+ <div class="card"><header><div><h2>Mill performance</h2><p>${esc(perTxt())}</p></div></header><div class="scroll"><table><thead><tr><th>Mill</th><th class="n">Output (t)</th><th class="n">Avg kWh/t</th></tr></thead><tbody>${mill.map(m=>`<tr><td>${esc(m[0])}</td><td class="n">${num(m[1])}</td><td class="n">${num(m[2],1)}</td></tr>`).join('')}</tbody></table></div></div></div>`}
+
+/* ---------- settings ---------- */
+function setup(){return`<div class="mh"><div><h1>Settings</h1><p>Company details, logo, exchange rates, users and data.</p></div></div>
+ <div class="g2"><div class="card"><header><h2>Company</h2></header><div class="fg">
+  ${[['company','Company name'],['tag','Division'],['pin','KRA PIN'],['vatno','VAT number'],['addr','Address'],['phone','Phone'],['email','Email'],['scu','eTIMS control unit ID']].map(([k,l])=>`<label>${l}<input id="co_${k}" value="${esc(SET[k])}"></label>`).join('')}<label>VAT rate (%)<input id="co_vat" type="number" step="any" value="${esc(SET.vat)}"></label></div>
+  <footer style="display:flex;justify-content:flex-end"><button class="btn pri" id="saveCo"><i data-lucide="check"></i>Save company</button></footer></div>
+ <div class="card"><header><div><h2>Logo</h2><p>Shown on the sign-in screen, menu, invoices and payslips.</p></div></header><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="logo" style="width:150px;padding:10px;border:1px solid var(--line)"><span class="logoimg"></span></div><div class="acts"><button class="btn" id="logoUp"><i data-lucide="upload"></i>Upload new logo</button><button class="btn ghost" id="logoReset">Use Orata logo</button><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div></div></div></div>
+ <div class="g2"><div class="card"><header><div><h2>Exchange rates</h2><p>Kenyan shillings per 1 unit. All records are kept in KES and converted for display.</p></div></header><div class="scroll"><table><thead><tr><th>Currency</th><th class="n">KES per unit</th></tr></thead><tbody>${Object.keys(SET.rates).filter(c=>c!='KES').map(c=>`<tr><td>${esc(c)} · ${esc((CURS[c]||[c])[0])}</td><td class="n"><input data-rate="${esc(c)}" type="number" step="any" value="${esc(SET.rates[c])}" style="max-width:140px;text-align:right" aria-label="${esc(c)} rate"></td></tr>`).join('')}</tbody></table></div><p class="note">Starting rates are approximate for December 2026; update them from the CBK daily rates.</p></div>
+ <div class="card"><header><div><h2>Users</h2><p>Each role sees only its modules.</p></div><button class="btn" id="addUser"><i data-lucide="plus"></i>Add user</button></header><div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${USERS.map((u,i)=>`<tr><td>${esc(u.n)}<br><small class="note">${esc(u.t)}</small></td><td>${esc(u.email||u.u)}</td><td>${esc(u.role)}</td><td>${u.active===false?B('Disabled',{Disabled:'bad'}):B('Active',{Active:'ok'})}</td><td class="ra"><button class="ib" data-ue="${i}" aria-label="Edit user"><i data-lucide="pencil"></i></button></td></tr>`).join('')}</tbody></table></div></div></div>
+ <div class="card"><header><div><h2>Data</h2><p>Records are stored in the shared Firebase database and sync live between users. Back up regularly.</p></div><div class="acts"><button class="btn" id="allXls"><i data-lucide="file-spreadsheet"></i>Back up all data (Excel)</button><button class="btn" id="reset"><i data-lucide="rotate-ccw"></i>Load sample data</button></div></header></div>`}
+function saveCompany(){for(const k of['company','tag','pin','vatno','addr','phone','email','scu'])SET[k]=$('#co_'+k).value.trim()||SET[k];const v=parseFloat($('#co_vat').value);if(v>=0)SET.vat=v;saveSet();buildNav();route();toast('Company details saved')}
+$('#view').addEventListener('change',e=>{if(e.target.id=='impFile'){const f=e.target.files[0];e.target.value='';if(f)busy('Reading file…',()=>importFile(VIEW,f));return}if(e.target.id!='logoFile')return;const f=e.target.files[0];if(!f)return;if(f.size>1.5e6){toast('Please use an image under 1.5 MB');return}const rd=new FileReader();rd.onload=()=>{SET.logo=rd.result;saveSet();paintLogos();toast('Logo updated')};rd.readAsDataURL(f)});
+function userForm(i){const u=i==null?{n:'',t:'',email:'',role:'plant',active:true}:USERS[i];
+ openDlg(`<header><h2>${i==null?'Add':'Edit'} user</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header><form id="uf"><div class="fg"><label>Full name<input id="u_n" value="${esc(u.n)}" required></label><label>Job title<input id="u_t" value="${esc(u.t)}"></label><label>Email<input id="u_e" type="email" value="${esc(u.email||'')}" ${i==null?'required':'disabled'} autocomplete="off"></label>${i==null?'<label>First password (8+ characters)<input id="u_p" type="password" minlength="8" required autocomplete="new-password"></label>':''}<label>Role<select id="u_r">${Object.keys(ROLES).map(r=>`<option${r==u.role?' selected':''}>${r}</option>`).join('')}</select></label>${i!=null?`<label>Status<select id="u_a"><option value="1"${u.active!==false?' selected':''}>Active</option><option value="0"${u.active===false?' selected':''}>Disabled (cannot sign in)</option></select></label>`:''}</div><p class="note">${i==null?'Give the person their email and first password. They can change it with Forgot password on the sign-in page.':'Email cannot be changed. Use Send reset email if they forgot their password.'}</p><p class="err" id="ue"></p><footer>${i!=null?'<button type="button" class="btn" id="ureset">Send reset email</button>':''}<button type="button" class="btn" data-x>Cancel</button><button class="btn pri" type="submit">Save</button></footer></form>`);
+ $('#uf').onsubmit=async e=>{e.preventDefault();const n=$('#u_n').value.trim(),t=$('#u_t').value.trim(),role=$('#u_r').value;if(!n){$('#ue').textContent='Name is required.';return}$('#ue').textContent='Saving…';
+  try{if(i==null){const sec=firebase.apps.find(a=>a.name=='sec')||firebase.initializeApp(FB.cfg,'sec');const c=await sec.auth().createUserWithEmailAndPassword($('#u_e').value.trim(),$('#u_p').value);const o={email:c.user.email,n,t,role,active:true};await FB.db.doc('users/'+c.user.uid).set(o);await sec.auth().signOut();USERS.push({uid:c.user.uid,...o})}
+   else{if(u.uid==ME.uid&&($('#u_a').value=='0'||!['admin','md'].includes(role))){$('#ue').textContent='You cannot remove your own admin access.';return}const o={n,t,role,active:$('#u_a').value=='1'};await FB.db.doc('users/'+u.uid).update(o);Object.assign(USERS[i],o);if(u.uid==ME.uid){ME.n=n;ME.t=t;$('#un').textContent=n;$('#ur').textContent=t}}
+   closeDlg();route();toast('User saved')}catch(err){$('#ue').textContent=AUTHMSG[err.code]||('Could not save: '+(err.code||err.message))}};
+ const r=$('#ureset');if(r)r.onclick=async()=>{try{await FB.auth.sendPasswordResetEmail(u.email);toast('Reset email sent to '+u.email)}catch(err){toast('Could not send: '+err.code)}}}
+
+/* ---------- print, download, templates, upload ---------- */
+const LIBS={pdf:['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'],xlsx:['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']};
+const libP={};
+function loadLib(k){return libP[k]||(libP[k]=LIBS[k].reduce((p,u)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})),Promise.resolve()).catch(e=>{delete libP[k];throw e}))}
+const strip=v=>String(v??'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+const latin=v=>strip(v).replace(/₂/g,'2').replace(/₃/g,'3').replace(/√/g,'sqrt ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x00-\xff…–—•]/g,'');
+const fileSlug=t=>t.replace(/&/g,'and').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function dl(name,data){let d=null;try{d=await window.claude?.use?.('downloads')}catch(e){}
+ if(!d){try{const bl=new Blob([data instanceof ArrayBuffer||ArrayBuffer.isView(data)?data:String(data)]),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Saved '+name)}catch(e){toast('Could not save the file')}return}
+ try{await d.save({filename:name,data});toast('Saved '+name)}catch(e){if(e&&e.code=='declined')return;toast(e&&e.code=='rate_limited'?'Another download is waiting for your answer':'Could not save the file')}}
+async function busy(msg,fn){toast(msg);try{await fn()}catch(e){console.error(e);toast(e&&e.message=='load'?'Could not load the file tools. Check your internet connection.':'Something went wrong making the file')}}
+const txt=(c,x)=>{if(c.f)return strip(c.f(x));const v=x[c.k];if(v===''||v==null)return'';if(c.t=='money')return money(v);if(c.t=='num')return num(v,c.d||0);if(c.t=='date')return fD(v);return String(v)};
+let _lp=null,_lpk=null;
+async function logoPNG(){const key=SET.logo||'default';if(_lp&&_lpk==key)return _lp;const src=SET.logo||('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_FULL));const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=src});
+ const ratio=SET.logo&&img.naturalWidth?img.naturalHeight/img.naturalWidth:820/690,w=520,h=Math.round(w*ratio),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);_lpk=key;return _lp={d:c.toDataURL('image/jpeg',.92),w,h}}
+const AT={styles:{fontSize:8,cellPadding:4,textColor:[20,33,43],lineColor:[219,227,233],lineWidth:.4},headStyles:{fillColor:[47,79,117],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[238,245,250]},margin:{left:36,right:36,bottom:42}};
+async function pdfDoc(title,sub,land){await loadLib('pdf');const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:land?'landscape':'portrait',unit:'pt',format:'a4'});const W=doc.internal.pageSize.getWidth();
+ let lg=null;try{lg=await logoPNG()}catch(e){}
+ if(lg){const h=70,w=h*lg.w/lg.h;doc.addImage(lg.d,'JPEG',36,24,w,h)}
+ doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(47,79,117);doc.text(latin(SET.company),W-36,40,{align:'right'});
+ doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);doc.text([latin(SET.addr),latin(`KRA PIN ${SET.pin} · VAT no ${SET.vatno} · ${SET.phone}`),latin(SET.email)],W-36,54,{align:'right'});
+ doc.setDrawColor(220,85,80);doc.setLineWidth(1.5);doc.line(36,104,W-36,104);
+ doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(20,33,43);doc.text(latin(title),36,128);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(100);doc.text(latin(sub),36,142);return{doc,W,y:156}}
+function pdfFooter(doc){const n=doc.getNumberOfPages(),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(130);doc.text(latin(`${SET.company} · printed ${new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})} by ${ME.n}`),36,H-20);doc.text(`Page ${i} of ${n}`,W-36,H-20,{align:'right'})}}
+const kpiTable=(doc,y,kp)=>doc.autoTable({...AT,startY:y,head:[kp.map(x=>latin(x[0]))],body:[kp.map(x=>latin(x[1]))],headStyles:{fillColor:[220,85,80],textColor:255,fontStyle:'normal'},bodyStyles:{fontStyle:'bold',fontSize:10}});
+async function modPDF(k){const m=MOD[k],cols=m.cols.filter(c=>!c.h),r=rowsOf(k);
+ const{doc,y}=await pdfDoc(m.t,`${r.length} records${DATED(k)?' · '+perTxt():''}${Q||FIL?' (filtered)':''} · amounts in ${CUR} · printed ${fD(TODAY)}`,cols.length>6);
+ kpiTable(doc,y,m.kpis(DB[k]));
+ doc.autoTable({...AT,startY:doc.lastAutoTable.finalY+12,head:[cols.map(c=>latin(c.l))],body:r.map(({x})=>cols.map(c=>latin(txt(c,x)))),columnStyles:Object.fromEntries(cols.map((c,i)=>[i,isN(c)?{halign:'right'}:{}]))});
+ pdfFooter(doc);await dl(`Orata ${fileSlug(m.t)} ${TODAY}.pdf`,doc.output('arraybuffer'))}
+const xval=(c,x)=>{if(c.f){const v=strip(c.f(x)),n=v.replace(/[A-Z]{3}\s?/,'').replace(/,/g,'').replace(/\s?(t|kW|MW|kWh|MWh|L)$/,'');return/^-?\d+(\.\d+)?$/.test(n)?+n:v}const v=x[c.k];if(v===''||v==null)return'';if(c.t=='money')return+((+v)/rate()).toFixed(2);if(c.t=='num')return+v;return v};
+const hdr=c=>c.l+(c.t=='money'?` (${CUR})`:'');
+function wsOf(aoa){const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=(aoa[0]||[]).map((h,i)=>({wch:Math.min(42,Math.max(10,...aoa.slice(0,60).map(r=>String(r[i]??'').length))+2)}));return ws}
+const sheetName=t=>t.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31);
+async function modXLS(k){await loadLib('xlsx');const m=MOD[k],wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,wsOf([m.cols.map(hdr),...rowsOf(k).map(({x})=>m.cols.map(c=>xval(c,x)))]),sheetName(m.t));
+ await dl(`Orata ${fileSlug(m.t)} ${TODAY}.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+async function allXLS(){await loadLib('xlsx');const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,wsOf([['Company',SET.company],['KRA PIN',SET.pin],['Exported',new Date().toLocaleString('en-GB')],['Exported by',ME.n],['Currency',CUR]]),'About');
+ for(const k in MOD)if(can(k)){const m=MOD[k];XLSX.utils.book_append_sheet(wb,wsOf([m.cols.map(hdr),...DB[k].map(x=>m.cols.map(c=>xval(c,x)))]),sheetName(m.t))}
+ await dl(`Orata ERP all data ${TODAY}.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+function csvOf(k){const m=MOD[k],q=v=>`"${String(v??'').replace(/"/g,'""')}"`;return'\ufeff'+[m.cols.map(c=>q(hdr(c))).join(','),...rowsOf(k).map(({x})=>m.cols.map(c=>q(xval(c,x))).join(','))].join('\r\n')}
+/* templates */
+const inCols=m=>m.cols.filter(c=>!c.f);
+const reqCol=m=>m.cols.find(c=>!c.f&&c.k!='id'&&c.t!='date');
+const typeName=c=>c.t=='money'?`Amount in ${CUR}`:c.t=='num'?'Number':c.t=='date'?'Date (YYYY-MM-DD)':c.t=='time'?'Time (HH:MM)':c.t=='select'?'Choose from list':'Text';
+async function tplXLS(k){await loadLib('xlsx');const m=MOD[k],cs=inCols(m),wb=XLSX.utils.book_new(),rq=reqCol(m);
+ XLSX.utils.book_append_sheet(wb,wsOf([cs.map(hdr)]),'Data');
+ const ex=DB[k][0];if(ex)XLSX.utils.book_append_sheet(wb,wsOf([cs.map(hdr),cs.map(c=>xval(c,ex))]),'Example');
+ XLSX.utils.book_append_sheet(wb,wsOf([[`${SET.company} · ${m.t} upload template`],['1. Fill one record per row on the Data sheet. Keep the header row as it is.'],[`2. Leave "${m.cols[0].l}" blank to number new records automatically, or use an existing one to update that record.`],['3. Save the file and use Upload in the same module of the ERP.'],[`4. Amounts are in ${CUR}; you can change the currency in the column heading, e.g. (KES) or (USD).`],[],['Column','Type','Required','Allowed values'],...cs.map(c=>[hdr(c),typeName(c),c===rq?'Yes':'No',c.t=='select'?opts(c).join(', '):''])]),'Instructions');
+ await dl(`Orata ${fileSlug(m.t)} template.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+const exDate=v=>{if(v instanceof Date&&!isNaN(v))return ds(v);if(typeof v=='number'){const d=new Date(Math.round((v-25569)*864e5));return ds(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}const s=String(v).trim();let m;if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return`${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))return`${m[3]}-${pad(+m[2])}-${pad(+m[1])}`;const d=new Date(s);return isNaN(d)?null:ds(d)};
+const exNum=v=>{if(typeof v=='number')return v;const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?null:n};
+function parseRows(k,aoa){const m=MOD[k],cs=inCols(m),rq=reqCol(m),head=(aoa[0]||[]).map(h=>String(h??'').trim());
+ const map=head.map(h=>{const l=h.toLowerCase();const c=cs.find(c=>c.l.toLowerCase()==l||c.k==l||(c.t=='money'&&l.startsWith(c.l.toLowerCase()+' (')));if(!c)return null;let r=rate();if(c.t=='money'){const mm=h.match(/\(([A-Z]{3})\)\s*$/);if(mm&&SET.rates[mm[1]])r=SET.rates[mm[1]]}return{c,r}});
+ if(!map.some(Boolean))return{err:'No matching column headings. Please use the template for this module.'};
+ const out=[],errs=[];
+ aoa.slice(1).forEach((row,ri)=>{if(!row||row.every(v=>v===''||v==null))return;const o={},bad=[];
+  map.forEach((mp,i)=>{if(!mp)return;const{c,r}=mp;let v=row[i];if(v===''||v==null){o[c.k]='';return}
+   if(c.t=='num'||c.t=='money'){const n=exNum(v);if(n==null){bad.push(`${c.l} is not a number`);return}o[c.k]=c.t=='money'?+(n*r).toFixed(4):n}
+   else if(c.t=='date'){const d=exDate(v);if(!d){bad.push(`${c.l} is not a date`);return}o[c.k]=d}
+   else if(c.t=='time'){if(typeof v=='number'){const mi=Math.round(v*1440);o[c.k]=pad(Math.floor(mi/60)%24)+':'+pad(mi%60)}else o[c.k]=String(v).trim().slice(0,5)}
+   else if(c.t=='select'){const ok=opts(c).find(x=>x.toLowerCase()==String(v).trim().toLowerCase());if(!ok){bad.push(`${c.l} "${v}" is not in the list`);return}o[c.k]=ok}
+   else o[c.k]=String(v).trim()});
+  if(rq&&(o[rq.k]===''||o[rq.k]==null))bad.push(`${rq.l} is required`);
+  if(bad.length)errs.push(`Row ${ri+2}: ${bad.join('; ')}`);else out.push(o)});
+ return{out,errs}}
+async function importFile(k,f){await loadLib('xlsx');const buf=await f.arrayBuffer();const wb=XLSX.read(buf,{type:'array',cellDates:true});const ws=wb.Sheets.Data||wb.Sheets[wb.SheetNames[0]];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+ const res=parseRows(k,aoa),m=MOD[k];
+ if(res.err){openDlg(`<header><h2>Upload · ${esc(m.t)}</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header><p class="err">${esc(res.err)}</p><footer><button class="btn" data-x>Close</button></footer>`);return}
+ const ids=new Set(DB[k].map(x=>String(x.id))),upd=res.out.filter(o=>o.id&&ids.has(String(o.id))).length,add=res.out.length-upd;
+ openDlg(`<header><h2>Upload · ${esc(m.t)}</h2><button class="ib" data-x aria-label="Close"><i data-lucide="x"></i></button></header>
+ <p><b>${esc(f.name)}</b>: ${add} new record${add==1?'':'s'} and ${upd} update${upd==1?'':'s'} ready.${res.errs.length?` ${res.errs.length} row${res.errs.length==1?' has':'s have'} problems and will be skipped:`:''}</p>
+ ${res.errs.length?`<ul class="note" style="max-height:200px;overflow:auto;margin:0">${res.errs.slice(0,50).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}
+ <footer><button class="btn" data-x>Cancel</button><button class="btn pri" id="doImp"${res.out.length?'':' disabled'}><i data-lucide="upload"></i>Import ${res.out.length} record${res.out.length==1?'':'s'}</button></footer>`);
+ $('#doImp').onclick=()=>{const before=JSON.parse(JSON.stringify(DB[k]));res.out.forEach(o=>{const i=o.id?DB[k].findIndex(x=>String(x.id)==String(o.id)):-1;if(i>=0)DB[k][i]=Object.assign({},DB[k][i],o);else{o.id=o.id||nextId(k);if(m.onSave)m.onSave(o);DB[k].unshift(o)}});saveDB();closeDlg();route();toast(`Imported ${res.out.length} records`,()=>{DB[k]=before;saveDB();route()})}}
+/* documents */
+async function invPDF(r){const d=DB.dealers.find(x=>x.name==r.cust)||{};const{doc,W,y}=await pdfDoc('Tax invoice '+r.id,`Invoice date ${fD(r.date)} · Status ${r.status} · Payment ${r.pay}`,false);
+ doc.setFontSize(10);doc.setTextColor(20);doc.setFont('helvetica','bold');doc.text('Bill to',36,y+8);doc.setFont('helvetica','normal');doc.text([latin(r.cust),latin(`${d.town||''}, ${d.region||''}`),latin(`Buyer KRA PIN: ${r.pin}`),latin(d.phone||'')],36,y+22);
+ doc.autoTable({...AT,startY:y+80,styles:{...AT.styles,fontSize:9.5},head:[['Item','Tax','Qty','Unit','Unit price','Amount']],body:[[latin(r.prod),`B ${SET.vat}%`,num(r.qty),UOM(r.prod),latin(money(r.price)),latin(money(salesNet(r)))]],columnStyles:{2:{halign:'right'},4:{halign:'right'},5:{halign:'right'}}});
+ doc.autoTable({startY:doc.lastAutoTable.finalY+10,theme:'plain',margin:{left:W-36-260,right:36},styles:{fontSize:10,cellPadding:3},columnStyles:{1:{halign:'right'}},body:[['Taxable amount (B)',latin(money(salesNet(r)))],[`VAT ${SET.vat}%`,latin(money(salesVat(r)))],[`Total (${CUR})`,latin(money(salesTot(r)))]],didParseCell:h=>{if(h.row.index==2)h.cell.styles.fontStyle='bold'}});
+ let yy=doc.lastAutoTable.finalY+20;doc.setDrawColor(47,147,207);doc.setLineWidth(.8);doc.setLineDashPattern([3,2],0);doc.rect(36,yy,W-72,78);doc.setLineDashPattern([],0);
+ doc.setFontSize(9.5);doc.setTextColor(20);doc.setFont('helvetica','bold');doc.text('KRA eTIMS details',46,yy+16);doc.setFont('helvetica','normal');doc.text([latin(`Control unit (SCU) ID: ${SET.scu}`),latin(`CU invoice number: ${r.cu}`),latin(`Seller PIN ${SET.pin} · Buyer PIN ${r.pin} · Tax type B (16% standard rate)`),'Signed receipt number and verification QR code print here once connected to KRA eTIMS.'],46,yy+30);
+ yy+=110;doc.setFontSize(9);doc.setTextColor(60);doc.text(['Prepared by: ______________________','Received by (customer): ______________________'],36,yy);doc.text(['Authorised signature: ______________________','Date: ______________'],W/2+10,yy);
+ pdfFooter(doc);await dl(`Orata invoice ${r.id}.pdf`,doc.output('arraybuffer'))}
+async function slipPDF(e){const p=payA(e),mo=mName(pmonth());const{doc,W,y}=await pdfDoc('Payslip · '+mo,`${e.name} · ${e.id} · ${e.pos}, ${e.dept}`,false);
+ doc.autoTable({...AT,startY:y,theme:'grid',head:[['Employee','KRA PIN','Bank','Pay period']],body:[[latin(e.name),latin(e.pin),latin(e.bank),mo]]});
+ const L=(a,b)=>[a,latin(money(b))];doc.autoTable({...AT,startY:doc.lastAutoTable.finalY+12,styles:{...AT.styles,fontSize:10},head:[['Item',`Amount (${CUR})`]],body:[[`Days paid (of ${p.a.wd} working days)`,num(p.a.paid,1)],[`Present ${p.a.pres}, half days ${p.a.half}, leave ${p.a.lv}, absent ${p.a.abs}`,''],L('Basic pay earned',p.eb),L('Allowances earned',p.ea),L(`Overtime ${num(p.a.ot,1)} h (1.5x, Sundays 2x)`,p.otp),L('Shift allowances (evening and night)',p.sa),L('Gross pay',p.g),L('NSSF (6%, Tier I + II)',-p.nssf),L('SHIF (2.75%)',-p.shif),L('Affordable Housing Levy (1.5%)',-p.ahl),L('Taxable pay',p.taxable),L('PAYE (after relief KES 2,400)',-p.paye),L('Net pay',p.net)],columnStyles:{1:{halign:'right'}},didParseCell:h=>{if(h.section=='body'&&(h.row.index==6||h.row.index==12))h.cell.styles.fontStyle='bold'}});
+ doc.setFontSize(8.5);doc.setTextColor(100);doc.text('NSSF uses the February 2026 limits (lower KES 9,000, upper KES 108,000). NSSF, SHIF and the Housing Levy are deducted before PAYE.',36,doc.lastAutoTable.finalY+18,{maxWidth:W-72});
+ pdfFooter(doc);await dl(`Orata payslip ${e.id} ${mo}.pdf`,doc.output('arraybuffer'))}
+async function repPDF(){const e=DB.energy.slice().reverse();const{doc,y}=await pdfDoc('Management report',`${perTxt()} · amounts in ${CUR} · printed ${fD(TODAY)}`,false);
+ const T=(title,head,body,yy,right=[1,2,3,4])=>{doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(47,79,117);doc.text(title,36,yy);doc.autoTable({...AT,startY:yy+6,head:[head],body,columnStyles:Object.fromEntries(right.map(i=>[i,{halign:'right'}]))});return doc.lastAutoTable.finalY+22};
+ let yy=T('Production, dispatch and energy',['Month','Cement (t)','Dispatched (t)','kWh per t','Energy cost per t'],e.map(r=>[r.month,num(r.cement),num(r.disp),num(r.kwh/(r.cement||1),1),latin(money(eCost(r)/(r.cement||1)))]),y+10);
+ const byD={};DB.sales.filter(x=>inP(x.date)).forEach(s=>byD[s.cust]=(byD[s.cust]||0)+salesTot(s));yy=T('Top dealers by invoiced value',['Dealer','Value incl. VAT'],Object.entries(byD).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,v])=>[latin(n),latin(money(v))]),yy,[1]);
+ const reg={};DB.sales.filter(x=>inP(x.date)).forEach(s=>{const d=DB.dealers.find(x=>x.name==s.cust);if(d)reg[d.region]=(reg[d.region]||0)+tons(s)});yy=T('Tonnes sold by region',['Region','Tonnes'],Object.entries(reg).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[latin(n),num(v)]),yy,[1]);
+ const ag=[['Current (0 to 30 days)',0],['31 to 60 days',0],['Over 60 days',0]];DB.sales.filter(s=>s.status!='Paid').forEach(s=>{const d=(new Date(TODAY)-new Date(s.date))/864e5;ag[d<=30?0:d<=60?1:2][1]+=salesTot(s)});yy=T('Receivables ageing',['Age','Amount'],ag.map(([a,v])=>[a,latin(money(v))]),yy,[1]);
+ yy=T('Machinery status',['Status','Machines','Installed kW'],['Running','Standby','Under maintenance','Breakdown'].map(s=>{const r=DB.machinery.filter(x=>x.status==s);return[s,r.length,num(sum(r,x=>x.kw))]}),yy,[1,2]);
+ pdfFooter(doc);await dl(`Orata management report ${TODAY}.pdf`,doc.output('arraybuffer'))}
+
+/* ---------- expenses calculator, P&L, ledger ---------- */
+let XDAY=TODAY;
+function xcSum(){const r=DB.expenses.filter(x=>x.date==XDAY&&x.status!='Rejected'),by={};r.forEach(x=>by[x.cat]=(by[x.cat]||0)+(+x.amt||0));const a=Object.entries(by).sort((p,q)=>q[1]-p[1]),mx=a[0]?.[1]||1,net=sum(r,x=>x.amt),vt=sum(r,x=>x.amt*vatR(x.vat));
+ return`<div class="mini"><div><span>Net spend</span><b>${money(net)}</b></div><div><span>VAT</span><b>${money(vt)}</b></div><div><span>Total paid out</span><b>${money(net+vt)}</b></div><div><span>Entries</span><b>${r.length}</b></div></div>${a.length?`<div class="bars">${a.map(([c,v],i)=>`<div class="bar"><span>${esc(c)}</span><div class="tr"><span class="${i==0?'a':''}" style="width:${v/mx*100}%"></span></div><b>${money(v,1)}</b></div>`).join('')}</div>`:'<p class="note">No expenses recorded for this day.</p>'}`}
+function xcalc(){return`<div class="card"><header><div><h2>Daily expense calculator</h2><p>See any day's spending, or work out a new expense and add it in one step.</p></div></header>
+ <div class="g2"><div style="display:grid;gap:12px;align-content:start"><label>Day<input type="date" id="xc_day" value="${esc(XDAY)}" style="max-width:220px"></label><div id="xc_sum">${xcSum()}</div></div>
+ <div style="display:grid;gap:12px;align-content:start"><div class="fg"><label>Category<select id="xc_cat">${XCATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label>Description<input id="xc_desc" placeholder="e.g. Conveyor belt splice"></label><label>Paid to<input id="xc_pay"></label><label>Quantity<input id="xc_q" type="number" step="any" value="1"></label><label>Unit cost (${esc(CUR)})<input id="xc_r" type="number" step="any" placeholder="0"></label><label>VAT rate<select id="xc_v"><option>16%</option><option>8%</option><option>0%</option><option>Exempt</option></select></label><label>Payment<select id="xc_m"><option>Cash</option><option>M-Pesa</option><option>Bank transfer</option><option>Cheque</option></select></label></div>
+ <div class="calc" id="xc_out"></div><div><button class="btn pri" id="xc_add"><i data-lucide="plus"></i>Add to expenses for the chosen day</button></div></div></div></div>`}
+function xcVals(){const q=parseFloat($('#xc_q').value)||0,r=parseFloat($('#xc_r').value)||0,net=q*r,vt=net*vatR($('#xc_v').value);return{net,vt,tot:net+vt}}
+function xcCalc(){const o=$('#xc_out');if(!o)return;const v=xcVals(),f=x=>nf({style:'currency',currency:CUR,currencyDisplay:'code',maximumFractionDigits:2}).format(x);o.innerHTML=`<div><span>Net</span><b>${esc(f(v.net))}</b></div><div><span>VAT</span><b>${esc(f(v.vt))}</b></div><div><span>Total</span><b>${esc(f(v.tot))}</b></div>`}
+function xcAdd(){const v=xcVals();if(!(v.net>0)){toast('Enter a quantity and unit cost first');return}const o={id:nextId('expenses'),date:XDAY,cat:$('#xc_cat').value,desc:$('#xc_desc').value.trim()||$('#xc_cat').value,payee:$('#xc_pay').value.trim(),method:$('#xc_m').value,amt:+(v.net*rate()).toFixed(2),vat:$('#xc_v').value,ref:'',by:ME.n,status:'Pending'};DB.expenses.unshift(o);saveDB();route();toast(`Added ${o.id} for ${fD(XDAY)}`,()=>{DB.expenses=DB.expenses.filter(x=>x!==o);saveDB();route()})}
+/* periods */
+const dim=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+let PER={p:'month',from:MONTH+'-01',to:MONTH+'-'+pad(dim(MONTH)),m:MONTH,y:TODAY.slice(0,4)};
+const inP=d=>!!d&&d>=PER.from&&d<=PER.to,inPM=m=>!!m&&m>=PER.from.slice(0,7)&&m<=PER.to.slice(0,7);
+function minDate(){let m=TODAY;for(const k in DB)if(Array.isArray(DB[k]))for(const x of DB[k])if(x&&typeof x.date=='string'&&x.date<m)m=x.date;return m}
+function setPer(p){const d=new Date(),y=d.getFullYear(),mo=d.getMonth(),me=m=>m+'-'+pad(dim(m));PER.p=p;
+ if(p=='today')PER.from=PER.to=TODAY;else if(p=='yesterday')PER.from=PER.to=ago(1);else if(p=='7d'){PER.from=ago(6);PER.to=TODAY}else if(p=='30d'){PER.from=ago(29);PER.to=TODAY}
+ else if(p=='month'){PER.from=MONTH+'-01';PER.to=me(MONTH)}else if(p=='lastmonth'){const m=ds(new Date(y,mo-1,1)).slice(0,7);PER.from=m+'-01';PER.to=me(m)}
+ else if(p=='pickm'){PER.from=PER.m+'-01';PER.to=me(PER.m)}else if(p=='year'){PER.from=y+'-01-01';PER.to=y+'-12-31'}else if(p=='lastyear'){PER.from=(y-1)+'-01-01';PER.to=(y-1)+'-12-31'}
+ else if(p=='picky'){PER.from=PER.y+'-01-01';PER.to=PER.y+'-12-31'}else if(p=='all'){PER.from=minDate();PER.to='2099-12-31'}}
+function perLbl(){return{today:'today',yesterday:'yesterday','7d':'last 7 days','30d':'last 30 days',month:'this month',lastmonth:'last month',pickm:'in '+mName(PER.m),year:'this year',lastyear:'last year',picky:'in '+PER.y,all:'all dates',custom:'in period'}[PER.p]||'in period'}
+const perTxt=()=>PER.p=='all'?'All dates':`${fD(PER.from)} to ${fD(PER.to>'2090'?TODAY:PER.to)}`;
+function perBar(){const y0=+minDate().slice(0,4),Y=+TODAY.slice(0,4),ys=[];for(let y=Y;y>=Math.min(y0,Y-2);y--)ys.push(y);
+ return`<div class="tb per"><label>Period<select id="per_p">${[['today','Today'],['yesterday','Yesterday'],['7d','Last 7 days'],['30d','Last 30 days'],['month','This month'],['lastmonth','Last month'],['pickm','Choose a month'],['year','This year'],['lastyear','Last year'],['picky','Choose a year'],['all','All dates'],['custom','Custom dates']].map(([v,l])=>`<option value="${v}"${PER.p==v?' selected':''}>${l}</option>`).join('')}</select></label>
+ ${PER.p=='pickm'?`<label>Month<input type="month" id="per_m" value="${PER.m}"></label>`:''}${PER.p=='picky'?`<label>Year<select id="per_y">${ys.map(y=>`<option${String(y)==PER.y?' selected':''}>${y}</option>`).join('')}</select></label>`:''}
+ <label>From<input type="date" id="per_from" value="${PER.from}"></label><label>To<input type="date" id="per_to" value="${PER.to>'2090'?TODAY:PER.to}"></label><span class="note" style="align-self:end;padding-bottom:12px">Showing ${esc(perTxt())}</span></div>`}
+function daysOf(f,t){const a=[];const d=new Date(f+'T00:00'),e=new Date((t>TODAY?TODAY:t)+'T00:00');while(d<=e){a.push(ds(d));d.setDate(d.getDate()+1)}return a}
+function energyDay(d){const m=d.slice(0,7),r=DB.energy.find(x=>x.month==m);if(!r||d>TODAY)return 0;return eCost(r)/(m==MONTH?+TODAY.slice(8):dim(m))}
+const payDay=d=>d>TODAY?0:sum(DB.payroll.map(pay),x=>x.g)/dim(d.slice(0,7));
+function rmPerT(){const val=sum(DB.raw.filter(x=>!['Coal (imported)','Diesel','Refractory bricks'].includes(x.item)),x=>x.use*x.cost),c=sum(DB.grinding.filter(x=>x.date.startsWith(MONTH)),x=>x.out);return c?val/c:0}
+function pnl(f,t){const inR=x=>x.date>=f&&x.date<=t,days=daysOf(f,t);
+ const sales=PRODUCTS.map(p=>[p,sum(DB.sales.filter(x=>inR(x)&&x.prod==p),salesNet)]).filter(x=>x[1]),rmx=sum(DB.readymix.filter(x=>inR(x)&&x.status!='Cancelled'),x=>x.vol*x.price),oth=RSRC.map(s=>[s,sum(DB.revenue.filter(x=>inR(x)&&x.src==s),x=>x.amt)]).filter(x=>x[1]);
+ const rev=[...sales.map(([p,v])=>['Cement sales: '+p,v]),...(rmx?[['Ready-mix concrete',rmx]]:[]),...oth];
+ const ground=sum(DB.sales.filter(inR),tons),en=sum(days,energyDay),rm=rmPerT()*ground;
+ const cos=[['Energy: power, coal and diesel',en],['Raw materials and packaging',rm]];
+ const ex=XCATS.map(c=>[c,sum(DB.expenses.filter(x=>inR(x)&&x.cat==c&&x.status!='Rejected'),x=>x.amt)]).filter(x=>x[1]);
+ const opex=[['Salaries and wages (gross payroll)',sum(days,payDay)],...ex];
+ const R_=sum(rev,x=>x[1]),C=sum(cos,x=>x[1]),O=sum(opex,x=>x[1]);
+ const daily=days.map(d=>{const s=x=>x.date==d;return{d,rev:sum(DB.sales.filter(s),salesNet)+sum(DB.readymix.filter(x=>s(x)&&x.status!='Cancelled'),x=>x.vol*x.price)+sum(DB.revenue.filter(s),x=>x.amt),cost:energyDay(d)+payDay(d)+rmPerT()*sum(DB.sales.filter(s),tons)+sum(DB.expenses.filter(x=>s(x)&&x.status!='Rejected'),x=>x.amt)}});
+ return{rev,cos,opex,R:R_,C,O,GP:R_-C,OP:R_-C-O,daily,ground}}
+function dailyChart(daily){if(!daily.length)return'';let pts=daily;if(daily.length>62){const g={};daily.forEach(x=>{const k=x.d.slice(0,7);g[k]=g[k]||{d:k,rev:0,cost:0};g[k].rev+=x.rev;g[k].cost+=x.cost});pts=Object.values(g)}
+ const W=900,H=240,n=pts.length,bw=(W-60)/n,mx=Math.max(1,...pts.map(x=>Math.max(x.rev,x.cost))),y=v=>H-30-(v/mx)*(H-50);
+ let g=`<line x1="50" y1="${H-30}" x2="${W}" y2="${H-30}" style="stroke:var(--line)"/>`;
+ [0,.5,1].forEach(f=>{g+=`<text x="44" y="${y(mx*f)+4}" text-anchor="end" font-size="11" style="fill:var(--mute)">${esc(money(mx*f,1))}</text>`});
+ pts.forEach((p,i)=>{const x=55+i*bw,w=Math.max(2,bw*.36);g+=`<rect x="${x}" y="${y(p.rev)}" width="${w}" height="${H-30-y(p.rev)}" rx="2" style="fill:var(--k3)"><title>${esc(p.d)} revenue ${esc(money(p.rev))}</title></rect><rect x="${x+w+1}" y="${y(p.cost)}" width="${w}" height="${H-30-y(p.cost)}" rx="2" style="fill:var(--coral)"><title>${esc(p.d)} costs ${esc(money(p.cost))}</title></rect>`;
+  if(n<=16||i%Math.ceil(n/12)==0)g+=`<text x="${x+w}" y="${H-12}" text-anchor="middle" font-size="11" style="fill:var(--mute)">${esc(p.d.length>7?fD(p.d).slice(0,6):p.d)}</text>`});
+ return`<div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:560px;height:auto" role="img" aria-label="Daily revenue and costs">${g}</svg></div><p class="note"><span style="color:var(--k3);font-weight:700">Blue</span> revenue, <span style="color:var(--coralk);font-weight:700">coral</span> costs, both excluding VAT.</p>`}
+function pnlView(){const P=pnl(PER.from,PER.to),line=(l,v,b)=>`<tr${b?' class="tl"':''}><td>${b?`<b>${esc(l)}</b>`:esc(l)}</td><td class="n">${b?`<b>${money(v)}</b>`:money(v)}</td></tr>`,mg=P.R?P.OP/P.R*100:0;
+ return`<div class="mh"><div><h1>Profit & loss</h1><p>${esc(perTxt())} · excluding VAT · amounts in ${esc(CUR)}</p></div><div class="acts"><button class="btn" id="plXls"><i data-lucide="file-spreadsheet"></i>Excel</button><button class="btn pri" id="plPdf"><i data-lucide="printer"></i>Print / PDF</button></div></div>
+ <div class="card">${perBar()}</div>
+ ${kpiHTML([['Revenue',money(P.R,1)],['Gross profit',money(P.GP,1),0,P.R?pct(P.GP/P.R*100)+' margin':''],['Operating expenses',money(P.O,1)],[(P.OP>=0?'Operating profit':'Operating loss'),money(P.OP,1),P.OP<0,pct(mg)+' of revenue']])}
+ <div class="g2"><div class="card"><header><h2>Statement</h2></header><div class="scroll"><table class="pl"><tbody>
+ <tr class="sh"><td colspan="2">Revenue</td></tr>${P.rev.map(([l,v])=>line(l,v)).join('')}${line('Total revenue',P.R,1)}
+ <tr class="sh"><td colspan="2">Cost of sales</td></tr>${P.cos.map(([l,v])=>line(l,v)).join('')}${line('Total cost of sales',P.C,1)}${line('Gross profit',P.GP,1)}
+ <tr class="sh"><td colspan="2">Operating expenses</td></tr>${P.opex.map(([l,v])=>line(l,v)).join('')}${line('Total operating expenses',P.O,1)}${line(P.OP>=0?'Operating profit':'Operating loss',P.OP,1)}
+ </tbody></table></div><p class="note">Energy and payroll are spread evenly over the days of each month. Raw materials and packaging are costed at this month's stock usage per tonne (${esc(money(rmPerT()))} per t) on the ${esc(num(P.ground))} t invoiced in the period.</p></div>
+ <div class="card"><header><div><h2>Daily revenue and costs</h2></div></header>${dailyChart(P.daily)}</div></div>`}
+function plPDF(){const P=pnl(PER.from,PER.to);return(async()=>{const{doc,y}=await pdfDoc('Profit & loss statement',`${fD(PER.from)} to ${fD(PER.to)} · excluding VAT · amounts in ${CUR}`,false);
+ const rows=[],H=t=>rows.push([{content:t,colSpan:2,styles:{fillColor:[230,240,247],fontStyle:'bold'}}]),L=(l,v,b)=>rows.push(b?[{content:l,styles:{fontStyle:'bold'}},{content:latin(money(v)),styles:{fontStyle:'bold',halign:'right'}}]:[latin(l),{content:latin(money(v)),styles:{halign:'right'}}]);
+ H('Revenue');P.rev.forEach(([l,v])=>L(l,v));L('Total revenue',P.R,1);H('Cost of sales');P.cos.forEach(([l,v])=>L(l,v));L('Total cost of sales',P.C,1);L('Gross profit',P.GP,1);H('Operating expenses');P.opex.forEach(([l,v])=>L(l,v));L('Total operating expenses',P.O,1);L(P.OP>=0?'Operating profit':'Operating loss',P.OP,1);
+ doc.autoTable({...AT,startY:y,styles:{...AT.styles,fontSize:9.5},head:[['Line',`Amount (${CUR})`]],body:rows,alternateRowStyles:{}});
+ doc.setFontSize(8);doc.setTextColor(110);doc.text('Energy and payroll are spread evenly over each month. Raw materials are costed at this month\'s stock usage per tonne on tonnes invoiced.',36,doc.lastAutoTable.finalY+16,{maxWidth:520});
+ pdfFooter(doc);await dl(`Orata P&L ${PER.from} to ${PER.to}.pdf`,doc.output('arraybuffer'))})()}
+async function plXLS(){await loadLib('xlsx');const P=pnl(PER.from,PER.to),c=v=>+((v)/rate()).toFixed(2),a=[[`${SET.company} · Profit & loss`],[`${PER.from} to ${PER.to}, excluding VAT, ${CUR}`],[],['Line','Amount'],['Revenue'],...P.rev.map(([l,v])=>[l,c(v)]),['Total revenue',c(P.R)],['Cost of sales'],...P.cos.map(([l,v])=>[l,c(v)]),['Total cost of sales',c(P.C)],['Gross profit',c(P.GP)],['Operating expenses'],...P.opex.map(([l,v])=>[l,c(v)]),['Total operating expenses',c(P.O)],[P.OP>=0?'Operating profit':'Operating loss',c(P.OP)]];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,wsOf(a),'P&L');XLSX.utils.book_append_sheet(wb,wsOf([['Date','Revenue','Costs','Net'],...P.daily.map(x=>[x.d,c(x.rev),c(x.cost),c(x.rev-x.cost)])]),'Daily');
+ await dl(`Orata P&L ${PER.from} to ${PER.to}.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+/* ledger */
+const payAcct=m=>m=='Cash'?'Cash on hand':m=='M-Pesa'||m=='M-Pesa Paybill'?'M-Pesa Paybill':m=='Cheque'?'Bank: Equity':'Bank: KCB';
+function postings(){const P=[],add=(date,ref,desc,acct,dr,cr)=>{if(dr||cr)P.push({date,ref,desc,acct,dr:dr||0,cr:cr||0})};
+ DB.finance.forEach(j=>{add(j.date,j.id,j.desc,j.dr,+j.amt,0);add(j.date,j.id,j.desc,j.cr,0,+j.amt)});
+ DB.sales.forEach(s=>{const n=salesNet(s),v=salesVat(s),d=`${s.cust}: ${s.prod}`;add(s.date,s.id,d,'Trade receivables',n+v,0);add(s.date,s.id,d,'Sales revenue',0,n);add(s.date,s.id,d,'VAT payable',0,v);if(s.status=='Paid'){add(s.date,s.id,'Receipt: '+s.cust,payAcct(s.pay),n+v,0);add(s.date,s.id,'Receipt: '+s.cust,'Trade receivables',0,n+v)}});
+ DB.readymix.filter(x=>x.status!='Cancelled').forEach(r=>{const n=r.vol*r.price,v=n*SET.vat/100,d=`${r.client}: ${r.grade} ${r.vol} m³`;add(r.date,r.id,d,'Trade receivables',n+v,0);add(r.date,r.id,d,'Ready-mix revenue',0,n);add(r.date,r.id,d,'VAT payable',0,v)});
+ DB.revenue.forEach(r=>{const n=+r.amt||0,v=n*vatR(r.vat),d=`${r.src}: ${r.cust}`;add(r.date,r.id,d,r.status=='Received'?payAcct(r.method):'Trade receivables',n+v,0);add(r.date,r.id,d,'Other income',0,n);add(r.date,r.id,d,'VAT payable',0,v)});
+ DB.expenses.filter(x=>x.status!='Rejected').forEach(e=>{const n=+e.amt||0,v=n*vatR(e.vat),d=`${e.desc}${e.payee?' · '+e.payee:''}`;add(e.date,e.id,d,e.cat,n,0);add(e.date,e.id,d,'VAT input',v,0);add(e.date,e.id,d,e.status=='Paid'?payAcct(e.method):'Trade payables',0,n+v)});
+ return P.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+let LACCT='Bank: KCB';
+const normDr=a=>['Asset','Expense'].includes(ACCT_TYPE[a]||'Expense');
+function ledgerData(){const P=postings(),acc=P.filter(x=>x.acct==LACCT),sign=normDr(LACCT)?1:-1;let open=sum(acc.filter(x=>x.date<PER.from),x=>(x.dr-x.cr)*sign),bal=open;const rows=acc.filter(x=>x.date>=PER.from&&x.date<=PER.to).map(x=>({...x,bal:bal+=(x.dr-x.cr)*sign}));
+ const tb={};P.filter(x=>x.date>=PER.from&&x.date<=PER.to).forEach(x=>{tb[x.acct]=tb[x.acct]||{dr:0,cr:0};tb[x.acct].dr+=x.dr;tb[x.acct].cr+=x.cr});
+ return{open,rows,close:bal,tb:Object.entries(tb).sort((a,b)=>ACCOUNTS.indexOf(a[0])-ACCOUNTS.indexOf(b[0])),accts:[...new Set([...ACCOUNTS,...P.map(x=>x.acct)])]}}
+function ledgerView(){const L=ledgerData(),tdr=sum(L.tb,x=>x[1].dr),tcr=sum(L.tb,x=>x[1].cr);
+ return`<div class="mh"><div><h1>General ledger</h1><p>Every posting from journals, invoices, ready-mix, receipts and expenses · amounts in ${esc(CUR)}</p></div><div class="acts"><button class="btn" id="ldXls"><i data-lucide="file-spreadsheet"></i>Excel</button><button class="btn pri" id="ldPdf"><i data-lucide="printer"></i>Print / PDF</button></div></div>
+ <div class="card"><div class="tb"><label>Account<select id="ld_acct">${L.accts.map(a=>`<option${a==LACCT?' selected':''}>${esc(a)}</option>`).join('')}</select></label></div>${perBar()}</div>
+ ${kpiHTML([['Opening balance',money(L.open,1)],['Debits in period',money(sum(L.rows,x=>x.dr),1)],['Credits in period',money(sum(L.rows,x=>x.cr),1)],['Closing balance',money(L.close,1),1,(ACCT_TYPE[LACCT]||'Expense')+' account']])}
+ <div class="card"><header><div><h2>${esc(LACCT)}</h2><p>${L.rows.length} postings</p></div></header><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Ref</th><th>Description</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Balance</th></tr></thead><tbody><tr><td>${esc(fD(PER.from))}</td><td></td><td><b>Opening balance</b></td><td class="n"></td><td class="n"></td><td class="n"><b>${money(L.open)}</b></td></tr>${L.rows.slice(-400).map(x=>`<tr><td style="white-space:nowrap">${esc(fD(x.date))}</td><td>${esc(x.ref)}</td><td>${esc(x.desc)}</td><td class="n">${x.dr?money(x.dr):''}</td><td class="n">${x.cr?money(x.cr):''}</td><td class="n">${money(x.bal)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><header><div><h2>Trial balance for the period</h2><p>${Math.abs(tdr-tcr)<1?'Balanced: total debits equal total credits.':'Not balanced, check the journals.'}</p></div></header><div class="scroll"><table class="stack"><thead><tr><th>Account</th><th>Type</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody>${L.tb.map(([a,v])=>`<tr><td>${esc(a)}</td><td>${esc(ACCT_TYPE[a]||'Expense')}</td><td class="n">${money(v.dr)}</td><td class="n">${money(v.cr)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td class="n"><b>${money(tdr)}</b></td><td class="n"><b>${money(tcr)}</b></td></tr></tbody></table></div></div>`}
+async function ldPDF(){const L=ledgerData();const{doc,y}=await pdfDoc('General ledger: '+LACCT,`${fD(PER.from)} to ${fD(PER.to)} · amounts in ${CUR}`,false);
+ const m=v=>v?latin(money(v)):'';doc.autoTable({...AT,startY:y,head:[['Date','Ref','Description','Debit','Credit','Balance']],body:[[fD(PER.from),'','Opening balance','','',m(L.open)],...L.rows.map(x=>[fD(x.date),x.ref,latin(x.desc),m(x.dr),m(x.cr),latin(money(x.bal))])],columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'}}});
+ doc.addPage();doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(20,33,43);doc.text('Trial balance',36,50);
+ doc.autoTable({...AT,startY:60,head:[['Account','Type','Debit','Credit']],body:[...L.tb.map(([a,v])=>[latin(a),ACCT_TYPE[a]||'Expense',m(v.dr),m(v.cr)]),[{content:'Total',styles:{fontStyle:'bold'}},'',latin(money(sum(L.tb,x=>x[1].dr))),latin(money(sum(L.tb,x=>x[1].cr)))]],columnStyles:{2:{halign:'right'},3:{halign:'right'}}});
+ pdfFooter(doc);await dl(`Orata ledger ${fileSlug(LACCT)} ${PER.from} to ${PER.to}.pdf`,doc.output('arraybuffer'))}
+async function ldXLS(){await loadLib('xlsx');const L=ledgerData(),c=v=>+((v)/rate()).toFixed(2),wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,wsOf([['Date','Ref','Description',`Debit (${CUR})`,`Credit (${CUR})`,`Balance (${CUR})`],[PER.from,'','Opening balance','','',c(L.open)],...L.rows.map(x=>[x.date,x.ref,x.desc,x.dr?c(x.dr):'',x.cr?c(x.cr):'',c(x.bal)])]),sheetName(LACCT));
+ XLSX.utils.book_append_sheet(wb,wsOf([['Account','Type',`Debit (${CUR})`,`Credit (${CUR})`],...L.tb.map(([a,v])=>[a,ACCT_TYPE[a]||'Expense',c(v.dr),c(v.cr)])]),'Trial balance');
+ XLSX.utils.book_append_sheet(wb,wsOf([['Date','Ref','Account','Description',`Debit (${CUR})`,`Credit (${CUR})`],...postings().filter(x=>x.date>=PER.from&&x.date<=PER.to).map(x=>[x.date,x.ref,x.acct,x.desc,x.dr?c(x.dr):'',x.cr?c(x.cr):''])]),'All postings');
+ await dl(`Orata ledger ${PER.from} to ${PER.to}.xlsx`,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+
+/* ---------- boot ---------- */
+addEventListener('claude:export',e=>{if(MOD[VIEW])e.detail.setRows('#tbl',rowsOf(VIEW).map(({x})=>Object.fromEntries(MOD[VIEW].cols.map(c=>[c.l,String(c.f?c.f(x):c.t=='money'?money(x[c.k]):x[c.k]??'').replace(/<[^>]+>/g,'')]))))});
+if(fbInit()){showLogin();$('#le').textContent='Connecting…';FB.auth.onAuthStateChanged(u=>onUser(u))}else showLogin('Could not reach the login service. Check your internet connection and reload.');
+paintLogos();
+}
+</script>
+</body>
+</html>
