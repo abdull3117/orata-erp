@@ -203,6 +203,8 @@ details.card summary{cursor:pointer;font-weight:600}
 @media(prefers-reduced-motion:reduce){#bgfx *{animation:none!important}#bgfx animateTransform{display:none}}
 .sync{font-size:12px;font-weight:600;color:var(--ok,#2e8b57);white-space:nowrap}.sync[data-s=saving]{color:var(--mute)}.sync[data-s=err]{color:var(--bad,#c0392b)}
 .sideout{margin-top:auto;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-weight:600;cursor:pointer;text-align:left}.sideout:hover{background:rgba(255,255,255,.18)}.sideout svg{width:18px;height:18px}
+.licbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:14px;margin-bottom:16px;font-weight:600;border:1px solid}.licbar.due{background:#fff6e0;border-color:#f0c36d;color:#7a5200}.licbar.grace{background:#fdecea;border-color:#e8a29d;color:#8a1f17}.licbar.locked{background:#8a1f17;border-color:#8a1f17;color:#fff}
+.ro #add,.ro .ib[data-e],.ro .ib[data-d],.ro #imp,.ro #tpl,.ro #reset,.ro #xc_add,.ro .xc button.pri{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -406,7 +408,7 @@ function emptyDB(){const d={};['planning','raw','kiln','grinding','qc','silos','
 const FB={on:false,app:null,auth:null,db:null,last:{},chunks:{},unsub:null,cfg:{apiKey:"AIzaSyBMr8E0I1x9_dO-c-A-iiK939dMmWo3Onc",authDomain:"orata-erp.firebaseapp.com",projectId:"orata-erp",storageBucket:"orata-erp.firebasestorage.app",messagingSenderId:"597779976938",appId:"1:597779976938:web:c7cfe355d1276946137d93"}};
 const CH=1200;
 function fbInit(){if(!window.firebase)return false;FB.app=firebase.initializeApp(FB.cfg);FB.auth=firebase.auth();FB.db=firebase.firestore();FB.on=true;return true}
-function saveDB(force){if(!FB.on)return;const b=FB.db.batch();let n=0;
+function saveDB(force){if(!FB.on)return;if(isRO()){toast('The subscription has expired. The system is view-only.');return Promise.resolve()}const b=FB.db.batch();let n=0;
  for(const k of Object.keys(DB)){if(!Array.isArray(DB[k]))continue;const j=JSON.stringify(DB[k]);if(!force&&FB.last[k]===j)continue;
   if(!can(k)&&!force)continue;const rows=JSON.parse(j),parts=Math.max(1,Math.ceil(rows.length/CH));
   for(let i=0;i<parts;i++){b.set(FB.db.doc('data/'+k+'__'+i),{rows:rows.slice(i*CH,(i+1)*CH),i,parts,at:firebase.firestore.FieldValue.serverTimestamp(),by:ME?ME.n:''});n++}
@@ -654,11 +656,32 @@ $('#firstSetup').addEventListener('click',e=>{e.preventDefault();openDlg(`<heade
   try{const c=await FB.auth.createUserWithEmailAndPassword($('#s_e').value.trim(),$('#s_p').value);const b=FB.db.batch();b.set(FB.db.doc('users/'+c.user.uid),{email:c.user.email,u:c.user.email,n:SETUP.n,t:SETUP.t,role:'admin',active:true});b.set(FB.db.doc('meta/setup'),{by:c.user.uid,at:firebase.firestore.FieldValue.serverTimestamp()});await b.commit();closeDlg();onUser(c.user)}
   catch(err){SETUP=null;$('#se').textContent=err.code=='permission-denied'?'This email is not allowed to run setup, or setup was already done.':(AUTHMSG[err.code]||err.code);if(FB.auth.currentUser&&err.code=='permission-denied'){try{await FB.auth.currentUser.delete()}catch(x){}}}}});
 let SETUP=null;
+/* ---------- subscription licence ---------- */
+let LIC={},OWNER=null;
+const addDays=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return ds(x)};
+const addMonths=(d,n)=>{const x=new Date(d+'T00:00');x.setMonth(x.getMonth()+n);return ds(x)};
+function licState(){if(!LIC.paidUntil)return'active';const g=+LIC.grace||0;if(TODAY<=LIC.paidUntil)return addDays(TODAY,7)>=LIC.paidUntil?'due':'active';return TODAY<=addDays(LIC.paidUntil,g)?'grace':'locked'}
+const isRO=()=>licState()=='locked';
+function licBar(){const st=licState(),sup='Please contact your software supplier to renew.';if(st=='active')return'';
+ if(st=='due')return can('setup')?`<div class="licbar due">Subscription renews on ${esc(fD(LIC.paidUntil))}. ${sup}</div>`:'';
+ if(st=='grace')return`<div class="licbar grace">Subscription payment is overdue since ${esc(fD(LIC.paidUntil))}. The system becomes view-only after ${esc(fD(addDays(LIC.paidUntil,+LIC.grace||0)))}. ${sup}</div>`;
+ return`<div class="licbar locked">Subscription expired on ${esc(fD(LIC.paidUntil))}. The system is view-only: you can still view, print and export all records. ${sup}</div>`}
+async function loadLic(){try{const[a,b]=await Promise.all([FB.db.doc('meta/license').get(),FB.db.doc('meta/setup').get()]);LIC=a.exists?a.data():{};OWNER=b.exists?b.data().by:null}catch(e){LIC={}}}
+function licCard(){const st=licState(),lab={active:'Active',due:'Due soon',grace:'Overdue (grace period)',locked:'Expired: view-only'}[st];
+ if(ME.uid!==OWNER)return`<div class="card"><header><div><h2>Subscription</h2><p>${LIC.paidUntil?`${esc(LIC.plan||'Subscription')} · paid until ${esc(fD(LIC.paidUntil))}`:'Active'}</p></div>${B(lab,{Active:'ok','Due soon':'warn','Overdue (grace period)':'bad','Expired: view-only':'bad'})}</header></div>`;
+ return`<div class="card"><header><div><h2>Subscription control</h2><p>Only you (the system owner) can see and change this. Reminders show 7 days before the date; after the grace period the system turns view-only for everyone else's edits, and unlocks as soon as you move the date forward.</p></div>${B(lab,{Active:'ok','Due soon':'warn','Overdue (grace period)':'bad','Expired: view-only':'bad'})}</header>
+ <div class="fg"><label>Paid until<input type="date" id="lic_d" value="${esc(LIC.paidUntil||'')}"></label><label>Plan<select id="lic_p">${['Monthly','Quarterly','Yearly'].map(x=>`<option${x==(LIC.plan||'Monthly')?' selected':''}>${x}</option>`).join('')}</select></label><label>Grace days after due date<input type="number" min="0" max="60" id="lic_g" value="${esc(LIC.grace??7)}"></label><label>Fee note (optional)<input id="lic_f" value="${esc(LIC.fee||'')}" placeholder="e.g. KES 50,000 per month"></label></div>
+ <footer style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="licM"><i data-lucide="calendar-plus"></i>+1 month</button><button class="btn" id="licY"><i data-lucide="calendar-plus"></i>+1 year</button><button class="btn" id="licClr">No expiry</button><button class="btn pri" id="licSave"><i data-lucide="check"></i>Save subscription</button></footer></div>`}
+async function licSave(d){const g=Math.max(0,parseInt($('#lic_g').value)||0),o={paidUntil:d||null,plan:$('#lic_p').value,grace:g,fee:$('#lic_f').value.trim(),lockAt:d?firebase.firestore.Timestamp.fromDate(new Date(addDays(d,g+1)+'T00:00:00+03:00')):firebase.firestore.Timestamp.fromDate(new Date('2999-01-01T00:00:00Z')),by:ME.n,at:firebase.firestore.FieldValue.serverTimestamp()};
+ try{await FB.db.doc('meta/license').set(o);LIC=o;applyRO();route();toast(d?'Subscription saved: paid until '+fD(d):'Subscription set to no expiry')}catch(e){toast('Could not save: '+e.code)}}
+function applyRO(){document.body.classList.toggle('ro',isRO())}
+$('#view').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const base=$('#lic_d')&&$('#lic_d').value>TODAY?$('#lic_d').value:TODAY;
+ if(t.id=='licSave')licSave($('#lic_d').value);if(t.id=='licM')licSave(addMonths(base,1));if(t.id=='licY')licSave(addMonths(base,12));if(t.id=='licClr')licSave(null)});
 async function onUser(user){if(!user){ME=null;if(FB.unsub){FB.unsub();FB.unsub=null}DB=emptyDB();FB.last={};showLogin();return}
  if(ME&&ME.uid==user.uid)return;$('#le').textContent='Loading your account…';
  try{const d=await FB.db.doc('users/'+user.uid).get();if(!d.exists||d.data().active===false){await FB.auth.signOut();showLogin('This account has no access to the ERP. Ask your administrator.');return}
   ME=profileOf(user.uid,d.data());const st=await FB.db.doc('meta/settings').get();if(st.exists){SET=Object.assign({},DEF_SET,st.data());SET.rates=Object.assign({},DEF_SET.rates,SET.rates||{})}
-  await loadUsers();
+  await loadUsers();await loadLic();applyRO();
   listenData(async()=>{if(SETUP&&SETUP.demo){DB=seed();await saveDB(true);SETUP=null}else if(SETUP){SETUP=null}$('#le').textContent='';start(ME)})}
  catch(err){console.error(err);showLogin('Could not load your account: '+(err.code||err.message))}}
 $('#side').addEventListener('click',e=>{if(e.target.closest('#sideOut'))$('#out').click()});
@@ -730,7 +753,7 @@ function route(){if(!ME)return;let k=(location.hash||'#dashboard').slice(1);if(!
  const t=MOD[k]?.t||{dashboard:'Dashboard',reports:'Reports',setup:'Settings',pnl:'Profit & loss',ledger:'General ledger'}[k];
  $('#ttl').innerHTML=`${esc(SET.company)} · <b>${esc(t)}</b>`;
  const v=$('#view');v.innerHTML=k=='dashboard'?dash():k=='reports'?reports():k=='setup'?setup():k=='pnl'?pnlView():k=='ledger'?ledgerView():modView(k);
- if(MOD[k])drawTable();if(k=='expenses')xcCalc();
+ v.insertAdjacentHTML('afterbegin',licBar());if(MOD[k])drawTable();if(k=='expenses')xcCalc();
  icons();tilt();if(!same)window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -904,7 +927,7 @@ function reports(){const e=DB.energy.slice().reverse(),mxc=Math.max(...e.map(r=>
  <div class="card"><header><div><h2>Mill performance</h2><p>${esc(perTxt())}</p></div></header><div class="scroll"><table><thead><tr><th>Mill</th><th class="n">Output (t)</th><th class="n">Avg kWh/t</th></tr></thead><tbody>${mill.map(m=>`<tr><td>${esc(m[0])}</td><td class="n">${num(m[1])}</td><td class="n">${num(m[2],1)}</td></tr>`).join('')}</tbody></table></div></div></div>`}
 
 /* ---------- settings ---------- */
-function setup(){return`<div class="mh"><div><h1>Settings</h1><p>Company details, logo, exchange rates, users and data.</p></div></div>
+function setup(){return`<div class="mh"><div><h1>Settings</h1><p>Company details, logo, exchange rates, users and data.</p></div></div>${licCard()}
  <div class="g2"><div class="card"><header><h2>Company</h2></header><div class="fg">
   ${[['company','Company name'],['tag','Division'],['pin','KRA PIN'],['vatno','VAT number'],['addr','Address'],['phone','Phone'],['email','Email'],['scu','eTIMS control unit ID']].map(([k,l])=>`<label>${l}<input id="co_${k}" value="${esc(SET[k])}"></label>`).join('')}<label>VAT rate (%)<input id="co_vat" type="number" step="any" value="${esc(SET.vat)}"></label></div>
   <footer style="display:flex;justify-content:flex-end"><button class="btn pri" id="saveCo"><i data-lucide="check"></i>Save company</button></footer></div>
